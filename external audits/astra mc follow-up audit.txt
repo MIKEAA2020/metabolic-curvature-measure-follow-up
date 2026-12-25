@@ -1,0 +1,4982 @@
+ I checked relevant primary literature on exit paths, constructible stacks, higher gauge theory, gerbes, and obstruction theory. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The paper has a promising central problem: **when does locally compatible, viability-preserving bidirectional transport admit a globally coherent realization across singular strata?** That is worth developing.
+
+The current paper conflates several genuinely different obstruction problems. Some central claims are false under the stated hypotheses, including the principal worked example as presently interpreted.
+
+Reconstruct around a stronger and more precise mathematical framework:
+
+- derive an exact criterion for when projected wall transports admit coherent composition;
+- distinguish radial regularity, angular compatibility, and genuine topological obstructions;
+- construct a rigorous relative lifting-gerbe theorem;
+- recover the intended nontrivial $$\mathbb Z_2$$ example using a genuine double-cover lifting problem;
+- establish a local-to-global conservation law for codimension-two charges;
+- replace the incorrect universal higher-gerbe induction by a complete link-extension theorem;
+- obtain quantitative lower bounds on how much a nonextendable transport must be changed before it becomes extendable;
+- connect these results back to observable versus hidden residual dynamics.
+---
+# 1. Executive mathematical assessment
+
+The manuscript identifies six principal results, labelled A–F. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+| Result | Independent assessment | Recommended treatment |
+|---|---|---|
+| Conical Collar Lemma | **False for unrestricted viable optics** | Restrict to radial-parallel optics or prove a constructibility theorem |
+| Theorem A — Exit-path pseudofunctoriality | **Not established** | Replace by a coherent projection criterion |
+| Theorem B — Codimension-one exactness | **Not established as stated** | Prove using actual stack descent or a controlled closed-cover gluing theorem |
+| Theorem C — Codimension-two gerbe obstruction | **False as stated** | Replace by relative extension and lifting-gerbe theorems |
+| Corollary D — Automatic vanishing for discrete groups | **False for arbitrary links** | Restrict to simply connected links or vanishing link representations |
+| Example E — Three-sector phase twist | **Internally inconsistent** | Replace by an explicit $$\mu_2$$-torsor lifting example |
+| Theorem F — Inductive higher-gerbe obstruction | **False under the two stated hypotheses alone** | Replace by full relative Postnikov obstruction theory |
+| Codimension-three $$U(1)$$ charge | **Correct in a restricted isolated spherical-link setting** | Retain with corrected classification |
+| Codimension-five $$SU(2)$$ charge | **Correct in a restricted isolated spherical-link setting** | Develop as a genuine second-Chern-class example |
+| Numerical certificate | **Verifies a phase integral, not the asserted gerbe theorem** | Replace by independent cohomological and transport fixtures |
+
+The most serious issue is not that the paper needs additional technical details. It is that it identifies three different mathematical mechanisms as though they were interchangeable:
+
+$$
+\boxed{
+\text{residual monodromy}
+\neq
+\text{lifting-gerbe obstruction}
+\neq
+\text{higher coherence defect}.
+}
+$$
+
+They can be related through explicit constructions, but they generally have different degrees, different coefficients, and different vanishing criteria.
+
+---
+
+# Part I — Fundamental corrections
+
+## 2. The central cohomological contradiction
+
+### Affected statements
+
+- `thm:codim2-gerbe-obstruction`
+- `lem:local-excision`
+- `rem:obstruction-group-example`
+- `ex:codim2-gerbe-twist`
+- `prop:codim2-cert`
+
+The paper asserts that its three-sector example gives
+
+$$
+H^2_{\mathrm{strat}}(\mathbb R^2;\mathbb Z_2)
+\cong
+H^1(S^1;\mathbb Z_2)
+\cong\mathbb Z_2.
+$$
+
+But the immediately preceding excision lemma concerns a **relative** group, not the absolute group asserted in the example. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+### 2.1 Independent calculation
+
+Let
+
+$$
+X=\mathbb R^2,\qquad
+D=\{0\},\qquad
+U=X\setminus D.
+$$
+
+For an abelian group $$A$$ with constant coefficients,
+
+$$
+X\simeq *,
+\qquad
+U\simeq S^1.
+$$
+
+Therefore
+
+$$
+H^j(X;A)=0,\qquad j>0.
+$$
+
+In particular,
+
+$$
+\boxed{
+H^2(\mathbb R^2;\mathbb Z_2)=0.
+}
+$$
+
+The long exact sequence of the pair gives
+
+$$
+0=H^1(X;A)
+\longrightarrow
+H^1(U;A)
+\xrightarrow{\partial}
+H^2(X,U;A)
+\longrightarrow
+H^2(X;A)=0.
+$$
+
+Hence
+
+$$
+\boxed{
+H^2(X,U;A)
+\cong
+H^1(U;A)
+\cong A.
+}
+$$
+
+In particular,
+
+$$
+\boxed{
+H^2(\mathbb R^2,\mathbb R^2\setminus\{0\};\mathbb Z_2)
+\cong\mathbb Z_2.
+}
+$$
+
+The ordinary long exact sequence, excision, and obstruction-theoretic machinery underlying this calculation are standard. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf))
+
+### 2.2 Why the distinction matters
+
+The nonzero relative class can obstruct extension of **specified punctured data** even though there is no absolute obstruction to the existence of an unconstrained global object.
+
+For example, a globally trivial bundle may admit a specified nonextendable boundary framing.
+
+These statements are compatible:
+
+$$
+\text{A global object exists;}
+$$
+
+$$
+\text{the prescribed punctured object does not extend.}
+$$
+
+The paper currently identifies these questions.
+
+### 2.3 Required replacement
+
+Introduce the notation
+
+$$
+\boxed{
+H^j_D(X;\mathcal A)
+:=
+H^j(X,X\setminus D;\mathcal A).
+}
+$$
+
+Use this throughout the singular-extension problem.
+
+If the notation $$H^j_{\mathrm{strat}}$$ is retained, define exactly which cohomology theory is meant and prove the claimed comparison with relative cohomology.
+
+A change of notation alone is not sufficient: ordinary sheaf cohomology with constant coefficients on $$\mathbb R^2$$ cannot yield the claimed nonzero absolute class.
+
+---
+
+## 3. Gerbe degree, monodromy, and higher holonomy are confused
+
+The manuscript simultaneously treats its obstruction as:
+
+- a $$\mathbb Z_2$$-gerbe in degree two;
+- a 2-gerbe;
+- a Čech 3-cocycle;
+- a cyclic product of triple-overlap 2-morphisms;
+- a phase accumulated around a one-dimensional link.
+
+Its own appendix correctly recalls different classification degrees for gerbes and 2-gerbes, but the main theorem does not respect that distinction. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The underlying higher-gerbe theory is substantially more structured than ordinary group-valued multiplication on overlaps. ([numdam.org](https://numdam.org/item/AST_1994__225__1_0.pdf?utm_source=openai#page=148))
+
+### 3.1 Correct degree conventions
+
+For an abelian coefficient sheaf $$A$$, using the usual conventions:
+
+| Object | Relevant classification |
+|---|---|
+| $$A$$-torsor | $$H^1(X;A)$$ |
+| $$A$$-banded gerbe | $$H^2(X;A)$$ |
+| $$A$$-banded 2-gerbe | $$H^3(X;A)$$ |
+| $$A$$-banded $$(k-1)$$-gerbe | $$H^k(X;A)$$ |
+| Extension obstruction for a specified $$A$$-torsor on $$U$$ | $$H^2(X,U;A)$$ |
+| Extension obstruction for a specified $$A$$-gerbe on $$U$$ | $$H^3(X,U;A)$$ |
+
+Consequently, on the isolated planar cone,
+
+$$
+H^3(D^2,S^1;A)
+\cong
+H^2(S^1;A)
+=0.
+$$
+
+Thus an ordinary abelian **relative degree-three** obstruction cannot be nonzero in the paper's two-dimensional disk example.
+
+The potentially nonzero group is instead
+
+$$
+H^2(D^2,S^1;A).
+$$
+
+This is exactly the natural obstruction group for extending a prescribed torsor or a prescribed trivialization of a lifting gerbe.
+
+### 3.2 Correction to the Čech 3-cocycle proposition
+
+The paper defines a four-index expression of the form
+
+$$
+\omega_{ijkl}
+=
+\alpha_{jkl}
+\alpha_{ikl}^{-1}
+\alpha_{ijl}
+\alpha_{ijk}^{-1}.
+$$
+
+If the $$\alpha_{ijk}$$ are a globally defined abelian Čech 2-cochain, this is simply
+
+$$
+\omega=\delta\alpha.
+$$
+
+Therefore
+
+$$
+\delta\omega=\delta^2\alpha=1
+$$
+
+but also
+
+$$
+\boxed{
+[\omega]=0\in\check H^3(\mathfrak U;A).
+}
+$$
+
+The expression cannot simultaneously be:
+
+1. the ordinary coboundary of a globally defined $$A$$-valued cochain; and
+2. a representative of a nonzero absolute cohomology class.
+
+A genuine higher obstruction can arise when local lifts exist but do not assemble into a global cochain of the prescribed type. That requires specifying what is being lifted, the coefficient extension, and the failure of global compatibility.
+
+I construct such a theorem in Part IV.
+
+### 3.3 The tetrahedral equivalence is false
+
+The manuscript states that satisfaction of tetrahedral coherence is equivalent to trivial link holonomy. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+Take a good open cover of the circle by three arcs with pairwise intersections and no triple intersection.
+
+Set the transition values to
+
+$$
+g_{12}=1,\qquad
+g_{23}=1,\qquad
+g_{31}=-1
+$$
+
+in $$\mathbb Z_2$$.
+
+These define a nontrivial flat $$\mathbb Z_2$$-torsor.
+
+There are no nondegenerate quadruple-overlap conditions to violate.
+
+Yet the monodromy is
+
+$$
+g_{31}g_{23}g_{12}=-1.
+$$
+
+Therefore
+
+$$
+\boxed{
+\text{Higher overlap coherence does not imply trivial monodromy.}
+}
+$$
+
+A coherent local system can be globally nontrivial. In fact, that is one of the principal purposes of descent theory.
+
+The current `prop:tetrahedral-link` should be deleted or replaced.
+
+---
+
+# Part II — Repairing the geometric foundations
+
+## 4. The exit-path construction needs a correct indexing category
+
+The manuscript defines an exit path by requiring all positive-time points to lie in one fixed stratum. It then claims composition is given by concatenation. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+This is not closed under concatenation.
+
+### Counterexample
+
+Consider a stratified quadrant with:
+
+- origin $$S_0$$;
+- positive horizontal axis $$S_1$$;
+- interior $$S_2$$.
+
+There is an exit path
+
+$$
+\gamma:S_0\longrightarrow S_1
+$$
+
+and another
+
+$$
+\eta:S_1\longrightarrow S_2
+$$
+
+of the indicated form.
+
+Their concatenation spends positive time in $$S_1$$ and subsequently in $$S_2$$.
+
+Thus
+
+$$
+\eta\star\gamma
+$$
+
+does not satisfy the stated definition.
+
+### Correct definition
+
+Let
+
+$$
+s:X\to P
+$$
+
+be the stratum assignment into the incidence poset, ordered by
+
+$$
+S_\beta\preceq S_\alpha
+\iff
+S_\beta\subseteq\overline{S_\alpha}.
+$$
+
+An exit path must satisfy
+
+$$
+t\le t'
+\implies
+s(\gamma(t))\preceq s(\gamma(t')).
+$$
+
+Use a standard exit-path $$\infty$$-category or a specified Moore-path model where applicable.
+
+Treumann is an especially relevant missing reference: his central result explicitly treats constructible stacks and the exit-path 2-category. The modern exodromy literature supplies the analogous higher-categorical framework under appropriate stratification hypotheses. ([arxiv.org](https://arxiv.org/abs/0708.0659?utm_source=openai))
+
+### Further necessary distinction
+
+A path from the interior of one chamber across a lower-dimensional wall into another chamber is generally **not an exit path**.
+
+It has the form
+
+$$
+S_{\alpha_1}
+\longrightarrow
+S_\beta
+\longrightarrow
+S_{\alpha_2},
+$$
+
+where
+
+$$
+S_\beta\prec S_{\alpha_1},
+\qquad
+S_\beta\prec S_{\alpha_2}.
+$$
+
+The first move decreases stratum order.
+
+Such crossings must instead be modeled by:
+
+- zigzags of exit arrows;
+- equivalence-valued incidence transports that may be inverted;
+- a separate wall-crossing category;
+- or a path category with explicit physical reset morphisms.
+
+This distinction is particularly important given the companion paper's effort to distinguish frame transitions from physical resets.
+
+---
+
+## 5. The exit-path site is not yet a site
+
+The paper calls the exit-path category equipped with collections of conical neighborhoods a Grothendieck site. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+But objects of the exit-path category are points; the proposed members of a covering are neighborhoods.
+
+A Grothendieck coverage requires covering families of morphisms into objects of the relevant category. Those data have not been supplied.
+
+### Recommended architecture
+
+Use two separate categories:
+
+$$
+\operatorname{Open}_{\rm con}(X)
+$$
+
+for conical open sets and inclusions, and
+
+$$
+\operatorname{Exit}(X)
+$$
+
+for stratified transport.
+
+Define the viable-optics stack on the first:
+
+$$
+\mathfrak O:
+\operatorname{Open}_{\rm con}(X)^{op}
+\longrightarrow
+\mathbf{2Cat}
+$$
+
+or an appropriate category of higher groupoids.
+
+Then, after establishing constructibility, obtain an exit-path description.
+
+For ordinary constructible stacks, the conventional exit orientation yields covariant generization maps from singular to regular stalks. A costate operation flowing in the opposite direction should be identified explicitly as a specialization or dual transport, not silently substituted for the covariant exodromy functor. ([arxiv.org](https://arxiv.org/abs/0708.0659?utm_source=openai))
+
+The essential order should be:
+
+$$
+\boxed{
+\text{Local viable objects}
+\longrightarrow
+\text{stack}
+\longrightarrow
+\text{constructibility}
+\longrightarrow
+\text{exit-path transport}.
+}
+$$
+
+One cannot obtain effective descent merely by naming an exit-path pseudofunctor.
+
+---
+
+## 6. The conical collar lemma is false for general viable optics
+
+The paper claims that restriction from a conical neighborhood to its core is a biequivalence for the entire category of viable optics. Its proof uses the contractibility of radial fibers to infer uniqueness of extensions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+Contractibility of a parameter space does not imply that all mathematical structures on it are determined by their restriction to a point.
+
+### 6.1 Explicit counterexample using viable contractions
+
+Let
+
+$$
+X=[0,\varepsilon),
+\qquad
+S=\{0\},
+$$
+
+with trivial state bundle and viability kernel
+
+$$
+K=[-1,1].
+$$
+
+Take two forward maps
+
+$$
+f_0(r,z)=\frac12z,
+$$
+
+and
+
+$$
+f_1(r,z)=\left(\frac12+\frac r4\right)z,
+$$
+
+where $$0<\varepsilon<1$$.
+
+Use backward costate maps
+
+$$
+f_0^\sharp(r,p)=\frac12p,
+$$
+
+$$
+f_1^\sharp(r,p)=\left(\frac12+\frac r4\right)p.
+$$
+
+Both are smooth, viability-preserving contractions. They have trivial residual symmetry and identical restrictions to the core:
+
+$$
+f_0(0,z)=f_1(0,z).
+$$
+
+Suppose there existed a differentiable fiberwise conjugacy $$h_r$$ between them.
+
+The unique fixed point of each map is zero, so
+
+$$
+h_r(0)=0.
+$$
+
+Differentiating
+
+$$
+h_r\circ f_0=f_1\circ h_r
+$$
+
+at zero gives
+
+$$
+h'_r(0)\frac12
+=
+\left(\frac12+\frac r4\right)h'_r(0).
+$$
+
+Because $$h_r$$ is a diffeomorphism,
+
+$$
+h'_r(0)\ne0.
+$$
+
+Hence $$r=0$$, a contradiction for $$r>0$$.
+
+Thus these two viable optics have identical core data but inequivalent radial dynamics under the natural conjugacy interpretation of optic isomorphisms.
+
+Normal flatness does not prevent this example.
+
+---
+
+## 7. Replacement theorem A — radial-parallel collar equivalence
+
+The correct result is obtained by specifying exactly which optics the collar equivalence describes.
+
+### Definition
+
+Let
+
+$$
+r:T\to S
+$$
+
+be a conical collar retraction with zero section
+
+$$
+i:S\to T.
+$$
+
+Suppose we are given coherent, viability-preserving transport equivalences
+
+$$
+P_x:\mathcal K_{r(x)}\to\mathcal K_x,
+\qquad P_{i(s)}=\operatorname{id}.
+$$
+
+Suppose corresponding transports are supplied on residual and costate bundles.
+
+A viable optic $$\mathcal O$$ on $$T$$ is **radial-parallel** if its channels, residual transformations and higher morphisms are transported from the core by these specified equivalences.
+
+For a forward endomorphism this means
+
+$$
+f_x=P_x f_{r(x)}P_x^{-1}.
+$$
+
+For a linear costate endomorphism,
+
+$$
+b_x=P_x^{-*}b_{r(x)}P_x^*,
+$$
+
+where
+
+$$
+P_x^{-*}=(P_x^{-1})^*.
+$$
+
+Use the appropriate derivative pullbacks when state transports are nonlinear.
+
+### Theorem
+
+Let
+
+$$
+\mathbf{Opt}_{\rm rad}(T)
+$$
+
+denote the category or bicategory of radial-parallel viable optics with radial-parallel transformations.
+
+Then restriction induces an equivalence or biequivalence
+
+$$
+\boxed{
+i^*:\mathbf{Opt}_{\rm rad}(T)
+\simeq
+\mathbf{Opt}_{\rm viab}(S).
+}
+$$
+
+### Proof
+
+Define an extension functor $$R$$ by the transport formulas.
+
+Because the transports preserve the appropriate state and dual cones, $$R$$ preserves viability.
+
+Since
+
+$$
+P_{i(s)}=\operatorname{id},
+$$
+
+we have
+
+$$
+i^*R=\operatorname{id}.
+$$
+
+For any radial-parallel optic on $$T$$, its defining compatibility supplies a natural equivalence
+
+$$
+Ri^*\mathcal O\simeq\mathcal O.
+$$
+
+The same relations apply to transformations and higher cells.
+
+Compatibility with composition follows from functoriality of conjugation and the assumed transport coherences.
+
+Hence $$i^*$$ and $$R$$ are mutually quasi-inverse. $$\square$$
+
+### Stronger interpretation
+
+The original geometric hypotheses should now be presented as a means of constructing the transport $$P$$, not as an assertion that every viable optic is automatically radial-parallel.
+
+A separate theorem can address when general optics are equivalent to radial-parallel ones. The counterexample shows that such a theorem needs real dynamical hypotheses.
+
+---
+
+## 8. The radial-limit lemma is invalid
+
+The paper argues that because the projection
+
+$$
+\Pi_{\alpha\beta}
+$$
+
+is locally constant along radial rays, its projected limits are independent of the angular direction. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+That conclusion does not follow.
+
+### Counterexample 1 — no radial limit
+
+Let
+
+$$
+\Pi=\operatorname{id}
+$$
+
+and
+
+$$
+b(r,\theta)
+=
+\frac12+\frac14\sin(\log r).
+$$
+
+Then $$b$$ is smooth for $$r>0$$ and satisfies
+
+$$
+\frac14\le b\le\frac34.
+$$
+
+It defines a uniformly positive, bounded scalar costate operation.
+
+Its projection is constant along rays as an operator, but
+
+$$
+\lim_{r\downarrow0}b(r,\theta)
+$$
+
+does not exist.
+
+### Counterexample 2 — radial limits exist but disagree
+
+Take
+
+$$
+b(r,\theta)
+=
+\frac12+\frac14\cos\theta.
+$$
+
+Every radial limit exists.
+
+However,
+
+$$
+\lim_{r\downarrow0}b(r,0)=\frac34,
+$$
+
+while
+
+$$
+\lim_{r\downarrow0}b(r,\pi)=\frac14.
+$$
+
+The fact that angular directions are continuously connected proves neither constancy nor equality of the limits.
+
+---
+
+# Part III — New geometric and analytic upgrades
+
+## 9. Theorem — quantitative conical trace recognition
+
+This gives a genuinely usable replacement for the radial-limit argument and separates analytic extension from topological extension.
+
+### Setting
+
+Work in a fixed common frame over a conical block
+
+$$
+T=(0,\varepsilon)\times L\times S,
+$$
+
+where $$L$$ is compact.
+
+Let $$B$$ be a Banach space containing the projected backward-channel data.
+
+Define
+
+$$
+b(r,\ell,s)
+=
+\Pi_{\ell,s}f^\sharp(r,\ell,s)
+\in B.
+$$
+
+Suppose that locally uniformly in $$s$$:
+
+1. $$b$$ is absolutely continuous along radial rays;
+2. there exists $$m\in L^1(0,\varepsilon)$$ such that
+   $$
+   \|\partial_rb(r,\ell,s)\|\le m(r);
+   $$
+3. for every positive $$r$$, the section $$b(r,\cdot,\cdot)$$ is continuous.
+
+Define its angular oscillation
+
+$$
+\Omega(r,s)
+=
+\sup_{\ell,\ell'\in L}
+\|b(r,\ell,s)-b(r,\ell',s)\|.
+$$
+
+### Theorem
+
+There exists a continuous, single-valued conical trace
+
+$$
+b_0:S\to B
+$$
+
+with
+
+$$
+b(r,\ell,s)\longrightarrow b_0(s)
+$$
+
+uniformly in $$\ell$$, locally uniformly in $$s$$, if and only if
+
+$$
+\boxed{
+\Omega(r,s)\longrightarrow0
+}
+$$
+
+locally uniformly in $$s$$.
+
+When this holds,
+
+$$
+\boxed{
+\sup_{\ell\in L}
+\|b(r,\ell,s)-b_0(s)\|
+\le
+\int_0^rm(t)\,dt.
+}
+$$
+
+### Proof
+
+For $$0<r'<r$$,
+
+$$
+\|b(r,\ell,s)-b(r',\ell,s)\|
+\le
+\int_{r'}^rm(t)\,dt.
+$$
+
+Integrability of $$m$$ makes the family uniformly Cauchy as $$r\downarrow0$$.
+
+Completeness of $$B$$ gives a limiting section
+
+$$
+b_*(\ell,s).
+$$
+
+The radial convergence is uniform in $$\ell$$ and locally uniform in $$s$$, so $$b_*$$ is continuous.
+
+Let
+
+$$
+M(r)=\int_0^rm(t)\,dt.
+$$
+
+For all $$\ell,\ell'$$,
+
+$$
+\|b_*(\ell,s)-b_*(\ell',s)\|
+\le
+2M(r)+\Omega(r,s).
+$$
+
+If $$\Omega(r,s)\to0$$, the right side tends to zero, proving independence of $$\ell$$.
+
+Conversely, if $$b$$ converges uniformly to a common value $$b_0(s)$$, then
+
+$$
+\Omega(r,s)
+\le
+2\sup_\ell\|b(r,\ell,s)-b_0(s)\|
+\to0.
+$$
+
+The quantitative estimate follows by taking $$r'\downarrow0$$ in the first inequality. $$\square$$
+
+### Viability preservation
+
+If the admissible projected backward channels form a closed subset
+
+$$
+\mathscr V_s\subset B
+$$
+
+and
+
+$$
+b(r,\ell,s)\in\mathscr V_s
+$$
+
+for every positive $$r$$, then
+
+$$
+b_0(s)\in\mathscr V_s.
+$$
+
+This supplies a direct proof of viability preservation at the singular trace.
+
+No appeal to contractibility of the cone is required.
+
+---
+
+## 10. Corollary — Hölder and finite-energy criteria
+
+### 10.1 Hölder criterion
+
+Suppose
+
+$$
+\|\partial_rb(r,\ell,s)\|
+\le
+Cr^{\beta-1},
+\qquad \beta>0.
+$$
+
+Then
+
+$$
+\boxed{
+\sup_{\ell}
+\|b(r,\ell,s)-b_0(s)\|
+\le
+\frac C\beta r^\beta
+}
+$$
+
+whenever the angular oscillation vanishes.
+
+This gives a computable regularity exponent for admissible singular-wall extension.
+
+### 10.2 Cone-gradient criterion
+
+Assume $$L$$ is a compact connected Riemannian link of diameter $$D_L$$, and equip its cone with metric
+
+$$
+dr^2+r^2g_L.
+$$
+
+Suppose the ordinary common-frame derivative satisfies
+
+$$
+\|Db(r,\ell,s)\|\le Cr^{\beta-1}
+$$
+
+for some $$\beta>0$$.
+
+Then
+
+$$
+\|\partial_rb\|\le Cr^{\beta-1},
+$$
+
+while for a unit link tangent vector $$v$$,
+
+$$
+\|D_\ell b(v)\|
+\le
+Cr^\beta.
+$$
+
+Integrating along shortest link paths gives
+
+$$
+\Omega(r,s)\le CD_Lr^\beta.
+$$
+
+Therefore the trace theorem applies automatically.
+
+### 10.3 An energy obstruction for nonconstant residual profiles
+
+For a circular link let
+
+$$
+u:(0,\varepsilon)\times S^1\to S^1
+$$
+
+be smooth and suppose each loop has winding number $$n$$.
+
+The angular Dirichlet energy on the annulus $$\delta<r<\varepsilon$$ satisfies
+
+$$
+\boxed{
+E_{\rm ang}(u)
+=
+\int_\delta^\varepsilon
+\frac1r
+\int_0^{2\pi}|\partial_\theta u|^2\,d\theta\,dr
+\ge
+2\pi n^2\log\frac{\varepsilon}{\delta}.
+}
+$$
+
+#### Proof
+
+Lift the circle parameterization locally to
+
+$$
+u=e^{i\phi}.
+$$
+
+For each $$r$$,
+
+$$
+\int_0^{2\pi}\partial_\theta\phi\,d\theta=2\pi n.
+$$
+
+Cauchy–Schwarz gives
+
+$$
+\int_0^{2\pi}|\partial_\theta u|^2\,d\theta
+=
+\int_0^{2\pi}|\partial_\theta\phi|^2\,d\theta
+\ge
+2\pi n^2.
+$$
+
+Integrate in $$r$$. $$\square$$
+
+Thus finite angular energy excludes all nonzero integer winding profiles.
+
+It does **not** by itself prove continuous extendability of every degree-zero map. Radial trace control is still needed.
+
+This is a useful bridge between the paper's conical geometry and its proposed topological obstructions.
+
+---
+
+## 11. Theorem — exact factorization criterion for projected wall transport
+
+The exit-path proof repeatedly assumes that two ways of composing projections differ by an invertible residual gauge.
+
+This is a substantive assumption, not a consequence of using a common frame.
+
+Let
+
+$$
+P_{\alpha\beta}:V_\alpha\to V_\beta
+$$
+
+be surjective linear maps for incident strata.
+
+For
+
+$$
+\gamma\prec\beta\prec\alpha,
+$$
+
+put
+
+$$
+A=P_{\beta\gamma}P_{\alpha\beta},
+\qquad
+B=P_{\alpha\gamma}.
+$$
+
+Both maps go from $$V_\alpha$$ to $$V_\gamma$$.
+
+### Theorem
+
+There exists an invertible linear map
+
+$$
+u_{\alpha\beta\gamma}\in GL(V_\gamma)
+$$
+
+such that
+
+$$
+P_{\beta\gamma}P_{\alpha\beta}
+=
+u_{\alpha\beta\gamma}P_{\alpha\gamma}
+$$
+
+if and only if
+
+$$
+\boxed{
+\ker(P_{\beta\gamma}P_{\alpha\beta})
+=
+\ker P_{\alpha\gamma}.
+}
+$$
+
+When it exists, $$u_{\alpha\beta\gamma}$$ is unique.
+
+### Proof
+
+Necessity follows because composition with an invertible map does not change the kernel.
+
+Conversely, suppose
+
+$$
+\ker A=\ker B.
+$$
+
+Define
+
+$$
+u(Bv)=Av.
+$$
+
+If $$Bv=Bw$$, then
+
+$$
+v-w\in\ker B=\ker A,
+$$
+
+so $$Av=Aw$$. Thus $$u$$ is well-defined.
+
+Surjectivity of $$B$$ makes $$u$$ a map on all of $$V_\gamma$$.
+
+Surjectivity of $$A$$ implies surjectivity of $$u$$.
+
+If $$u(Bv)=0$$, then $$Av=0$$, hence $$Bv=0$$. Thus $$u$$ is injective.
+
+Finally, if $$uB=u'B$$, surjectivity of $$B$$ gives $$u=u'$$. $$\square$$
+
+### Counterexample to the current proof
+
+Take
+
+$$
+V_\alpha=\mathbb R^2,\qquad
+V_\beta=V_\gamma=\mathbb R,
+$$
+
+and set
+
+$$
+P_{\alpha\beta}(x,y)=x,\qquad
+P_{\beta\gamma}(x)=x,\qquad
+P_{\alpha\gamma}(x,y)=y.
+$$
+
+All maps are surjective and constant in the chosen frames.
+
+Nevertheless,
+
+$$
+\ker(P_{\beta\gamma}P_{\alpha\beta})
+=
+\{(0,y)\},
+$$
+
+while
+
+$$
+\ker P_{\alpha\gamma}
+=
+\{(x,0)\}.
+$$
+
+No invertible residual gauge can identify the two maps.
+
+Thus the common-frame property alone cannot establish the manuscript's `thm:exit-path-pseudofunctor`.
+
+---
+
+## 12. Corollary — corrected nonabelian coherence identity
+
+The manuscript's proposed cocycle equation omits transport of the gauge acting on the intermediate stratum. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+Assume that the relevant automorphisms preserve the kernels needed to descend them.
+
+Define
+
+$$
+\rho_{\gamma\delta}(u)
+$$
+
+by
+
+$$
+P_{\gamma\delta}u
+=
+\rho_{\gamma\delta}(u)P_{\gamma\delta}.
+$$
+
+This is well-defined when $$u$$ preserves $$\ker P_{\gamma\delta}$$.
+
+For a chain
+
+$$
+\delta\prec\gamma\prec\beta\prec\alpha,
+$$
+
+the correct identity is
+
+$$
+\boxed{
+u_{\beta\gamma\delta}
+u_{\alpha\beta\delta}
+=
+\rho_{\gamma\delta}(u_{\alpha\beta\gamma})
+u_{\alpha\gamma\delta}.
+}
+$$
+
+### Proof
+
+Compute the triple projection in two ways.
+
+First,
+
+$$
+\begin{aligned}
+P_{\gamma\delta}P_{\beta\gamma}P_{\alpha\beta}
+&=
+P_{\gamma\delta}u_{\alpha\beta\gamma}P_{\alpha\gamma}\\
+&=
+\rho_{\gamma\delta}(u_{\alpha\beta\gamma})
+u_{\alpha\gamma\delta}P_{\alpha\delta}.
+\end{aligned}
+$$
+
+Second,
+
+$$
+\begin{aligned}
+P_{\gamma\delta}P_{\beta\gamma}P_{\alpha\beta}
+&=
+u_{\beta\gamma\delta}P_{\beta\delta}P_{\alpha\beta}\\
+&=
+u_{\beta\gamma\delta}u_{\alpha\beta\delta}
+P_{\alpha\delta}.
+\end{aligned}
+$$
+
+Cancel the surjective map $$P_{\alpha\delta}$$. $$\square$$
+
+The untwisted equality printed in the paper follows only when the coefficient transport $$\rho_{\gamma\delta}$$ is trivial on the relevant elements.
+
+In particular, **abelianity does not imply trivial coefficient transport**.
+
+For example, $$\mathbb Z$$ is abelian but admits the nontrivial automorphism
+
+$$
+n\longmapsto-n.
+$$
+
+### Viability-compatible strengthening
+
+Let $$C_\alpha,C_\gamma$$ be viability cones.
+
+If
+
+$$
+A(C_\alpha)=C_\gamma=B(C_\alpha),
+$$
+
+then the induced $$u$$ satisfies
+
+$$
+u(C_\gamma)=C_\gamma.
+$$
+
+Indeed,
+
+$$
+u(C_\gamma)=u(B(C_\alpha))=A(C_\alpha)=C_\gamma.
+$$
+
+Thus the actual gauge group can be taken to be the cone-preserving automorphism group, not merely $$GL(V_\gamma)$$, under an explicit verifiable condition.
+
+---
+
+## 13. Quantitative projection defect
+
+This gives a computable measure of the failure of the proposed pseudofunctor structure.
+
+Let $$V_\alpha,V_\gamma$$ be finite-dimensional Hilbert spaces.
+
+Let
+
+$$
+A=P_{\beta\gamma}P_{\alpha\beta},
+\qquad
+B=P_{\alpha\gamma},
+$$
+
+with $$B$$ surjective.
+
+Let $$B^\dagger$$ be its Moore–Penrose right inverse.
+
+Set
+
+$$
+u_*=AB^\dagger.
+$$
+
+Then
+
+$$
+A-u_*B
+=
+A(I-B^\dagger B).
+$$
+
+Since
+
+$$
+I-B^\dagger B
+$$
+
+is the orthogonal projection onto $$\ker B$$,
+
+$$
+\boxed{
+\inf_{u\in\operatorname{End}(V_\gamma)}
+\|A-uB\|_{\rm op}
+=
+\|A|_{\ker B}\|_{\rm op}.
+}
+$$
+
+### Proof
+
+For every $$u$$,
+
+$$
+(A-uB)v=Av,\qquad v\in\ker B,
+$$
+
+so
+
+$$
+\|A-uB\|_{\rm op}
+\ge
+\|A|_{\ker B}\|_{\rm op}.
+$$
+
+Taking $$u=u_*$$ achieves the reverse inequality by orthogonal projection. $$\square$$
+
+The quantity
+
+$$
+\boxed{
+\mathfrak d_{\alpha\beta\gamma}
+=
+\left\|
+P_{\beta\gamma}P_{\alpha\beta}
+\big|_{\ker P_{\alpha\gamma}}
+\right\|_{\rm op}
+}
+$$
+
+is therefore a precise **projection-composition defect**.
+
+For surjective $$A,B$$ with the same codomain, its vanishing is equivalent to the kernel equality of the previous theorem.
+
+This is an especially promising upgrade because it converts an abstract compatibility hypothesis into an independently testable quantity.
+
+Note that additional constraints on the permissible gauge group may make the constrained minimum larger.
+
+---
+
+# Part IV — A rigorous replacement for the codimension-two theorem
+
+## 14. Separate descent from extension
+
+The paper currently claims that a descent datum is effective if and only if an obstruction vanishes.
+
+But if $$\mathfrak O$$ is already a 2-stack and the data satisfy the full descent conditions on a cover of $$X$$, effectiveness is part of the stack property.
+
+What may fail is:
+
+1. completion of partial descent data into coherent descent data;
+2. extension of a specified object from $$U=X\setminus D$$ to $$X$$;
+3. lifting a global object through a specified morphism of stacks;
+4. extension of a chosen lift from $$U$$ to $$X$$.
+
+These should be formulated separately.
+
+### Correct universal extension object
+
+Let $$\mathfrak O$$ be a stack of spaces of viable optics and equivalences.
+
+For prescribed
+
+$$
+\mathcal O_U\in\mathfrak O(U),
+$$
+
+define
+
+$$
+\boxed{
+\operatorname{Ext}_X(\mathcal O_U)
+=
+\operatorname{hofib}_{\mathcal O_U}
+\left(
+\mathfrak O(X)\to\mathfrak O(U)
+\right).
+}
+$$
+
+An object of this space is a pair
+
+$$
+(\mathcal O_X,\varphi),
+\qquad
+\varphi:\mathcal O_X|_U\simeq\mathcal O_U.
+$$
+
+This formulation automatically records the specified boundary identification.
+
+Existence means
+
+$$
+\pi_0\operatorname{Ext}_X(\mathcal O_U)\ne\varnothing.
+$$
+
+Uniqueness up to equivalence means this set has one element.
+
+Contractible uniqueness is stronger: it requires the whole extension space to be contractible.
+
+---
+
+## 15. Theorem — exact conical block reduction
+
+This should become the main general theorem of the paper.
+
+### Hypotheses
+
+Let
+
+$$
+D=\bigsqcup_{\delta}S_\delta
+$$
+
+be a closed singular locus.
+
+Suppose $$D$$ admits pairwise-disjoint open conical neighborhoods $$T_\delta$$.
+
+Set
+
+$$
+U=X\setminus D,\qquad
+T_\delta^\times=T_\delta\setminus S_\delta.
+$$
+
+Let $$\mathfrak O$$ be a stack of spaces.
+
+### Theorem
+
+For every $$\mathcal O_U\in\mathfrak O(U)$$,
+
+$$
+\boxed{
+\operatorname{Ext}_X(\mathcal O_U)
+\simeq
+\prod_\delta
+\operatorname{hofib}_{\mathcal O_U|_{T_\delta^\times}}
+\left(
+\mathfrak O(T_\delta)
+\longrightarrow
+\mathfrak O(T_\delta^\times)
+\right).
+}
+$$
+
+### Proof
+
+Put
+
+$$
+T=\coprod_\delta T_\delta.
+$$
+
+The cover
+
+$$
+X=U\cup T
+$$
+
+gives, by stack descent,
+
+$$
+\mathfrak O(X)
+\simeq
+\mathfrak O(U)
+\times^h_{\mathfrak O(U\cap T)}
+\mathfrak O(T).
+$$
+
+Since the blocks are disjoint,
+
+$$
+\mathfrak O(T)\simeq\prod_\delta\mathfrak O(T_\delta),
+$$
+
+and
+
+$$
+\mathfrak O(U\cap T)
+\simeq\prod_\delta\mathfrak O(T_\delta^\times).
+$$
+
+Taking the homotopy fiber over the fixed object $$\mathcal O_U$$ yields the formula. $$\square$$
+
+### Consequences
+
+A global extension exists if and only if every local extension space is nonempty.
+
+No cohomological degree, coefficient group, or center has yet been presumed.
+
+This theorem gives exactly the local-to-global reduction the paper needs.
+
+It also properly explains when distinct singular blocks can be treated independently.
+
+If the blocks overlap, replace the product by the corresponding Čech homotopy limit.
+
+---
+
+## 16. Theorem — relative lifting-gerbe obstruction
+
+This supplies the rigorous version of the intended $$\mathbb Z_2$$-gerbe argument.
+
+Lifting gerbes associated with central extensions are established geometric constructions. The obstruction is determined by the actual central extension, not by a generic assertion that the ambient residual group has a particular center. ([arxiv.org](https://arxiv.org/pdf/math/0106179?utm_source=openai#page=1))
+
+### Hypotheses
+
+Let
+
+$$
+1\longrightarrow A
+\longrightarrow\widetilde G
+\xrightarrow{p}G
+\longrightarrow1
+$$
+
+be a central extension of topological groups with discrete abelian kernel $$A$$, admitting local sections.
+
+Let $$P\to X$$ be a principal $$G$$-bundle representing the observable frame data.
+
+Let
+
+$$
+\widetilde P_U\to U
+$$
+
+be a specified lift over $$U=X\setminus D$$, equipped with an identification
+
+$$
+\widetilde P_U\times_{\widetilde G}G
+\simeq P|_U.
+$$
+
+Assume the pair $$(X,U)$$ has a suitable CW or equivalent sheaf-cohomological model.
+
+### Theorem
+
+There is a canonical relative obstruction
+
+$$
+\boxed{
+o(P,\widetilde P_U)
+\in H^2(X,U;A)
+}
+$$
+
+such that a lift over $$X$$ extending the prescribed lift on $$U$$ exists if and only if
+
+$$
+\boxed{o(P,\widetilde P_U)=0.}
+$$
+
+When extensions exist:
+
+- their equivalence classes, with the prescribed identification over $$U$$, form a torsor under
+  $$
+  H^1(X,U;A);
+  $$
+- their automorphisms relative to $$U$$ are
+  $$
+  H^0(X,U;A).
+  $$
+
+### Proof
+
+The central extension yields a homotopy fiber sequence
+
+$$
+BA\longrightarrow B\widetilde G\longrightarrow BG.
+$$
+
+Because $$A$$ is discrete abelian,
+
+$$
+BA\simeq K(A,1).
+$$
+
+Let
+
+$$
+c:X\to BG
+$$
+
+classify $$P$$.
+
+Pull back the displayed fibration along $$c$$:
+
+$$
+E_c\longrightarrow X.
+$$
+
+A section is exactly a lift of $$P$$, up to the corresponding homotopy-coherent identification.
+
+The prescribed lift on $$U$$ is a specified section over $$U$$.
+
+The fiber is $$K(A,1)$$, so the only potentially nonzero obstruction group for the relative section problem is
+
+$$
+H^2(X,U;A).
+$$
+
+Centrality makes the coefficient action trivial.
+
+The standard relative obstruction construction therefore gives the class $$o$$, and because all higher homotopy groups of the fiber vanish, no higher obstruction remains.
+
+When solutions exist, differences of solutions are classified by relative $$A$$-torsors, giving the $$H^1$$-torsor.
+
+Automorphisms of a fixed lift trivialized on $$U$$ are relative sections of the constant kernel sheaf, giving $$H^0$$. $$\square$$
+
+### Important scope
+
+The lifting group $$\widetilde G$$, observable group $$G$$, and central kernel $$A$$ must be **constructed from or explicitly declared as part of the optic realization**.
+
+They cannot be deduced merely from normal flatness or Whitney regularity.
+
+---
+
+## 17. Concrete viable-optics realization of the lifting theorem
+
+To prevent the revised paper from becoming a general obstruction-theory paper with optics attached only as terminology, construct an explicit residual model.
+
+Let $$K\subset V$$ be a closed convex viable state carrier.
+
+Let $$P\to X$$ be an observable principal $$G$$-bundle.
+
+Suppose:
+
+1. $$G$$ acts on $$V$$ preserving $$K$$;
+2. $$\widetilde G$$ acts on a residual carrier $$M$$;
+3. the state action of $$\widetilde G$$ factors through $$G$$;
+4. the kernel $$A$$ acts trivially on observable state and costate channels;
+5. the residual memory retains the $$A$$-action;
+6. the chosen model optic is equivariant for these actions.
+
+For example, choose
+
+$$
+G=U(1),
+\qquad
+\widetilde G=U(1),
+\qquad
+p(z)=z^n,
+$$
+
+$$
+A=\mu_n=\{z:z^n=1\}.
+$$
+
+Use
+
+$$
+K=\mathbb D,\qquad M=U(1).
+$$
+
+Let $$\widetilde g\in\widetilde G$$ act by
+
+$$
+(z,m)\longmapsto
+(\widetilde g^{\,n}z,\widetilde g\,m).
+$$
+
+Take forward dynamics
+
+$$
+F(z,m)=(\lambda z,m),
+\qquad 0<\lambda<1,
+$$
+
+with the adjoint state channel
+
+$$
+F^\sharp(p)=\lambda p.
+$$
+
+The forward dynamics preserves the disk and commutes with the group action:
+
+$$
+F(\widetilde g^{\,n}z,\widetilde g\,m)
+=
+(\widetilde g^{\,n}\lambda z,\widetilde g\,m).
+$$
+
+The adjoint channel commutes with the induced dual action.
+
+The central kernel $$\mu_n$$ acts nontrivially on residual memory but trivially on the observable state.
+
+Therefore a lift of the observable frame bundle constructs a globally valid residual-bearing viable optic by associated bundles.
+
+Conversely, **define the restricted category of framed residual realizations to include the lift and its compatible identification with $$P$$**. Then every such realization determines a lift.
+
+Within this explicit model, the extension groupoid of residual-bearing optics is equivalent to the lifting groupoid.
+
+Thus the previous obstruction theorem becomes an actual theorem about a specified family of viable optics, rather than an analogy.
+
+---
+
+# Part V — Reconstructing the worked example
+
+## 18. Three independent errors in the original three-sector example
+
+The manuscript specifies
+
+$$
+g_{12}=1,\qquad
+g_{23}=1,\qquad
+g_{31}=-1
+$$
+
+but reports a codimension-one clutching product of $$+1$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+### Error 1 — wrong product
+
+Directly,
+
+$$
+\boxed{
+g_{31}g_{23}g_{12}=-1.
+}
+$$
+
+There is no interpretation of the literal product of those three displayed group elements that gives $$+1$$.
+
+### Error 2 — double counting
+
+The three continuous angular transport contributions give
+
+$$
+(e^{i\pi/3})^3=-1.
+$$
+
+Including the seam contribution gives
+
+$$
+(-1)(-1)=+1.
+$$
+
+Thus the paper simultaneously counts the same half-twist as continuous angular transport and as discontinuous seam transport.
+
+A consistent computation must specify the trivialization and include the transition functions exactly once.
+
+### Error 3 — the proposed gauge does not intertwine the dynamics
+
+Suppose residual dynamics on adjacent charts are
+
+$$
+F_i(m)=a_im,\qquad
+F_j(m)=a_jm,
+$$
+
+and the transition is
+
+$$
+g(m)=hm
+$$
+
+for $$a_i,a_j,h\in U(1)$$.
+
+The required conjugacy equation is
+
+$$
+gF_i=F_jg.
+$$
+
+Hence
+
+$$
+ha_i=a_jh.
+$$
+
+Since $$U(1)$$ is abelian,
+
+$$
+a_i=a_j.
+$$
+
+No residual phase rotation can conjugate multiplication by $$-1$$ into multiplication by $$+1$$.
+
+Therefore the proposed seam gauge does not reconcile the two residual endomorphisms under the ordinary gauge-conjugation interpretation of optic equivalence.
+
+This is a fundamental reason to replace the worked example rather than merely editing its arithmetic.
+
+---
+
+## 19. Replacement example — the three-sector square-root residual obstruction
+
+Set
+
+$$
+X=\mathbb R^2,\qquad
+U=\mathbb R^2\setminus\{0\}.
+$$
+
+Retain the manuscript's three-sector stratification.
+
+Let the observable bundle be trivial:
+
+$$
+P=X\times U(1).
+$$
+
+Use the central double cover
+
+$$
+1\longrightarrow\mu_2
+\longrightarrow U(1)
+\xrightarrow{z\mapsto z^2}
+U(1)
+\longrightarrow1.
+$$
+
+Here
+
+$$
+\mu_2=\{-1,+1\}
+$$
+
+is now derived from an actual group extension.
+
+### 19.1 The prescribed punctured lift
+
+Let the lifted bundle over $$U$$ also be trivial:
+
+$$
+\widetilde P_U=U\times U(1).
+$$
+
+Specify its map to the observable bundle by
+
+$$
+\boxed{
+\lambda_U(x,m)
+=
+\left(x,\frac{x}{|x|}m^2\right).
+}
+$$
+
+Writing $$x=re^{i\theta}$$,
+
+$$
+\lambda_U(r,\theta,m)
+=
+(r,\theta,e^{i\theta}m^2).
+$$
+
+The observable reference section $$1\in U(1)$$ admits local residual lifts
+
+$$
+m_j(\theta)=e^{-i\theta/2}
+$$
+
+for a local branch of $$\theta$$ in sector $$j$$.
+
+On overlaps, the ratio between two such lifts lies in
+
+$$
+\mu_2.
+$$
+
+Choose branches so that the seam data are
+
+$$
+g_{12}=1,\qquad
+g_{23}=1,\qquad
+g_{31}=-1.
+$$
+
+Every local transition is valid, the cocycle conditions hold, and the resulting $$\mu_2$$-torsor has nontrivial meridional monodromy.
+
+### 19.2 Nonextendability proof
+
+Suppose the specified lift extended across $$X$$.
+
+Because $$X$$ is contractible, trivialize the extended $$U(1)$$-bundle.
+
+Its map to $$P$$ then has the form
+
+$$
+\lambda_X(x,m)
+=
+(x,h_X(x)m^2)
+$$
+
+for some continuous function
+
+$$
+h_X:X\to U(1).
+$$
+
+An isomorphism with the prescribed lift over $$U$$ is multiplication by a function
+
+$$
+a:U\to U(1).
+$$
+
+Compatibility implies, with one choice of comparison orientation,
+
+$$
+\frac{x}{|x|}
+=
+h_X(x)a(x)^2.
+$$
+
+Restrict to a meridional circle.
+
+Taking degrees,
+
+$$
+1
+=
+\deg(h_X|_{S^1})+2\deg(a|_{S^1}).
+$$
+
+But $$h_X|_{S^1}$$ extends across the disk, so
+
+$$
+\deg(h_X|_{S^1})=0.
+$$
+
+This would imply
+
+$$
+1=2\deg(a|_{S^1}),
+$$
+
+which is impossible.
+
+Therefore the specified residual lift does not extend.
+
+The obstruction is the nonzero element
+
+$$
+\boxed{
+o(P,\widetilde P_U)
+\in
+H^2(\mathbb R^2,\mathbb R^2\setminus\{0\};\mu_2)
+\cong\mathbb Z_2.
+}
+$$
+
+### 19.3 What the corrected example establishes
+
+It now establishes all of the following without inconsistency:
+
+- observable viability holds globally;
+- local residual choices exist;
+- pairwise wall matching is coherent;
+- a prescribed residual realization exists on the punctured plane;
+- the residual lift cannot be extended across the origin;
+- the obstruction is a genuine relative $$\mathbb Z_2$$ lifting class.
+
+This is a much stronger example than the original numerical phase calculation.
+
+---
+
+## 20. New theorem — arbitrary $$n$$-fold residual lifting and charge classification
+
+Replace the original arbitrary-real-twist family, for the gerbe component of the argument, by the following exact classification.
+
+Let
+
+$$
+p_n:U(1)\to U(1),
+\qquad p_n(z)=z^n.
+$$
+
+Let the prescribed punctured lift be
+
+$$
+\lambda_m(r,\theta,z)
+=
+(r,\theta,e^{im\theta}z^n),
+$$
+
+with
+
+$$
+m\in\mathbb Z.
+$$
+
+### Theorem
+
+The extension obstruction is
+
+$$
+\boxed{
+o_{n,m}=m\bmod n
+\in\mathbb Z/n.
+}
+$$
+
+The specified residual lift extends if and only if
+
+$$
+\boxed{n\mid m.}
+$$
+
+The meridional residual monodromy is, up to orientation convention,
+
+$$
+\boxed{
+\operatorname{Hol}_{\rm res}
+=
+e^{2\pi im/n}.
+}
+$$
+
+### Proof
+
+Necessity follows from the same degree computation:
+
+$$
+m=\deg h_X+n\deg a=n\deg a.
+$$
+
+Conversely, if
+
+$$
+m=nk,
+$$
+
+take the globally trivial lift with
+
+$$
+h_X=1
+$$
+
+and use the punctured gauge
+
+$$
+a(r,\theta)=e^{ik\theta}.
+$$
+
+Then
+
+$$
+a^n=e^{im\theta},
+$$
+
+giving the required comparison.
+
+Two prescribed lifts with indices $$m,m'$$ are isomorphic over the fixed observable bundle precisely when
+
+$$
+m-m'\in n\mathbb Z.
+$$
+
+This identifies their relative obstruction classes with $$\mathbb Z/n$$. $$\square$$
+
+### Consequence — residual refinement law
+
+If
+
+$$
+n\mid N,
+$$
+
+there is a compatible map of central extensions
+
+$$
+\mu_N\to\mu_n,\qquad
+z\mapsto z^{N/n}.
+$$
+
+The obstruction transforms by
+
+$$
+\boxed{
+o_{N,m}\longmapsto o_{n,m}.
+}
+$$
+
+Equivalently,
+
+$$
+m\bmod N\longmapsto m\bmod n.
+$$
+
+Thus a finer residual representation can detect an obstruction invisible to a coarser representation.
+
+For example,
+
+$$
+m=2:
+$$
+
+$$
+o_{2,2}=0,
+\qquad
+o_{4,2}=2\ne0.
+$$
+
+This gives a natural connection with the companion paper's theme of observable restrictions and hidden residual structure.
+
+---
+
+## 21. Retain the continuous twist family — but as a different theorem
+
+The original arbitrary real parameter
+
+$$
+\alpha\in\mathbb R
+$$
+
+can still be used.
+
+It describes a flat connection on the punctured plane, rather than an automatically $$\mathbb Z_2$$-valued gerbe.
+
+Take
+
+$$
+\nabla_\alpha=d-i\alpha\,d\theta.
+$$
+
+Its meridional holonomy is
+
+$$
+\boxed{
+\operatorname{Hol}_1(\nabla_\alpha)
+=
+e^{2\pi i\alpha}.
+}
+$$
+
+This is ordinary path holonomy.
+
+The distinction between thin-path transport of ordinary connections and genuine surface transport of higher connections is developed in the work of Schreiber–Waldorf and Baez–Schreiber. ([arxiv.org](https://arxiv.org/abs/0705.0452?utm_source=openai))
+
+### Extension theorem for the flat connection
+
+A flat connection $$\nabla_\alpha$$ is gauge equivalent on the punctured disk to the restriction of a smooth flat connection on the disk if and only if
+
+$$
+\boxed{\alpha\in\mathbb Z.}
+$$
+
+#### Proof
+
+Any smooth flat connection on the disk has trivial holonomy because the disk is simply connected.
+
+Thus necessity follows from
+
+$$
+e^{2\pi i\alpha}=1.
+$$
+
+Conversely, if $$\alpha=n\in\mathbb Z$$, then
+
+$$
+g=e^{in\theta}
+$$
+
+is a single-valued gauge function on the punctured disk.
+
+It transforms $$\nabla_n$$ into the trivial connection, which extends smoothly. $$\square$$
+
+### Important qualification
+
+The prescribed function
+
+$$
+e^{in\theta}
+$$
+
+itself does not extend continuously across the origin when $$n\ne0$$.
+
+Therefore:
+
+| Extension problem | Criterion |
+|---|---|
+| Extend the prescribed map $$e^{in\theta}$$ continuously | $$n=0$$ |
+| Extend the flat connection up to punctured gauge | $$\alpha\in\mathbb Z$$ |
+| Extend the prescribed $$n$$-fold residual lift of winding $$m$$ | $$m\equiv0\pmod n$$ |
+| Extend the underlying topological $$U(1)$$-bundle from the circle | Always possible |
+
+The last distinction follows from the classification of complex line bundles: the circle has no nontrivial second integral cohomology. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html?utm_source=openai))
+
+The manuscript currently treats these as essentially the same question.
+
+---
+
+# Part VI — A more substantial theoretical contribution: charge conservation
+
+## 22. Theorem — local defect charges satisfy a global conservation law
+
+This is one of the most valuable potential upgrades to the paper.
+
+Let $$X$$ be an oriented smooth manifold, and let
+
+$$
+D=\bigsqcup_{j=1}^rD_j
+$$
+
+be a finite union of disjoint connected closed oriented codimension-two submanifolds with oriented normal bundles.
+
+Set
+
+$$
+U=X\setminus D.
+$$
+
+Let $$A$$ be a constant abelian coefficient group.
+
+By excision and the Thom isomorphism,
+
+$$
+H^2(X,U;A)
+\cong
+\bigoplus_{j=1}^{r}H^0(D_j;A)
+\cong A^r.
+$$
+
+The long exact sequence gives
+
+$$
+H^1(X;A)
+\longrightarrow
+H^1(U;A)
+\xrightarrow{\partial}
+A^r
+\xrightarrow{\mathcal G}
+H^2(X;A).
+$$
+
+Here the last map is the sum of the codimension-two Gysin maps:
+
+$$
+\mathcal G(q_1,\ldots,q_r)
+=
+\sum_j(i_j)_!(q_j).
+$$
+
+### Theorem
+
+Let an $$A$$-torsor on $$U$$ have meridional charges
+
+$$
+q=(q_1,\ldots,q_r)\in A^r.
+$$
+
+Then
+
+$$
+\boxed{
+\sum_j(i_j)_!(q_j)=0.
+}
+$$
+
+Conversely, every charge vector satisfying this relation is realized by an $$A$$-torsor on $$U$$.
+
+The torsor extends to $$X$$ if and only if every charge vanishes.
+
+### Proof
+
+The boundary homomorphism
+
+$$
+\partial:H^1(U;A)\to H^2(X,U;A)
+$$
+
+restricts on each normal disk to
+
+$$
+H^1(S^1;A)\xrightarrow{\sim}H^2(D^2,S^1;A).
+$$
+
+Thus under the Thom identification the image of a torsor is exactly its meridional charge vector.
+
+Exactness gives
+
+$$
+\operatorname{im}\partial=\ker\mathcal G.
+$$
+
+This proves both necessity and realization.
+
+The extension criterion follows from exactness at $$H^1(U;A)$$. $$\square$$
+
+The ingredients are ordinary relative cohomology and Thom theory; the useful application here is the resulting constraint on globally realizable residual defects. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf))
+
+---
+
+## 23. Corollary — parity law on a closed surface
+
+Let $$X$$ be a closed connected oriented surface and
+
+$$
+D=\{p_1,\ldots,p_r\}.
+$$
+
+Then
+
+$$
+H^2(X;A)\cong A.
+$$
+
+Each positively oriented point contributes the identity under the Gysin map.
+
+Therefore
+
+$$
+\boxed{
+q_1+\cdots+q_r=0.
+}
+$$
+
+For
+
+$$
+A=\mathbb Z_2,
+$$
+
+this means:
+
+$$
+\boxed{
+\text{The number of nontrivial square-root residual defects is even.}
+}
+$$
+
+### Example
+
+On $$S^2$$:
+
+- one isolated $$\mathbb Z_2$$ torsor defect cannot occur;
+- two nontrivial defects can occur;
+- four nontrivial defects can occur.
+
+The total charge can vanish while the specified punctured residual object remains nonextendable, because each local component must separately vanish for extension.
+
+Thus the following are different conditions:
+
+$$
+\sum_jq_j=0
+$$
+
+and
+
+$$
+q_j=0\quad\forall j.
+$$
+
+The first is global **realizability** of the defect pattern.
+
+The second is **removability** of the prescribed defects.
+
+That distinction would substantially strengthen the paper's discussion of multiple corners.
+
+---
+
+## 24. Stronger theorem — background observable topology shifts the conservation law
+
+Let $$P\to X$$ be a fixed observable $$G$$-bundle with central lifting obstruction
+
+$$
+o(P)\in H^2(X;A).
+$$
+
+Suppose it admits a specified lift on $$U$$.
+
+Then the relative obstruction
+
+$$
+o(P,\widetilde P_U)\in H^2(X,U;A)
+$$
+
+maps to $$o(P)$$ under the natural forgetful map.
+
+Consequently, under the Thom decomposition,
+
+$$
+\boxed{
+\sum_j(i_j)_!(q_j)=o(P).
+}
+$$
+
+This follows by naturality of the relative obstruction construction.
+
+Conversely, fixing one punctured lift, changing it by an $$A$$-torsor of class
+
+$$
+a\in H^1(U;A)
+$$
+
+changes the relative obstruction by
+
+$$
+\partial a
+$$
+
+up to the chosen sign convention.
+
+Exactness therefore implies that the set of realizable charge vectors is precisely the affine fiber
+
+$$
+\boxed{
+\mathcal G^{-1}(o(P)).
+}
+$$
+
+### Concrete square-root consequence
+
+For
+
+$$
+p_n:U(1)\to U(1),\qquad z\mapsto z^n,
+$$
+
+the obstruction to an $$n$$-th root of a complex line bundle $$P$$ is
+
+$$
+c_1(P)\bmod n.
+$$
+
+On a closed oriented surface,
+
+$$
+\boxed{
+\sum_{j=1}^{r}q_j
+\equiv
+\langle c_1(P),[X]\rangle
+\pmod n.
+}
+$$
+
+For the square-root case,
+
+$$
+\boxed{
+\#\{\text{odd residual defects}\}
+\equiv
+\deg(P)
+\pmod2.
+}
+$$
+
+A background observable bundle of odd degree can therefore support a single odd residual defect.
+
+This is a mathematically meaningful connection between observable geometry and hidden residual topology that is absent from the current manuscript.
+
+---
+
+# Part VII — The higher-codimension theory
+
+## 25. Why Theorem F does not follow from its stated hypotheses
+
+The manuscript assumes:
+
+- a coherent refinement to an exit-path $$\infty$$-functor;
+- local constancy of automorphism coefficients.
+
+It then claims that a glued lower-codimension object canonically trivializes all lower Postnikov stages around a higher stratum. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+That inference is false.
+
+A coherent local system is not necessarily trivial.
+
+Local constancy is not global triviality.
+
+A descent datum is not a nullhomotopy of its classifying map.
+
+---
+
+## 26. Counterexample — discrete residual symmetry does not imply automatic higher gluing
+
+Take
+
+$$
+X=C(T^2),
+$$
+
+the cone on the 2-torus.
+
+The cone point is an isolated codimension-three singularity.
+
+Let
+
+$$
+U=X\setminus\{\mathrm{apex}\}
+\simeq T^2.
+$$
+
+Choose the discrete residual group
+
+$$
+G=\mathbb Z_2.
+$$
+
+There exist nontrivial principal $$G$$-bundles on $$U$$, classified by
+
+$$
+H^1(T^2;\mathbb Z_2)
+\cong
+\mathbb Z_2^2.
+$$
+
+Take the torsor corresponding to
+
+$$
+(1,0).
+$$
+
+It is a perfectly coherent local system, and its automorphism coefficient system can be taken constant.
+
+There are no codimension-two singular strata at which an earlier obstruction must be resolved.
+
+However,
+
+$$
+X=C(T^2)
+$$
+
+is contractible, so every principal $$\mathbb Z_2$$-bundle on $$X$$ is trivial.
+
+The chosen torsor cannot extend.
+
+Meanwhile, the manuscript's proposed codimension-three band is
+
+$$
+\pi_1(\mathbb Z_2)=0.
+$$
+
+Its alleged obstruction therefore vanishes.
+
+This gives
+
+$$
+\boxed{
+\text{Vanishing top-stage band does not imply extendability.}
+}
+$$
+
+It also disproves the automatic discrete-symmetry corollary in its stated generality.
+
+A fully conical, trivial viable-state example is obtained by taking the disk contraction of Section 17 and allowing an independently retained finite residual torsor.
+
+The counterexample does not rely on any pathological dynamics.
+
+---
+
+## 27. Theorem — complete local extension criterion for residual bundles
+
+Let
+
+$$
+X=C(L)
+$$
+
+for a compact CW link $$L$$, and let
+
+$$
+U=X\setminus\{\mathrm{apex}\}\simeq L.
+$$
+
+Let a residual $$G$$-bundle be classified by
+
+$$
+c:L\to BG.
+$$
+
+### Theorem
+
+The residual bundle extends across the cone if and only if
+
+$$
+\boxed{
+[c]=0\in[L,BG].
+}
+$$
+
+### Proof
+
+If it extends, the classifying map extends from $$L$$ to the contractible cone.
+
+Restriction of that extension along the radial contraction gives a nullhomotopy of $$c$$.
+
+Conversely, any nullhomotopy
+
+$$
+H:L\times[0,1]\to BG
+$$
+
+with $$H(-,0)=c$$ and $$H(-,1)$$ constant descends through the cone quotient to a classifying map on $$C(L)$$.
+
+The resulting bundle extends the prescribed boundary bundle. $$\square$$
+
+This theorem is both simpler and more general than the current induction.
+
+It also shows exactly when one cohomology group can replace the whole classifying-map problem.
+
+---
+
+## 28. Corrected higher obstruction theorem
+
+Let
+
+$$
+Y=BG.
+$$
+
+Assume $$L$$ is a finite CW complex of dimension $$k-1$$.
+
+To decide whether
+
+$$
+c:L\to Y
+$$
+
+is nullhomotopic, use the full Postnikov tower of $$Y$$.
+
+The possible obstruction stages involve the homotopy groups
+
+$$
+\pi_j(Y)=\pi_{j-1}(G),
+\qquad 1\le j\le k-1.
+$$
+
+The first obstruction concerns
+
+$$
+\pi_1(Y)=\pi_0(G).
+$$
+
+For disconnected $$G$$, this is a potentially nonabelian monodromy problem.
+
+After choosing compatible lower-stage nullifications, successive relative obstructions lie in groups of the form
+
+$$
+\boxed{
+o_{j+1}
+\in
+H^{j+1}(C(L),L;\pi_j(Y)),
+}
+$$
+
+with the appropriate induced local coefficient systems.
+
+For constant coefficients this identifies with
+
+$$
+H^j(L;\pi_j(Y))
+$$
+
+for $$j\ge1$$.
+
+The successive classes may depend on the earlier choices and on the Postnikov $$k$$-invariants.
+
+The complete criterion is:
+
+> An extension exists if and only if there is a compatible sequence of partial extensions for which every successive obstruction vanishes.
+
+This is the appropriate relative obstruction-theory formulation. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf))
+
+### When the manuscript's proposed single top obstruction is valid
+
+A sufficient condition is
+
+$$
+Y\text{ is }(k-2)\text{-connected}.
+$$
+
+Then the first potentially nonzero group is
+
+$$
+\pi_{k-1}(Y)
+=
+\pi_{k-2}(G).
+$$
+
+Since
+
+$$
+\dim L=k-1,
+$$
+
+no higher stage can obstruct extension.
+
+In this case
+
+$$
+\boxed{
+c\text{ extends}
+\iff
+o_k(c)=0
+\in
+H^{k-1}(L;\pi_{k-2}(G)).
+}
+$$
+
+More generally, the same reduction is legitimate after supplying actual compatible nullifications of all lower stages and accounting for their possible ambiguity.
+
+These requirements must be stated separately from the manuscript's two existing hypotheses.
+
+---
+
+## 29. Corrected automatic gluing theorem for discrete residual groups
+
+### Theorem
+
+Let $$G$$ be a discrete group and $$L$$ a connected CW complex.
+
+A principal $$G$$-bundle over $$L$$ extends over $$C(L)$$ if and only if its monodromy representation
+
+$$
+\rho:\pi_1(L)\to G
+$$
+
+is trivial.
+
+In particular, every such bundle extends if
+
+$$
+\boxed{\pi_1(L)=0.}
+$$
+
+### Proof
+
+For discrete $$G$$,
+
+$$
+BG\simeq K(G,1).
+$$
+
+A classifying map
+
+$$
+L\to BG
+$$
+
+is nullhomotopic if and only if its induced representation is trivial, up to conjugacy.
+
+Apply the cone-extension theorem. $$\square$$
+
+### Correct replacement for Corollary D
+
+For isolated higher-codimension strata with simply connected links, and in the residual-bundle model with no additional dynamical extension obstruction, discrete symmetry groups create no additional local extension obstruction.
+
+This includes
+
+$$
+L=S^{k-1},\qquad k\ge3.
+$$
+
+It does not include arbitrary conical links.
+
+For a family over a positive-dimensional stratum, one must also address compatibility of the family of extensions.
+
+---
+
+## 30. Theorem — exact classification for spherical links
+
+This is where most of the paper's higher-charge calculations can be retained.
+
+Suppose an isolated singularity has link
+
+$$
+L=S^{k-1},\qquad k\ge3.
+$$
+
+Assume $$G$$ is a connected topological group with the usual classifying-space hypotheses.
+
+Then
+
+$$
+[S^{k-1},BG]
+\cong
+\pi_{k-1}(BG)
+\cong
+\pi_{k-2}(G).
+$$
+
+Hence the local residual-bundle obstruction is
+
+$$
+\boxed{
+q_k\in\pi_{k-2}(G).
+}
+$$
+
+It vanishes if and only if the bundle extends across the cone.
+
+For disconnected groups, retain a basepoint/framing or account for the component-group action on the higher homotopy classes.
+
+### Corrected table
+
+| Codimension | Link | Discrete $$G$$ | $$U(1)$$ | $$SU(2)$$ |
+|---:|---|---:|---:|---:|
+| 2 | $$S^1$$ | Conjugacy classes in $$G$$ | $$0$$ for underlying bundles | $$0$$ for underlying bundles |
+| 3 | $$S^2$$ | $$0$$ | $$\mathbb Z$$ | $$0$$ |
+| 4 | $$S^3$$ | $$0$$ | $$0$$ | $$0$$ |
+| 5 | $$S^4$$ | $$0$$ | $$0$$ | $$\mathbb Z$$ |
+
+The paper's table for codimensions three through five is consistent with this restricted interpretation. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The codimension-two row is essential because it explains why the original half-angle example requires additional connection or lifting structure.
+
+An ordinary topological principal $$U(1)$$-bundle on $$S^1$$ cannot provide the asserted obstruction.
+
+---
+
+## 31. Codimension-three $$U(1)$$ charge — corrected proof
+
+The paper uses
+
+$$
+g_{+-}(z)=z^m
+$$
+
+as an equatorial clutching function but identifies its degree with
+
+$$
+H^1(S^1;U(1))\cong\mathbb Z.
+$$
+
+That is not the correct identification for the ordinary constant coefficient group $$U(1)$$.
+
+The appropriate classification is
+
+$$
+\boxed{
+[S^1,U(1)]
+=
+\pi_1(U(1))
+\cong\mathbb Z.
+}
+$$
+
+Clutching the two trivial complex lines over hemispheres of $$S^2$$ with transition
+
+$$
+g_{+-}(e^{i\theta})=e^{im\theta}
+$$
+
+produces a line bundle $$L_m$$.
+
+Its first Chern number is
+
+$$
+\boxed{
+\left\langle c_1(L_m),[S^2]\right\rangle
+=
+\frac1{2\pi i}
+\int_{S^1}g_{+-}^{-1}dg_{+-}
+=m,
+}
+$$
+
+up to the chosen orientation convention.
+
+Therefore $$L_m$$ extends over $$D^3$$ if and only if
+
+$$
+m=0.
+$$
+
+This is the classical clutching construction for line bundles, applied to a residual realization. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html?utm_source=openai))
+
+### Further correction
+
+The paper's claim that every integer occurs for a globally specified complement $$X^{(2)}$$ is too strong.
+
+Every integer occurs on the **isolated local link** or on its punctured conical block.
+
+It need not occur as the restriction of global data on a particular complement.
+
+For example,
+
+$$
+X=S^3,\qquad U=S^3\setminus\{p\}\simeq\mathbb R^3.
+$$
+
+Every line bundle on $$U$$ is trivial, so its restriction to a small meridional sphere must have zero charge.
+
+This is another manifestation of the global conservation law.
+
+---
+
+## 32. Codimension-four correction — $$S^2$$ is not a residual group
+
+The manuscript suggests
+
+$$
+SU(2)/U(1)\cong S^2
+$$
+
+as a possible automorphism space with nonzero $$\pi_2$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+But an automorphism space is group-like, at least up to homotopy.
+
+The 2-sphere cannot itself be an H-space.
+
+### Elementary proof
+
+Suppose
+
+$$
+\mu:S^2\times S^2\to S^2
+$$
+
+were a multiplication with homotopy unit.
+
+For a generator
+
+$$
+x\in H^2(S^2;\mathbb Z),
+$$
+
+the unit identities would force
+
+$$
+\mu^*x=x\otimes1+1\otimes x.
+$$
+
+But
+
+$$
+x^2=0.
+$$
+
+Therefore
+
+$$
+0=\mu^*(x^2)
+=(x\otimes1+1\otimes x)^2
+=2x\otimes x,
+$$
+
+which is nonzero in
+
+$$
+H^4(S^2\times S^2;\mathbb Z).
+$$
+
+Contradiction. $$\square$$
+
+### Correct replacement
+
+Use a genuine group-like space such as
+
+$$
+G=\Omega S^3.
+$$
+
+Then
+
+$$
+\pi_2(G)=\pi_3(S^3)\cong\mathbb Z.
+$$
+
+Consequently,
+
+$$
+BG\simeq S^3,
+$$
+
+and a codimension-four spherical-link class is represented by
+
+$$
+c:S^3\to S^3.
+$$
+
+Its charge is the degree
+
+$$
+\deg c\in\mathbb Z.
+$$
+
+This produces a mathematically valid codimension-four residual example.
+
+If the author wishes to retain $$S^2$$, it should be treated as an **order-parameter or configuration space**, not as an automorphism group. The appropriate classifying problem would then be a different one.
+
+---
+
+## 33. Codimension-five $$SU(2)$$ charge — a stronger worked example
+
+This would make an excellent second substantial example after the planar lifting problem.
+
+Let
+
+$$
+X=\mathbb R^5,
+\qquad
+U=X\setminus\{0\}\simeq S^4.
+$$
+
+Take residual symmetry
+
+$$
+G=SU(2)\cong S^3.
+$$
+
+Cover $$S^4$$ by its two hemispheres, and choose a clutching map
+
+$$
+g:S^3\to SU(2)
+$$
+
+of degree $$m$$.
+
+This defines a principal $$SU(2)$$-bundle $$P_m$$ on $$S^4$$.
+
+Its clutching class is
+
+$$
+[g]\in\pi_3(SU(2))\cong\mathbb Z.
+$$
+
+The associated rank-two complex vector bundle in the standard representation has second Chern number
+
+$$
+\boxed{
+\langle c_2(P_m),[S^4]\rangle=\pm m,
+}
+$$
+
+where the sign is fixed by the orientation and generator conventions.
+
+It follows that
+
+$$
+\boxed{
+P_m\text{ extends to }D^5
+\iff
+m=0.
+}
+$$
+
+### Viable realization
+
+Use the quaternionic residual carrier
+
+$$
+M=\mathbb H
+$$
+
+with the standard left $$SU(2)$$-action by unit quaternions.
+
+Take a viable state carrier
+
+$$
+K=\{z\in\mathbb R^d:\|z\|\le1\}
+$$
+
+and state dynamics
+
+$$
+z\mapsto\lambda z,\qquad0<\lambda<1.
+$$
+
+Use residual dynamics
+
+$$
+m\mapsto\beta m,\qquad0<\beta\le1.
+$$
+
+Both maps commute with the relevant residual action, so they define a global viable state evolution on $$U$$ with residual bundle $$P_m$$.
+
+For $$m\ne0$$, the residual-bearing object cannot extend across the singularity while preserving that bundle realization, even though the ordinary state dynamics extends globally.
+
+This is a particularly clear example of an obstruction invisible to the scalar or state-only model.
+
+---
+
+# Part VIII — Higher coherence and genuine 2-gerbes
+
+## 34. Why the nerve of the existing 2-category cannot produce all claimed higher groups
+
+The paper proposes constructing an $$\infty$$-category by taking the homotopy-coherent nerve of its viable-optics 2-category. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+If this means a locally groupoidal bicategory treated as an ordinary $$(2,1)$$-category, its mapping spaces are 1-types.
+
+The automorphism spaces are therefore also 1-truncated:
+
+$$
+\pi_j\operatorname{Aut}(\mathcal O)=0,
+\qquad j\ge2.
+$$
+
+Consequently,
+
+$$
+\pi_3\operatorname{Aut}(\mathcal O)=0.
+$$
+
+That model cannot simultaneously yield a residual automorphism space with the full homotopy type of
+
+$$
+SU(2)\simeq S^3.
+$$
+
+Taking a nerve does not create higher geometric homotopy data that have already been truncated away.
+
+### Required replacement
+
+Use a genuinely topologically or simplicially enriched category of residual transformations.
+
+For example, with a topological group $$G$$, define a one-object topological category whose endomorphism space is $$G$$.
+
+Its enriched nerve presents the classifying $$\infty$$-groupoid
+
+$$
+BG.
+$$
+
+The automorphism space at the distinguished object is
+
+$$
+\Omega BG\simeq G.
+$$
+
+Therefore all higher homotopy groups of the group remain available.
+
+For an actual family of viable optics, use an enriched action groupoid:
+
+$$
+\mathscr V//G,
+$$
+
+where $$\mathscr V$$ is the topological space of admissible channel pairs and $$G$$ is the residual gauge group acting continuously.
+
+The correct classifying object is then the homotopy quotient
+
+$$
+\boxed{
+\mathscr V//G
+\simeq
+EG\times_G\mathscr V.
+}
+$$
+
+This leads to a stronger and more optic-specific theorem.
+
+---
+
+## 35. New theorem — decomposition of residual and dynamical obstructions
+
+Let $$G$$ be a topological group acting continuously on a space $$\mathscr V$$ of viable forward/backward channel pairs.
+
+Suppose $$L$$ is a compact CW link.
+
+A residual-bearing viable realization over $$L$$ consists of:
+
+1. a principal $$G$$-bundle $$P\to L$$;
+2. a section
+   $$
+   s\in\Gamma(L,P\times_G\mathscr V).
+   $$
+
+Assume the standard numerability and homotopy-classification hypotheses.
+
+Such pairs are classified up to concordance by maps
+
+$$
+c:L\to EG\times_G\mathscr V.
+$$
+
+There is a fibration
+
+$$
+\mathscr V
+\longrightarrow
+EG\times_G\mathscr V
+\longrightarrow
+BG.
+$$
+
+### Theorem
+
+The pair $$(P,s)$$ extends over a conical block, up to the stated homotopy/concordance notion, if and only if
+
+$$
+[c]=0
+$$
+
+in the corresponding unbased homotopy set in the component under consideration.
+
+If a particular core value is fixed, replace ordinary nullhomotopy by a nullhomotopy to that prescribed value.
+
+This criterion separates into:
+
+1. the residual-bundle obstruction, namely nullity of
+   $$
+   L\xrightarrow{c}EG\times_G\mathscr V\to BG;
+   $$
+2. after choosing a residual trivialization, the obstruction to nullhomotoping the resulting viable-channel map
+   $$
+   v:L\to\mathscr V,
+   $$
+   allowing the compatible choices of boundary trivialization.
+
+### Proof
+
+The classifying map of a pair extends over the cone precisely when it is nullhomotopic, by the cone-extension argument.
+
+Any such extension induces an extension of the underlying principal bundle.
+
+If the bundle extends, trivialize its extension over the contractible cone. In that trivialization, the associated section becomes a map from the cone into $$\mathscr V$$.
+
+Its boundary restriction is the corresponding viable-channel map.
+
+Such a map extends exactly when the boundary map is nullhomotopic.
+
+Conversely, a trivialization and such a nullhomotopy construct the bundle and section over the cone. $$\square$$
+
+### Consequence — contractible viable-channel spaces
+
+Suppose $$\mathscr V$$ is nonempty and contractible.
+
+Then the fibration has contractible fiber, so
+
+$$
+EG\times_G\mathscr V\simeq BG.
+$$
+
+Consequently,
+
+$$
+\boxed{
+\text{For contractible admissible-channel spaces, residual topology is the complete obstruction.}
+}
+$$
+
+This is a precise sufficient condition for the sort of completeness statement the manuscript aims to prove.
+
+---
+
+## 36. A concrete convexity criterion for viable channels
+
+Let $$V,W$$ be finite-dimensional vector spaces.
+
+Let $$K\subset V$$ and $$C^*\subset W^*$$ be closed convex sets, with $$C^*$$ a cone.
+
+Fix $$0<L<1$$.
+
+Consider the space
+
+$$
+\mathscr V_L=
+\left\{
+(f,b):
+\begin{array}{l}
+f:K\to K,\quad \operatorname{Lip}(f)\le L,\\
+b:K\to\operatorname{End}(W^*),\\
+b(x)C^*\subseteq C^*
+\end{array}
+\right\},
+$$
+
+with continuous channels and a topology in which linear interpolation is continuous.
+
+Suppose any further compatibility conditions are affine or convex in $$(f,b)$$.
+
+### Proposition
+
+If $$\mathscr V_L\ne\varnothing$$, then $$\mathscr V_L$$ is convex and hence contractible.
+
+### Proof
+
+Given two admissible pairs, define
+
+$$
+f_t=(1-t)f_0+tf_1,
+$$
+
+$$
+b_t=(1-t)b_0+tb_1.
+$$
+
+Convexity of $$K$$ gives
+
+$$
+f_t(K)\subseteq K.
+$$
+
+For all $$x,y\in K$$,
+
+$$
+\begin{aligned}
+\|f_t(x)-f_t(y)\|
+&\le
+(1-t)L\|x-y\|+tL\|x-y\|\\
+&=L\|x-y\|.
+\end{aligned}
+$$
+
+For $$p\in C^*$$,
+
+$$
+b_t(x)p
+=
+(1-t)b_0(x)p+tb_1(x)p
+\in C^*
+$$
+
+by convexity of the cone.
+
+The additional convex compatibility constraints are preserved by interpolation.
+
+Thus $$\mathscr V_L$$ is convex. $$\square$$
+
+### Stronger equivariant version
+
+If $$G$$ acts linearly on this channel space and preserves it, and a $$G$$-fixed admissible pair
+
+$$
+v_0\in\mathscr V_L
+$$
+
+exists, then
+
+$$
+H_t(v)=(1-t)v+tv_0
+$$
+
+is a $$G$$-equivariant deformation retraction.
+
+In that case, after residual trivialization, the channel extension can be written explicitly as
+
+$$
+\boxed{
+v(r,\ell)
+=
+v_0+
+\chi(r)\bigl(v_{\partial}(\ell)-v_0\bigr),
+}
+$$
+
+where
+
+$$
+\chi(0)=0,\qquad\chi(\varepsilon)=1.
+$$
+
+The formula preserves viability throughout the collar.
+
+This is an actual constructive gluing result for a substantial class of viable optics.
+
+### Boundary qualification
+
+This radial interpolation extends a prescribed outer-link datum, or a punctured datum up to permitted deformation near the singularity.
+
+It does not imply that an arbitrary pre-existing channel on every punctured radius has an unchanged continuous extension. The quantitative trace theorem remains necessary for that stricter problem.
+
+---
+
+## 37. Genuine higher-gerbe example if the 2-stack emphasis is retained
+
+If the author wants a genuinely degree-three obstruction rather than a lifting gerbe in degree two, the correct setting is a codimension-three singularity.
+
+Let
+
+$$
+X=\mathbb R^3,\qquad
+U=\mathbb R^3\setminus\{0\}\simeq S^2,
+$$
+
+and choose a discrete abelian band $$A$$.
+
+An $$A$$-banded gerbe on $$U$$ has class
+
+$$
+g\in H^2(U;A)\cong A.
+$$
+
+The connecting map is
+
+$$
+\partial:H^2(U;A)
+\longrightarrow
+H^3(X,U;A).
+$$
+
+Since $$X$$ is contractible, this is an isomorphism.
+
+Thus
+
+$$
+\boxed{
+o_3=\partial g\in H^3(X,U;A)\cong A.
+}
+$$
+
+A nonzero $$g$$ cannot extend to an $$A$$-gerbe on the full cone.
+
+In this example:
+
+- local categorical data may be perfectly coherent;
+- the punctured gerbe is nontrivial;
+- the obstruction to extension has degree three;
+- the detecting link is a two-sphere;
+- a genuine flat surface-holonomy interpretation becomes available with suitable higher transport data.
+
+This is the natural location for the paper's higher-gerbe discussion.
+
+The planar example and the three-dimensional example then become successive, correctly shifted layers of one theory.
+
+---
+
+# Part IX — Repairing the block decomposition
+
+## 38. The current excision formula ignores the topology of the singular stratum
+
+The manuscript's appendix asserts that taking a product with $$S_\sigma$$ does not change the relevant relative cohomology. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+This is false for general links and noncontractible strata.
+
+### Counterexample
+
+Take
+
+$$
+L=T^2,\qquad S=S^1,
+$$
+
+and consider
+
+$$
+(T,T^\times)
+=
+(C(T^2)\times S^1,T^2\times S^1).
+$$
+
+Use rational coefficients.
+
+By the relative Künneth formula,
+
+$$
+\begin{aligned}
+H^3(T,T^\times;\mathbb Q)
+&\cong
+H^3(C(T^2),T^2;\mathbb Q)
+\otimes H^0(S^1;\mathbb Q)\\
+&\quad\oplus
+H^2(C(T^2),T^2;\mathbb Q)
+\otimes H^1(S^1;\mathbb Q).
+\end{aligned}
+$$
+
+The cone-pair calculation gives
+
+$$
+H^3(C(T^2),T^2;\mathbb Q)
+\cong
+H^2(T^2;\mathbb Q)
+\cong\mathbb Q,
+$$
+
+and
+
+$$
+H^2(C(T^2),T^2;\mathbb Q)
+\cong
+H^1(T^2;\mathbb Q)
+\cong\mathbb Q^2.
+$$
+
+Therefore
+
+$$
+\boxed{
+H^3(T,T^\times;\mathbb Q)\cong\mathbb Q^3.
+}
+$$
+
+The manuscript's link-only formula gives merely
+
+$$
+H^2(T^2;\mathbb Q)\cong\mathbb Q.
+$$
+
+It misses two independent mixed obstructions.
+
+---
+
+## 39. Correct replacement — conical block spectral sequence
+
+Let the normal conical neighborhood form a locally trivial bundle of pairs over a singular stratum $$S$$:
+
+$$
+(C(L),L)\longrightarrow(T,T^\times)\to S.
+$$
+
+Assume the usual conditions for the cohomological spectral sequence of a bundle of pairs.
+
+There is a spectral sequence
+
+$$
+\boxed{
+E_2^{p,q}
+=
+H^p
+\left(
+S;
+\underline{\widetilde H^{q-1}(L;A)}
+\right)
+\Longrightarrow
+H^{p+q}(T,T^\times;A),
+}
+$$
+
+with the local system induced by link-bundle and coefficient monodromy, when the coefficient system extends over the block in the ordinary local-system sense.
+
+This follows from the relative cohomology of the fiber:
+
+$$
+H^q(C(L),L;A)
+\cong\widetilde H^{q-1}(L;A).
+$$
+
+For a constant product family over a field, the formula reduces to
+
+$$
+\boxed{
+H^k(T,T^\times;A)
+\cong
+\bigoplus_{p+q=k}
+H^p(S;A)\otimes
+\widetilde H^{q-1}(L;A).
+}
+$$
+
+### Spherical link simplification
+
+If
+
+$$
+L=S^{k-1},
+$$
+
+the relative fiber cohomology is concentrated in degree $$k$$.
+
+Therefore
+
+$$
+\boxed{
+H^j(T,T^\times;A)
+\cong
+H^{j-k}(S;A\otimes\operatorname{or}_N),
+}
+$$
+
+where $$\operatorname{or}_N$$ is the normal orientation system.
+
+In particular,
+
+$$
+H^k(T,T^\times;A)
+\cong
+H^0(S;A\otimes\operatorname{or}_N).
+$$
+
+This explains exactly when a single charge per connected singular component is legitimate.
+
+### Further corrections
+
+- For infinitely many disjoint blocks, ordinary cohomology of their disjoint union generally produces a **product**, not a direct sum. A direct sum requires finiteness or suitable support conventions.
+- For a local system on $$S^1$$ with monodromy $$T$$,
+  $$
+  H^1(S^1;A_T)\cong A/(T-I)A,
+  $$
+  not necessarily $$A$$.
+- An ordinary local system on a contractible cone is trivial. A nontrivial local system on its punctured part does not automatically extend over the apex.
+- A general stratified link need not be an oriented closed manifold with a canonical fundamental class. The higher charge should initially be a cohomology or section class, not necessarily a single integrated scalar.
+
+These corrections should be integrated into `lem:local-excision`, `lem:cone-pair`, and `lem:block-decomposition`.
+
+---
+
+# Part X — Quantitative extensions and robustness
+
+## 40. Theorem — sharp uniform distance from an extendable phase map
+
+This offers a quantitative result that is particularly suitable for a paper about path-dependent risk and geometric defects.
+
+Let
+
+$$
+u:S^1\to S^1
+$$
+
+be continuous with
+
+$$
+\deg u=n\ne0.
+$$
+
+Let $$v:S^1\to S^1$$ be any map extending continuously over $$D^2$$.
+
+Then
+
+$$
+\boxed{
+\sup_{\theta\in S^1}|u(\theta)-v(\theta)|=2.
+}
+$$
+
+### Proof
+
+Because $$v$$ extends over $$D^2$$,
+
+$$
+\deg v=0.
+$$
+
+The quotient map
+
+$$
+w=u\overline v
+$$
+
+has degree
+
+$$
+\deg w=\deg u-\deg v=n\ne0.
+$$
+
+A nonzero-degree circle map is surjective: if it omitted one point, it would factor through a contractible space and have degree zero.
+
+Therefore some $$\theta_0$$ satisfies
+
+$$
+w(\theta_0)=-1.
+$$
+
+Hence
+
+$$
+u(\theta_0)=-v(\theta_0),
+$$
+
+and
+
+$$
+|u(\theta_0)-v(\theta_0)|=2.
+$$
+
+The opposite inequality is automatic on the unit circle. $$\square$$
+
+### Interpretation
+
+A nonzero winding defect cannot be repaired by an arbitrarily small uniform perturbation while remaining on the unit circle.
+
+The minimal uniform correction is exactly the diameter of the phase carrier.
+
+This is substantially stronger than the manuscript's qualitative statement that a small perturbation of a half-integer twist remains nontrivial.
+
+---
+
+## 41. Corollary — sharp stability of a prescribed residual root obstruction
+
+Let
+
+$$
+h:S^1\to U(1)
+$$
+
+be the observable comparison map for an $$n$$-fold residual lift.
+
+Suppose
+
+$$
+\deg h\not\equiv0\pmod n.
+$$
+
+Let $$\mathscr E_n$$ consist of phase comparison maps whose corresponding $$n$$-fold lifting obstruction vanishes.
+
+Then
+
+$$
+\boxed{
+\inf_{\widetilde h\in\mathscr E_n}
+\|h-\widetilde h\|_\infty=2.
+}
+$$
+
+### Proof
+
+Every $$\widetilde h\in\mathscr E_n$$ has degree divisible by $$n$$.
+
+Thus
+
+$$
+\deg h-\deg\widetilde h\ne0.
+$$
+
+Apply the previous argument to
+
+$$
+h\overline{\widetilde h}.
+$$
+
+$$\square$$
+
+This is an exact robustness certificate for the repaired three-sector example.
+
+---
+
+## 42. Theorem — quantized lower bound on residual phase energy
+
+Let the prescribed $$n$$-fold residual obstruction be
+
+$$
+q\in\mathbb Z/n.
+$$
+
+Define the least absolute representative
+
+$$
+d_n(q)=
+\min\{|m|:m\equiv q\pmod n\}.
+$$
+
+Suppose the comparison phase
+
+$$
+h:(\delta,\varepsilon)\times S^1\to U(1)
+$$
+
+has residual class $$q$$ on one, equivalently every, meridional circle.
+
+Then
+
+$$
+\boxed{
+E_{\rm ang}(h)
+\ge
+2\pi d_n(q)^2
+\log\frac{\varepsilon}{\delta}.
+}
+$$
+
+### Proof
+
+Continuity implies the integer degree $$m$$ of the circular restrictions is constant throughout the annulus.
+
+By assumption,
+
+$$
+m\equiv q\pmod n,
+$$
+
+so
+
+$$
+|m|\ge d_n(q).
+$$
+
+The angular energy estimate of Section 10 gives the result. $$\square$$
+
+The bound is sharp: choose
+
+$$
+h(r,\theta)=e^{im_0\theta},
+$$
+
+where $$m_0$$ is a minimum-absolute-value representative of $$q$$.
+
+Consequently, among all representatives of a fixed relative lifting class,
+
+$$
+\boxed{
+\inf E_{\rm ang}
+=
+2\pi d_n(q)^2
+\log\frac{\varepsilon}{\delta}.
+}
+$$
+
+For the square-root obstruction,
+
+$$
+n=2,\qquad q=1,
+$$
+
+this becomes
+
+$$
+E_{\rm ang}\ge2\pi\log(\varepsilon/\delta).
+$$
+
+This provides a precise relationship among:
+
+- residual topology;
+- conical singularity;
+- regularity requirements;
+- and the energetic cost of retaining a prescribed residual comparison.
+
+**Qualification:** this is an energy of the comparison phase in the declared frame and metric. A gauge-invariant physical energy would require a specified connection and covariant derivative. The topological lower bound above is the minimized ordinary angular energy within the given degree-congruence class, not an assertion about arbitrary gauge-covariant energies.
+
+---
+
+# Part XI — Numerical verification reconstruction
+
+## 43. Why the reported certificate is insufficient
+
+The appendix reports integer arithmetic giving an angular total of $$\pi$$, cross-checked by numerical products at three resolutions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The calculation
+
+$$
+\exp\left(i\int_0^{2\pi}\frac12\,d\theta\right)
+=
+-1
+$$
+
+is correct.
+
+It does not establish:
+
+- existence of an optic-valued stack;
+- compatibility of the seam gauge with the residual endomorphism;
+- tetrahedral coherence;
+- classification by a relative or absolute cohomology group;
+- nonextendability of the proposed object;
+- a genuine 2-holonomy.
+
+Moreover, the same angular phase integral and the displayed seam transition contribute independently if they are both regarded as physical transports.
+
+The numerical checker should enforce a chosen convention rather than mixing these representations.
+
+---
+
+## 44. Recommended exact mathematical verifier
+
+The following is a standalone standard-library regression checker for the repaired statements.
+
+It includes:
+
+- actual wall-product computation;
+- a gauge-invariance test;
+- relative cohomology of a triangulated disk;
+- comparison with absolute cohomology;
+- lifting congruences;
+- a torus negative control for the discrete higher-vanishing theorem;
+- the residual projection-composition criterion;
+- separation of continuous angular and seam contributions.
+
+It is newly supplied review code, not a claim of independently executed output.
+
+```python
+from fractions import Fraction as Q
+from itertools import combinations, product
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+# ============================================================
+# 1. Exact phases represented in turns modulo one.
+# ============================================================
+
+def phase(x):
+    return x % 1
+
+
+def compose_phases(values):
+    return phase(sum(values, Q(0)))
+
+
+def check_original_example():
+    walls = [Q(0), Q(0), Q(1, 2)]
+    sectors = [Q(1, 6)] * 3
+
+    wall_total = compose_phases(walls)
+    angular_total = compose_phases(sectors)
+    combined = compose_phases(walls + sectors)
+
+    require(wall_total == Q(1, 2), "wall product is -1")
+    require(angular_total == Q(1, 2), "angular product is -1")
+    require(combined == 0, "double-counted product is +1")
+
+    # The seam gauge cannot conjugate different U(1)
+    # multiplication endomorphisms into one another.
+    left = Q(1, 2)
+    right = Q(0)
+
+    for h in [Q(i, 16) for i in range(16)]:
+        require(
+            phase(h + left - h) != right,
+            "abelian conjugation cannot change the multiplier"
+        )
+
+
+# ============================================================
+# 2. Z/n-valued residual transitions on a cycle.
+# ============================================================
+
+def charge(transitions, n):
+    return sum(transitions) % n
+
+
+def change_gauge(transitions, gauges, n):
+    k = len(transitions)
+    return tuple(
+        (transitions[i]
+         + gauges[(i + 1) % k]
+         - gauges[i]) % n
+        for i in range(k)
+    )
+
+
+def coboundary_solution_exists(transitions, n):
+    k = len(transitions)
+    for gauges in product(range(n), repeat=k):
+        if all(
+            t == 0
+            for t in change_gauge(transitions, gauges, n)
+        ):
+            return True
+    return False
+
+
+def check_residual_cycles():
+    for n in (2, 3, 4):
+        for k in (2, 3, 4):
+            for transitions in product(range(n), repeat=k):
+                q = charge(transitions, n)
+
+                # Exhaustive independent gauge solving.
+                solved = coboundary_solution_exists(
+                    transitions, n
+                )
+
+                require(
+                    solved == (q == 0),
+                    ("gauge criterion", n, k, transitions)
+                )
+
+                # Explicit nonconstant gauge transformation.
+                gauges = tuple(
+                    (i*i + 2*i + 1) % n
+                    for i in range(k)
+                )
+
+                transformed = change_gauge(
+                    transitions, gauges, n
+                )
+
+                require(
+                    charge(transformed, n) == q,
+                    ("gauge invariance", n, k, transitions)
+                )
+
+
+# ============================================================
+# 3. Linear algebra over F_2.
+# ============================================================
+
+def rank_mod2(matrix):
+    if not matrix:
+        return 0
+
+    rows = [list(row) for row in matrix]
+    nrows = len(rows)
+    ncols = len(rows[0])
+
+    pivot = 0
+
+    for col in range(ncols):
+        candidate = next(
+            (
+                r for r in range(pivot, nrows)
+                if rows[r][col] % 2
+            ),
+            None
+        )
+
+        if candidate is None:
+            continue
+
+        rows[pivot], rows[candidate] = (
+            rows[candidate], rows[pivot]
+        )
+
+        for r in range(nrows):
+            if r != pivot and rows[r][col] % 2:
+                rows[r] = [
+                    (x ^ y)
+                    for x, y in zip(rows[r], rows[pivot])
+                ]
+
+        pivot += 1
+
+        if pivot == nrows:
+            break
+
+    return pivot
+
+
+def simplices(maximal_faces):
+    out = set()
+
+    for face in maximal_faces:
+        vertices = tuple(sorted(face))
+
+        for size in range(1, len(vertices) + 1):
+            out.update(combinations(vertices, size))
+
+    return out
+
+
+def boundary_matrix(cells, degree):
+    columns = sorted(
+        s for s in cells if len(s) == degree + 1
+    )
+
+    rows = sorted(
+        s for s in cells if len(s) == degree
+    )
+
+    return [
+        [
+            int(set(face).issubset(simplex))
+            for simplex in columns
+        ]
+        for face in rows
+    ]
+
+
+def betti_mod2(K, B, degree):
+    require(B <= K, "not a simplicial subcomplex")
+
+    # Relative chains: remove the chains of the subcomplex.
+    relative_cells = K - B
+
+    n = sum(
+        len(simplex) == degree + 1
+        for simplex in relative_cells
+    )
+
+    r1 = rank_mod2(
+        boundary_matrix(relative_cells, degree)
+    )
+
+    r2 = rank_mod2(
+        boundary_matrix(relative_cells, degree + 1)
+    )
+
+    return n - r1 - r2
+
+
+def check_disk_relative_cohomology():
+    for k in (3, 4, 5, 8, 13):
+        center = k
+
+        faces = [
+            (center, i, (i + 1) % k)
+            for i in range(k)
+        ]
+
+        edges = [
+            (i, (i + 1) % k)
+            for i in range(k)
+        ]
+
+        disk = simplices(faces)
+        circle = simplices(edges)
+
+        require(
+            betti_mod2(disk, set(), 2) == 0,
+            ("absolute H2 disk", k)
+        )
+
+        require(
+            betti_mod2(circle, set(), 1) == 1,
+            ("H1 circle", k)
+        )
+
+        require(
+            betti_mod2(disk, circle, 2) == 1,
+            ("relative H2 disk", k)
+        )
+
+        require(
+            betti_mod2(disk, circle, 1) == 0,
+            ("relative H1 disk", k)
+        )
+
+        require(
+            betti_mod2(disk, circle, 3) == 0,
+            ("relative H3 disk", k)
+        )
+
+
+# ============================================================
+# 4. Root-lifting congruences.
+# ============================================================
+
+def check_root_lifts():
+    for n in range(2, 10):
+        for m in range(-30, 31):
+            # Independent search for a boundary gauge degree.
+            gauge_exists = any(
+                n*k == m
+                for k in range(-30, 31)
+            )
+
+            require(
+                gauge_exists == (m % n == 0),
+                ("root divisibility", n, m)
+            )
+
+            q = m % n
+
+            min_representative = min(
+                abs(m + n*j)
+                for j in range(-40, 41)
+            )
+
+            require(
+                min_representative == min(q, n-q),
+                ("sharp charge energy coefficient", n, m)
+            )
+
+    require(2 % 2 == 0, "coarse charge")
+    require(2 % 4 != 0, "refined charge")
+
+
+# ============================================================
+# 5. Discrete symmetry counterexample on the torus.
+# ============================================================
+
+def check_torus_counterexample():
+    # Standard cellular model of T^2:
+    # one vertex, two 1-cells, one 2-cell.
+    # Both cellular boundary maps are zero over F2.
+    d1 = [[0, 0]]
+    d2 = [[0], [0]]
+
+    b1 = 2 - rank_mod2(d1) - rank_mod2(d2)
+
+    require(b1 == 2, "H1(T^2; F2)")
+
+    # Each pair defines a Z2 representation of pi1(T^2).
+    reps = []
+
+    for a, b in product(range(2), repeat=2):
+        commutator = (a + b - a - b) % 2
+
+        require(commutator == 0, "torus relation")
+        reps.append((a, b))
+
+    require(len(reps) == 4, "torus representation count")
+
+    nontrivial = [
+        rho for rho in reps if rho != (0, 0)
+    ]
+
+    require(
+        len(nontrivial) == 3,
+        "nonextendable discrete local systems"
+    )
+
+
+# ============================================================
+# 6. Projection factorization.
+# ============================================================
+
+def check_projection_defects():
+    samples = list(product(
+        [Q(-1), Q(0), Q(1)],
+        repeat=2
+    ))
+
+    A = lambda v: v[0]
+    B_bad = lambda v: v[1]
+    B_good = lambda v: 2*v[0]
+
+    witness = (Q(1), Q(0))
+
+    require(
+        B_bad(witness) == 0 and A(witness) != 0,
+        "missing kernel obstruction"
+    )
+
+    for v in samples:
+        require(
+            A(v) == Q(1, 2)*B_good(v),
+            "correct factorization"
+        )
+
+
+# ============================================================
+# 7. Global charge conservation on a sphere.
+# ============================================================
+
+def check_sphere_charge_law():
+    for n in (2, 3, 4, 5):
+        for count in range(1, 5):
+            # pi1(S^2 minus count points) has generators
+            # meridians with product equal to identity.
+            realizable = {
+                qs for qs in product(range(n), repeat=count)
+                if sum(qs) % n == 0
+            }
+
+            # Choose the first count-1 generators independently.
+            constructed = {
+                tuple(prefix) + ((-sum(prefix)) % n,)
+                for prefix in product(
+                    range(n), repeat=count-1
+                )
+            }
+
+            require(
+                constructed == realizable,
+                ("sphere charge conservation", n, count)
+            )
+
+            require(
+                len(realizable) == n**(count-1),
+                ("charge vector count", n, count)
+            )
+
+
+if __name__ == "__main__":
+    check_original_example()
+    check_residual_cycles()
+    check_disk_relative_cohomology()
+    check_root_lifts()
+    check_torus_counterexample()
+    check_projection_defects()
+    check_sphere_charge_law()
+
+    print("All corrected finite regression checks passed.")
+```
+
+### What this program would establish
+
+Unlike the current numerical demonstration, these checks directly distinguish:
+
+- absolute from relative cohomology;
+- coherent nontrivial transitions from inconsistent transitions;
+- wall and continuous transport products;
+- residual gauge invariance;
+- mod-$$n$$ lifting obstruction;
+- the false automatic discrete-group extension claim;
+- compatibility of projected wall transports;
+- local defect patterns from globally realizable ones.
+
+It does not purport to certify the general higher-categorical theorems by finite enumeration.
+
+---
+
+# Part XII — Additional corrections to the manuscript
+
+## 45. Object and morphism typing
+
+The current definition of a viable optic uses a forward operation with domain
+
+$$
+U\times\mathcal K|_U
+$$
+
+and a backward operation with an $$M^*$$ input. The worked example instead introduces $$m\in U(1)$$ as a forward residual argument and output, and treats multiplication by $$e^{-i\theta/2}$$ on $$m$$ as a backward costate operation. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+These are not the same types.
+
+In particular, $$U(1)$$ is a Lie group, not canonically a vector space with a linear dual $$M^*$$.
+
+### Recommended definition
+
+Let
+
+$$
+K\to X
+$$
+
+be a viable state bundle and
+
+$$
+M\to X
+$$
+
+a residual manifold bundle.
+
+A state-memory update is a fiberwise map
+
+$$
+F:K\times_X M\to K\times_X M.
+$$
+
+On smooth strata define an adjoint channel
+
+$$
+F^\sharp_{(z,m)}:
+T^*_{F(z,m)}(K_x\times M_x)
+\to
+T^*_{(z,m)}(K_x\times M_x).
+$$
+
+For a differentiable dynamical model,
+
+$$
+F^\sharp_{(z,m)}=(D F_{(z,m)})^*.
+$$
+
+For a more general bidirectional optic, explicitly allow an independently specified backward channel with a stated compatibility condition.
+
+For constrained $$K_x$$ use a smooth ambient state manifold and define tangent and normal cones there, rather than assuming the viability kernel itself is a smooth manifold everywhere.
+
+Transformations should be explicitly specified as bundle maps satisfying the required commuting diagrams.
+
+If higher transformations are homotopies, specify whether one uses:
+
+- actual homotopies;
+- homotopy classes;
+- thin homotopies;
+- or full mapping spaces.
+
+These choices lead to different categorical structures.
+
+---
+
+## 46. Normal cone versus cotangent cone
+
+The manuscript places the normal cone inside $$T_x\mathcal K$$, then applies covector positivity conditions.
+
+For a closed convex state constraint $$K\subset V$$, use
+
+$$
+T_K(z)\subset V,
+$$
+
+and the standard convex normal cone
+
+$$
+N_K(z)
+=
+\{
+p\in V^*:
+\langle p,y-z\rangle\le0
+\ \forall y\in K
+\}.
+$$
+
+Then
+
+$$
+N_K(z)=T_K(z)^\circ
+$$
+
+with the chosen polar sign convention.
+
+The correct adjoint compatibility for a differentiable viable update is
+
+$$
+DF_z(T_K(z))
+\subseteq T_K(F(z)).
+$$
+
+Dualization gives
+
+$$
+\boxed{
+DF_z^*N_K(F(z))
+\subseteq N_K(z).
+}
+$$
+
+### Proof
+
+For $$p\in N_K(F(z))$$ and $$v\in T_K(z)$$,
+
+$$
+\langle DF_z^*p,v\rangle
+=
+\langle p,DF_zv\rangle
+\le0.
+$$
+
+Therefore
+
+$$
+DF_z^*p\in T_K(z)^\circ.
+$$
+
+This is a clean foundation for the viability-preserving backward channel.
+
+It also avoids conflating ambient directions normal to the **base stratum** with active constraint normals of the **state fiber**.
+
+---
+
+## 47. Radial connection formulas
+
+The manuscript uses
+
+$$
+\partial_r P=AP
+$$
+
+and derives
+
+$$
+\partial_r\widetilde f=[A,\widetilde f].
+$$
+
+The commutator formula is correct for a linear endomorphism under that sign convention.
+
+It is not the correct formula for an arbitrary nonlinear forward transition.
+
+If
+
+$$
+\widetilde f_r=P_r\circ f_0\circ P_r^{-1},
+$$
+
+where $$P_r$$ is linear and
+
+$$
+\partial_rP_r=A_rP_r,
+$$
+
+then differentiating at a fixed state $$z$$ gives
+
+$$
+\boxed{
+\partial_r\widetilde f_r(z)
+=
+A_r\widetilde f_r(z)
+-
+D\widetilde f_r(z)A_rz.
+}
+$$
+
+This reduces to the commutator formula only in the linear case.
+
+Likewise, a gauge change transforms transport by endpoint factors:
+
+$$
+P'_r=h_rP_rh_0^{-1}
+$$
+
+under the indicated convention, while the connection transforms as
+
+$$
+A'_r
+=
+(\partial_rh_r)h_r^{-1}
++
+h_rA_rh_r^{-1}.
+$$
+
+The derivative term cannot be dropped.
+
+Normal flatness of the active constraint cone does not independently imply angular constancy of the connection form.
+
+---
+
+## 48. Thin homotopy does not imply ordinary nullhomotopy invariance
+
+The paper uses invariance under thin homotopy to conclude that a loop bounding a disk must have trivial transport.
+
+This fails for ordinary curved connections.
+
+For example, on the trivial $$U(1)$$-bundle over $$\mathbb R^2$$, take
+
+$$
+\nabla=d-iB x\,dy.
+$$
+
+Its curvature is
+
+$$
+-iB\,dx\wedge dy.
+$$
+
+The holonomy around a positively oriented unit square is
+
+$$
+e^{iB}.
+$$
+
+The square is contractible in $$\mathbb R^2$$, but its holonomy need not equal one.
+
+The transport remains thin-homotopy invariant.
+
+The general theory explicitly distinguishes thin-path transport from curvature-free ordinary homotopy-invariant transport. ([arxiv.org](https://arxiv.org/abs/0705.0452?utm_source=openai))
+
+Thus the necessity proof for `thm:codim2-gerbe-obstruction` must use one of:
+
+- a genuinely flat connection;
+- a homotopy-invariant residual local system;
+- an explicit curvature correction;
+- a lifting-gerbe argument independent of arbitrary connection holonomy.
+
+### Useful quantitative extension
+
+For a smooth abelian connection on a disk with curvature $$F_\nabla$$,
+
+$$
+\operatorname{Hol}(\partial D_r)
+=
+\exp\left(-\int_{D_r}F_\nabla\right)
+$$
+
+under the corresponding convention.
+
+Consequently,
+
+$$
+\operatorname{dist}_{U(1)}
+(\operatorname{Hol}(\partial D_r),1)
+\le
+\pi r^2\|F_\nabla\|_\infty.
+$$
+
+A fixed nontrivial meridional holonomy as $$r\to0$$ therefore cannot arise from a smoothly extending connection with uniformly bounded curvature.
+
+More precisely,
+
+$$
+\boxed{
+\|F_\nabla\|_{L^\infty(D_r)}
+\ge
+\frac{
+\operatorname{dist}_{U(1)}
+(\operatorname{Hol}(\partial D_r),1)
+}{\pi r^2}.
+}
+$$
+
+For the half-twist holonomy $$-1$$, using geodesic angle distance,
+
+$$
+\operatorname{dist}_{U(1)}(-1,1)=\pi.
+$$
+
+Hence any smooth filling realizing that boundary holonomy must satisfy
+
+$$
+\boxed{
+\|F_\nabla\|_\infty\ge r^{-2}.
+}
+$$
+
+This is an explicit geometric defect-cost theorem, and potentially a more significant connection to the companion paper's curvature program than the existing numerical phase integral.
+
+---
+
+## 49. Coefficient systems and the $$U(1)$$-to-$$\mathbb Z_2$$ reduction
+
+The manuscript uses
+
+$$
+\mathcal Z(\mathcal F)\cong U(1)
+$$
+
+and later
+
+$$
+\mathcal Z(\mathcal F)\cong\mathbb Z_2.
+$$
+
+It suggests that a square-zero residual shift justifies this reduction. No precise operation establishing that statement is supplied. ([github.com](https://github.com/MIKEAA2020/metabolic-curvature-measure-follow-up/blob/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+Three distinct objects must be separated.
+
+### Continuous phase symmetry
+
+$$
+U(1)
+$$
+
+is the continuous residual gauge group.
+
+### Torsion kernel
+
+$$
+\mu_2=\ker(z\mapsto z^2)
+$$
+
+is the discrete central kernel of the square-cover lifting problem.
+
+### Higher homotopy of the residual group
+
+$$
+\pi_1(U(1))\cong\mathbb Z.
+$$
+
+These are not isomorphic.
+
+In addition,
+
+$$
+H^1(S^1;U(1)_{\rm const})
+\cong U(1)
+$$
+
+is different from
+
+$$
+[S^1,U(1)]\cong\mathbb Z,
+$$
+
+and different again from
+
+$$
+H^1(S^1;\mathcal C^\infty(U(1)))=0
+$$
+
+for the sheaf of smooth circle-valued functions.
+
+The manuscript needs a notation table distinguishing:
+
+$$
+U(1)_{\rm top},\qquad
+U(1)_{\rm const},\qquad
+\mathcal C^\infty(-,U(1)),\qquad
+\mu_n.
+$$
+
+Do not promote the center of an entire viable-optics category to a fixed coefficient sheaf without an independent identification of its automorphism systems and their transport.
+
+---
+
+## 50. Bibliographic and literature corrections
+
+### 50.1 Add Treumann
+
+The most directly relevant omitted reference is:
+
+David Treumann, *Exit paths and constructible stacks*, Compositio Mathematica **145** (2009), 1504–1532.
+
+It establishes an equivalence between constructible stacks of categories and appropriate exit-path 2-functors. It should be central to the revised geometric setup. ([cambridge.org](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FCB09099986B2E8AD58841C219DA94C5/S0010437X09004229a.pdf/exit-paths-and-constructible-stacks.pdf?utm_source=openai#page=2))
+
+### 50.2 Add modern exodromy references
+
+Haine, Porta and Teyssier's work on exodromy is relevant to the conditions under which constructible higher sheaves can be represented by exit-path data. ([arxiv.org](https://arxiv.org/abs/2401.12825?utm_source=openai))
+
+### 50.3 Correct Bartels
+
+The manuscript lists the author of *Higher Gauge Theory I: 2-Bundles* as “E. Bartels.”
+
+The cited preprint is by **Toby Bartels**. ([arxiv.org](https://arxiv.org/abs/math/0410328?utm_source=openai))
+
+### 50.4 Add lifting-gerbe references
+
+Murray and Stevenson should be cited for the lifting-bundle-gerbe construction as a geometric obstruction to lifting the structure group. The revised manuscript should distinguish the discrete central-kernel formulation used here from the smooth $$U(1)$$-banded degree-three integral formulation common in bundle-gerbe literature. ([arxiv.org](https://arxiv.org/pdf/math/0106179?utm_source=openai#page=1))
+
+### 50.5 Add path versus surface transport references
+
+Include:
+
+- Schreiber and Waldorf, *Parallel Transport and Functors*;
+- Schreiber and Waldorf, *Smooth Functors vs. Differential Forms*;
+- Baez and Schreiber, *Higher Gauge Theory: 2-Connections on 2-Bundles*.
+
+These support the distinction between ordinary path holonomy and genuine higher transport. ([arxiv.org](https://arxiv.org/abs/0705.0452?utm_source=openai))
+
+### 50.6 Avoid overattribution
+
+The revised paper should not state that general gerbe classification automatically supplies an obstruction group whose degree equals the geometric codimension.
+
+The geometric codimension determines the dimension of a normal link in the manifold-like case. The cohomological degree is instead determined by the **lifting problem and the relevant homotopy group of the classifying fiber**.
+
+They coincide only under additional hypotheses.
+
+---
+
+# Part XIII — Proposed revised paper
+
+## 51. Recommended title
+
+My preferred replacement is:
+
+> **Stratified Descent for Viable Optics: Residual Lifting Obstructions, Link Charges, and Quantitative Conical Extension**
+
+An alternative retaining greater emphasis on gerbes:
+
+> **Relative Lifting Gerbes and Higher Link Obstructions for Stratified Viable Optics**
+
+I would not retain “2-Stack Descent” as the principal title unless the revised paper actually constructs a concrete 2-stack with specified 2-morphisms and proves its effectiveness, rather than only constructing a groupoid-valued residual model.
+
+---
+
+## 52. Proposed replacement abstract
+
+```latex
+\begin{abstract}
+We study extension of viability-preserving bidirectional
+dynamics across singular strata. The observable dynamics
+and residual frame data are treated separately. For
+radial-parallel optics we establish a conical collar
+equivalence, and for general projected costate channels
+we give a quantitative trace criterion separating radial
+regularity from angular compatibility. For surjective
+linear wall projections we characterize coherent
+factorization by equality of kernels and derive an exact
+operator-norm formula for the composition defect.
+
+For residual realizations associated with a central
+extension of structure groups with discrete abelian
+kernel $A$, we identify the obstruction to extending a
+prescribed punctured lift with a relative class in
+$H^2(X,X\setminus D;A)$. Its local components satisfy a
+global Gysin conservation law determined by the observable
+bundle. A three-sector square-root realization has a
+nonzero relative $\mathbb Z/2$ obstruction despite globally
+viable observable dynamics. More generally, an $n$-fold
+residual lift of winding $m$ has charge $m\bmod n$.
+
+For higher-codimension singularities we formulate the
+extension problem through the full classifying map of
+the link and its Postnikov tower. For isolated spherical
+links this reduces to the residual homotopy group
+$\pi_{k-2}(G)$, while general links can retain lower-stage
+obstructions even for discrete residual symmetry.
+We also derive sharp phase-perturbation and angular-energy
+bounds for nontrivial lifting charges.
+\end{abstract}
+```
+
+This abstract is appropriate if the revised manuscript incorporates the corresponding proofs and the restricted realization model.
+
+It avoids claiming that the general viable-optics category is already known to possess all required higher descent properties.
+
+---
+
+## 53. Recommended logical structure
+
+### Section 1 — Introduction
+
+- Observable viability versus residual realization.
+- Local compatibility versus global extendability.
+- Summary of actual theorems.
+- Distinguish descent, extension and lifting.
+
+### Section 2 — Geometric and categorical setup
+
+- Stratified bases and conical normal bundles.
+- Viable state and residual bundles.
+- Correctly typed forward and backward channels.
+- Tangent and polar normal cones.
+- Gauge transformations.
+- Open-cover stack and exit-path conventions.
+
+### Section 3 — Radial and angular regularity
+
+- Restricted radial-parallel collar theorem.
+- Counterexample to unrestricted collar invariance.
+- Quantitative conical trace theorem.
+- Hölder extension criterion.
+- Gauge-covariant radial differential equations.
+
+### Section 4 — Coherent wall transitions
+
+- Kernel-equality factorization theorem.
+- Transported nonabelian cocycle.
+- Cone-preserving gauges.
+- Operator-norm projection defect.
+- Additional hypotheses for functorial exit transport.
+
+### Section 5 — Relative descent and lifting gerbes
+
+- Homotopy-fiber extension space.
+- Conical block reduction.
+- Central extension and lifting-gerbe theorem.
+- Classification of relative trivializations.
+- Concrete viable residual model.
+
+### Section 6 — Codimension-two residual charges
+
+- Three-sector square-root obstruction.
+- $$n$$-fold lifting theorem.
+- Residual refinement law.
+- Flat-connection comparison.
+- Cylindrical stabilization.
+- Global conservation law and parity theorem.
+
+### Section 7 — Higher link extension
+
+- General link classifying-map criterion.
+- Relative Postnikov tower.
+- Torus counterexample to automatic discrete gluing.
+- Spherical-link classification.
+- Codimension-three $$U(1)$$ example.
+- Codimension-four loop-group example.
+- Codimension-five $$SU(2)$$ example.
+- Genuine degree-three gerbe obstruction.
+
+### Section 8 — Quantitative obstruction estimates
+
+- Sharp uniform phase-repair bound.
+- Quantized angular-energy law.
+- Curvature concentration bound.
+- Observable versus residual extension cost.
+
+### Appendices
+
+- Exit paths and constructibility.
+- Relative obstruction theory and Thom decomposition.
+- Explicit finite regression checks.
+
+---
+
+## 54. Proposed replacement theorem environment for the main result
+
+The following is a compact insertable version of the central theorem.
+
+```latex
+\begin{theorem}[Relative residual lifting obstruction]
+\label{thm:relative-residual-lifting}
+
+Let $X$ be a paracompact space, let $D\subset X$ be a
+closed singular locus, and put $U=X\setminus D$.
+Assume that the relative extension problem admits a
+CW-pair model. Let
+\[
+1\longrightarrow A\longrightarrow\widetilde G
+\xrightarrow{p}G\longrightarrow1
+\]
+be a locally split central extension of topological
+groups with discrete abelian kernel $A$.
+
+Let $P\to X$ be the observable frame bundle of a viable
+optic, and suppose that its residual realizations are
+given by lifts of $P$ to $\widetilde G$, with equivariant
+forward and backward channels. Fix a residual lift
+$\widetilde P_U$ on $U$, including its identification
+with the prescribed observable frame bundle.
+
+There exists a canonical relative obstruction
+\[
+o(P,\widetilde P_U)\in H^2(X,U;A)
+\]
+whose vanishing is necessary and sufficient for an
+extension of the prescribed residual lift to $X$.
+
+When extensions exist, their equivalence classes relative
+to the specified identification over $U$ form a torsor
+under $H^1(X,U;A)$, and their relative automorphism group
+is $H^0(X,U;A)$.
+
+Suppose, in addition, that $X$ is a smooth manifold and
+that $D$ is a finite disjoint union of connected closed
+codimension-two submanifolds $D_j$ with. Under the Thom identification
+\[
+H^2(X,U;A)\cong\bigoplus_j H^0(D_j;A),
+\]
+write the obstruction as $(q_j)_j$.
+Then
+\[
+\sum_j(i_j)_!(q_j)=o(P)\in H^2(X;A),
+\]
+where $o(P)$ is the absolute obstruction to lifting the
+observable frame bundle.
+
+\end{theorem}
+
+\begin{proof}
+The classifying-space map
+$B\widetilde G\to BG$ has homotopy fiber
+$BA\simeq K(A,1)$. Pulling it back along the classifying
+map of $P$ gives the fibration whose sections classify
+residual lifts. The prescribed lift supplies a section
+over $U$.
+
+Relative obstruction theory assigns to this partial
+section a class in $H^2(X,U;A)$. Centrality makes the
+coefficient action trivial. Since all higher homotopy
+groups of $K(A,1)$ vanish, there is no further obstruction.
+The standard difference construction identifies the
+relative extension classes with a torsor under
+$H^1(X,U;A)$ and the relative automorphisms with
+$H^0(X,U;A)$.
+
+In the codimension-two case, excision and the Thom
+isomorphism identify the relative class with the tuple
+of meridional charges. Naturality of the obstruction
+under forgetting the prescribed partial section sends
+this tuple to the absolute lifting obstruction.
+The corresponding map in the long exact sequence of
+the pair is the sum of the Gysin homomorphisms, proving
+the formula.
+\end{proof}
+```
+
+---
+
+# Part XIV — Final claim-by-claim status
+
+| Manuscript identifier | Status for revision |
+|---|---|
+| `def:conical-tubular` | Revise links to compact stratified spaces; global products require explicit triviality |
+| `def:exit-path-2cat` | Replace path definition; current version not closed under composition |
+| `def:viable-optics` | Retype state, memory and costate channels |
+| `def:tn-viability` | Replace by ambient tangent/normal polarity formulation |
+| `def:stratified-cohomology` | Separate conical open site, exit category and relative cohomology |
+| `lem:discrete-wall-holonomy` | Treat as imported hypothesis until exact applicability is established |
+| `lem:conical-collar` | Reject unrestricted claim; replace by radial-parallel equivalence |
+| `lem:radial-transport` | Correct nonlinear derivative and gauge transformation |
+| `cor:collar-center` | Conditional on actual biequivalence |
+| `thm:exit-path-pseudofunctor` | Not proved; replace with coherent factorization conditions |
+| `lem:radial-limit` | False; replace by quantitative trace theorem |
+| `lem:pullback-morphisms` | Requires independently checked trace and naturality conditions |
+| `lem:coframe-cocycle` | Replace by twisted coefficient transport identity |
+| `cor:pentagonator` | Not established by existing argument |
+| `thm:codim1-exactness` | Replace by actual stack descent theorem or an explicit closed-cover model |
+| `thm:codim2-gerbe-obstruction` | Replace by relative lifting theorem |
+| `prop:tetrahedral-link` | False; remove |
+| `rem:z2-coeff` | Replace by a central double-cover kernel |
+| `lem:gauge-invariance` | Retain for correctly defined residual holonomy or lifting classes |
+| `lem:local-excision` | Restrict or replace by Thom/spectral-sequence formulation |
+| `rem:obstruction-group-example` | Absolute group incorrect; replace by relative group |
+| `prop:cech-cocycle` | Incorrect degree/classes; reconstruct |
+| `lem:torsor` | Use relative groups and distinguish specified from unspecified gluing data |
+| `ex:codim2-gerbe-twist` | Replace by explicit square-root lift |
+| `prop:k-sector-holonomy` | Split into flat-connection and finite-cover theorems |
+| `prop:cylinder-stabilization` | Valid under corrected relative construction |
+| `prop:codim2-cert` | Replace by corrected finite verification |
+| `thm:inductive-k-gerbe` | Replace with full relative Postnikov criterion |
+| `prop:k3-obstruction` | Retain in spherical-link residual-bundle setting |
+| `rem:k4-band` | Replace $$S^2$$ automorphism space by $$\Omega S^3$$ |
+| `cor:higher-charges` | Restrict local realizability; global charge range requires proof |
+| `prop:k3-realization` | Correct clutching terminology and cohomology |
+| `cor:discrete-group-vanishing` | False for arbitrary links; restrict to vanishing link monodromy |
+| `prop:obstruction-theory` | Retain with relative homotopy classes and correct coefficient action |
+| `lem:cone-pair` | Restrict to coefficients extending over the cone |
+| `lem:block-decomposition` | False generally; replace by relative fiber spectral sequence |
+
+---
+
+# Final assessment
+
+The paper's underlying insight survives: **globally viable observable dynamics need not imply globally realizable residual dynamics.**
+
+That insight deserves a more rigorous treatment than the current obstruction argument provides.
+
+The strongest mathematical direction is to make the residual realization an explicit geometric lifting problem and then establish how its extension obstruction interacts with the actual dynamical channels.
+
+In my judgment, the most valuable proposed additions are:
+
+1. **The projection-composition defect**
+   $$
+   \mathfrak d_{\alpha\beta\gamma}
+   =
+   \left\|
+   P_{\beta\gamma}P_{\alpha\beta}
+   \big|_{\ker P_{\alpha\gamma}}
+   \right\|_{\rm op}.
+   $$
+
+2. **The quantitative radial-angular conical trace criterion**, which distinguishes genuine analytic extension from mere contractibility.
+
+3. **The explicit relative residual lifting class**
+   $$
+   o(P,\widetilde P_U)\in H^2(X,U;A).
+   $$
+
+4. **The mod-$$n$$ classification and refinement law**
+   $$
+   o_{n,m}=m\bmod n.
+   $$
+
+5. **The background-dependent charge conservation theorem**
+   $$
+   \sum_j(i_j)_!(q_j)=o(P).
+   $$
+
+6. **The residual-versus-dynamical obstruction decomposition**
+   $$
+   \mathscr V\to EG\times_G\mathscr V\to BG.
+   $$
+
+7. **The sharp quantitative obstruction estimates**
+   $$
+   \inf_{\widetilde h\in\mathscr E_n}
+   \|h-\widetilde h\|_\infty=2
+   $$
+   and
+   $$
+   \inf E_{\rm ang}
+   =
+   2\pi d_n(q)^2\log(\varepsilon/\delta).
+   $$
+
+8. **The higher-link criterion based on the entire classifying map**, rather than an unjustified reduction to its top Postnikov layer.
+
+These upgrades produce a coherent progression from geometric regularity, through observable and hidden residual compatibility, to topological classification and quantitative costs of singular extension.
+
+Reconstruct as a relative extension theory for explicitly defined viable residual realizations. Retain the broader unrestricted 2-stack construction as a separate research objective unless its remaining categorical and analytic hypotheses can actually be derived.
+
+The reconstructed paper would have a narrower universal claim, but substantially deeper mathematics, explicit counterexamples delimiting its scope, and several results that are independently testable rather than dependent on the validity of a single sweeping higher-categorical argument.
