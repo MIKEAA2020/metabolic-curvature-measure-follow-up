@@ -1,0 +1,23 @@
+The literature searches turned up nothing matching my main result; the nearest prior work assumes a spectral gap.
+All checks pass. I wrote a five-page supplement, `global_residual_supplement`, with proofs and a script whose checks all pass. The core idea is that topology costs something only when you demand **one global memory register** of fixed size k.
+
+For a channel family R(x) over a d-dimensional environment, with worst-case error in operator norm:
+
+- **A register that may shrink or vary with x is free.** Soft-thresholding the singular values attains the pointwise Eckart–Young error, with no spectral-gap assumption.
+- **The decoder can be eliminated.** Only the encoder carries topology, and at each point the admissible encoders have the homotopy type of a Stiefel manifold.
+- **A global register costs at most ⌊d/β⌋ extra coordinates**, where β is 1 for real and 2 for complex:
+
+  max σ_{k+1} ≤ e_k ≤ max σ_{k−⌊d/β⌋+1}, for k ≥ max(1, ⌊d/β⌋).
+
+  Here e_k is the best achievable error with register size k. A generic constant projection is enough to build the encoder, and both bounds are attained.
+- **For the metabolic setting,** LPs with a fixed constraint matrix and objective and Lipschitz bounds have no extension obstruction for flux selections, of any codimension.
+
+**On v2 itself,** the headline example and the k-sector family carry no obstruction. The first audit already caught the missing seam factor and objected that the seam map does not conjugate. Allowing residual reparametrization, which needs no conjugation, doesn't rescue the example: the datum is then isomorphic to a constant optic. For k-sector angles α outside ½ℤ, the stated seam map isn't a morphism at all.
+
+**What to treat with care:**
+- The ingredients are classical, and the exact, constant-rank version of the ⌊d/β⌋ bound is standard bundle theory. The second audit already had the real projective-space example at k = d.
+- I believe the approximate, rank-varying bounds are new, but two literature searches are not a priority check.
+- The proofs have not had independent review. The script is a numerical sanity check, not a proof.
+- The results cover one-step linear channels in finite dimensions. Requiring the register to stay invariant under repeated dynamics is the main open problem.
+
+For v3, I would make the global-register theorems the main line and replace the codimension-two example with the projective-space family. That gives the paper a true obstruction, a sharp bound and an explicit construction.
