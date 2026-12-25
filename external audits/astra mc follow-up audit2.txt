@@ -1,0 +1,3788 @@
+astra mc follow-up audit.txt correctly identifies fundamental failures in v2, but its proposed reconstruction still leaves the most scientifically important problem unresolved**.
+
+The manuscript attempts to explain how the geometry of viable bidirectional dynamics generates topological obstructions. The audit largely replaces that argument with established obstruction theory applied to an independently specified residual bundle. That is a mathematically legitimate improvement, but it does not yet explain why an actual viable optic should generate that bundle, why its topology matters operationally, or what resources are necessary to overcome its obstruction.
+
+I would go substantially further.
+
+The opportunity is to develop a theory in which **the topology is derived from the forward and backward dynamics themselves**, and where nontrivial topology has measurable consequences for residual memory, approximation accuracy, feedback realization, and the feasibility of global controllers.
+---
+
+# 1. Executive assessment
+
+## 1.1 What the audit resolves and what remains
+
+| Mathematical problem | v2 | Astra reconstruction | Recommended stronger resolution |
+|---|---|---|---|
+| Conical collar invariance | False in general | Restrict to radially controlled objects | Derive a trace and extension theory for actual dynamics |
+| Exit-path composition | Not established | Kernel equality and transported gauges | Construct the minimal coherent observable completion |
+| Effective descent | Asserted | Conditional on a suitable stack | Construct an explicit stack of residual realizations |
+| Codimension-two obstruction | Incorrectly classified | Relative central lifting obstruction | Derive the obstruction from a viable channel family |
+| Three-sector example | Internally inconsistent | Valid square-root lifting example | Construct a nontrivial dynamical example with no externally imposed phase |
+| Discrete residual symmetries | Incorrect automatic vanishing | Correct link classification | Characterize minimal residual enlargement and stabilization |
+| Higher-codimension obstructions | Incorrect universal induction | Relative Postnikov tower | Construct explicit coupled low- and higher-degree obstructions |
+| Quantitative robustness | Mostly qualitative | Phase-distance and energy estimates | Establish exact channel-level approximation thresholds |
+| Global charge conservation | Missing | Gysin conservation for disjoint submanifolds | Extend to intersecting defect networks and junction balance |
+| Backward dynamics | Insufficiently typed | Clarified residual interpretation | Require exact adjoint compatibility throughout |
+| Feedback consequences | Largely absent | Limited | Derive topological lower bounds for equilibrium approximation |
+| Computational certification | Phase integral | Independent topological checks | Exact dynamical, bundle, obstruction and mutation certificates |
+
+The most important conceptual change is:
+
+$$
+\boxed{
+\text{Viable dynamics}
+\longrightarrow
+\text{intrinsic residual geometry}
+\longrightarrow
+\text{topological obstruction}
+\longrightarrow
+\text{operational resource bound}.
+}
+$$
+
+That chain would give the follow-up a scientific identity independent of merely applying gerbe theory to an optic-shaped object.
+
+---
+
+# 2. Independent assessment of the Astra audit
+
+## 2.1 The principal negative findings are correct
+
+I agree with the audit that the following v2 claims cannot be retained as stated:
+
+- unrestricted conical collar biequivalence;
+- the proposed exit-path pseudofunctor without additional compatibility hypotheses;
+- the identification of absolute and relative degree-two cohomology;
+- the equivalence between tetrahedral coherence and trivial meridional monodromy;
+- automatic gluing for arbitrary homotopy-discrete residual symmetries;
+- the universal reduction of codimension-$$k$$ extension to one top-stage obstruction;
+- the original three-sector example.
+
+There are also two especially consequential structural problems.
+
+First, the manuscript's proposed higher-category construction cannot recover arbitrary higher homotopy merely by taking the nerve of an ordinary locally groupoidal bicategory. Second, the claimed block decomposition discards the topology of positive-dimensional singular strata. Both affect the logical foundation of the higher-codimension results, not just individual proofs. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The established exit-path literature supports a more carefully formulated constructible-stack approach, but that literature does not automatically imply constructibility of the particular viable-optic category being introduced here. ([arxiv.org](https://arxiv.org/abs/0708.0659?utm_source=openai))
+
+## 2.2 The audit's strongest positive results
+
+I would retain the following as important components of the reconstruction:
+
+1. The exact kernel criterion for projected linear transports.
+2. The transported, rather than untwisted, nonabelian coherence equation.
+3. The relative lifting obstruction for a locally split central extension.
+4. The distinction between global realizability and local removability of charges.
+5. The background-topology correction to the charge conservation law.
+6. The decomposition of residual-bundle and viable-channel extension problems.
+7. The quantitative separation between topological nonextendability and radial analytical regularity.
+
+These are substantial improvements. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+## 2.3 Where the audit does not go far enough
+
+The audit's corrected example introduces the residual lifting operation
+
+$$
+\lambda_U(x,m)=\left(x,\frac{x}{|x|}m^2\right).
+$$
+
+This produces a valid nontrivial relative lifting obstruction. However, the underlying viable forward dynamics could remain completely independent of that construction.
+
+For example, one could retain
+
+$$
+f_x(z)=\frac12 z
+$$
+
+everywhere, attach a nontrivial residual lifting problem, and recover the proposed obstruction without changing a single observable trajectory.
+
+This leaves an important reviewer objection:
+
+> Is the obstruction actually an obstruction to the viable dynamics, or merely to an additional residual decoration attached to them?
+
+The new manuscript should answer that question mathematically.
+
+---
+
+# Part I — Deriving topology from the dynamics
+
+# 3. Replace the phase-twisted example with a genuine dynamical obstruction
+
+This is my highest-priority recommendation.
+
+The new example should satisfy all the following simultaneously:
+
+- global viability of the forward dynamics;
+- a rigorously defined backward adjoint;
+- locally minimal residual realizations;
+- coherent codimension-one transitions;
+- a residual obstruction generated by the dynamics themselves;
+- nonextendability of the minimal residual architecture;
+- a quantitative lower bound on approximation by globally trivial residuals;
+- an explicit construction showing how additional residual capacity removes that obstruction.
+
+All of this can be done in two dimensions.
+
+## 3.1 The basic viable system
+
+Let
+
+$$
+X=D^2\subset\mathbb R^2,
+\qquad
+U=X\setminus\{0\}.
+$$
+
+Use the same three-sector decomposition as the original manuscript.
+
+Let the state viability set be the closed unit disk
+
+$$
+K=\{z\in\mathbb R^2:\|z\|\le1\}.
+$$
+
+For environmental parameters $$x=(x_1,x_2)$$, define
+
+$$
+H(x)=
+\begin{pmatrix}
+x_1&x_2\\
+x_2&-x_1
+\end{pmatrix}.
+$$
+
+Notice that
+
+$$
+H(x)^2=\|x\|^2I.
+$$
+
+Choose constants
+
+$$
+0<b<a,
+\qquad
+a+b<1.
+$$
+
+Define the forward transition
+
+$$
+\boxed{
+f_x(z)=A(x)z,
+\qquad
+A(x)=aI+bH(x).
+}
+$$
+
+Its backward costate channel is the actual adjoint
+
+$$
+\boxed{
+f_x^\sharp(z,p)=A(x)^\top p=A(x)p.
+}
+$$
+
+The same operator therefore determines both directions of the optic.
+
+This eliminates the possibility of independently inserting an arbitrary phase into the backward channel.
+
+---
+
+## 3.2 Theorem 1 — Uniform viability and global smoothness
+
+For every $$x\in D^2$$,
+
+$$
+\|A(x)\|_{\mathrm{op}}
+=
+a+b\|x\|
+\le a+b<1.
+$$
+
+Consequently:
+
+1. $$f_x(K)\subseteq K$$.
+2. Every forward map is a strict contraction.
+3. The entire forward/backward channel family extends smoothly through $$x=0$$.
+4. The origin is the unique fixed point of every $$f_x$$.
+5. The eigenvalues are
+
+   $$
+   \lambda_\pm(x)=a\pm b\|x\|.
+   $$
+
+6. The two eigenvalues are distinct exactly on $$U$$.
+
+### Proof
+
+The identity
+
+$$
+H(x)^2=\|x\|^2I
+$$
+
+implies that the eigenvalues of $$H(x)$$ are
+
+$$
+\pm\|x\|.
+$$
+
+The corresponding eigenvalues of $$A(x)$$ are therefore $$a\pm b\|x\|$$.
+
+Both remain positive, and the largest is at most $$a+b<1$$.
+
+The contraction and viability conclusions follow immediately. Smoothness follows from the explicit polynomial matrix entries. $$\square$$
+
+This is already an important improvement over the original example: the observable dynamics are globally regular and the singularity is not created by an ill-defined angular phase.
+
+The singularity is instead a degeneracy of the **intrinsic dynamical decomposition**.
+
+---
+
+# 4. The residual line bundle is forced by the channel
+
+Write
+
+$$
+x=r(\cos\theta,\sin\theta).
+$$
+
+Then
+
+$$
+H(x)=r
+\begin{pmatrix}
+\cos\theta&\sin\theta\\
+\sin\theta&-\cos\theta
+\end{pmatrix}.
+$$
+
+Define the dominant spectral projector
+
+$$
+P_+(x)
+=
+\frac12\left(I+\frac{H(x)}r\right),
+\qquad r>0.
+$$
+
+Its explicit expression is
+
+$$
+P_+(\theta)
+=
+\frac12
+\begin{pmatrix}
+1+\cos\theta&\sin\theta\\
+\sin\theta&1-\cos\theta
+\end{pmatrix}.
+$$
+
+Locally,
+
+$$
+P_+(\theta)=u(\theta)u(\theta)^\top,
+$$
+
+where
+
+$$
+u(\theta)=
+\begin{pmatrix}
+\cos(\theta/2)\\
+\sin(\theta/2)
+\end{pmatrix}.
+$$
+
+Crucially,
+
+$$
+u(\theta+2\pi)=-u(\theta),
+$$
+
+although
+
+$$
+P_+(\theta+2\pi)=P_+(\theta).
+$$
+
+This sign phenomenon has the same mathematical origin as the sign reversal of real eigenvectors around degeneracies studied in geometric-phase theory. The new contribution here would not be rediscovering that phenomenon, but deriving its consequences for viable residual realization and approximation. ([physics.mcgill.ca](https://www.physics.mcgill.ca/~keshav/551III/berryphase2.pdf?utm_source=openai#page=2))
+
+## 4.1 Extract the minimal residual component
+
+Decompose the channel as
+
+$$
+A(x)=\lambda_-(x)I+R(x),
+$$
+
+where
+
+$$
+\boxed{
+R(x)=2brP_+(x).
+}
+$$
+
+Equivalently,
+
+$$
+R(x)=b(rI+H(x)).
+$$
+
+On the punctured disk,
+
+$$
+\operatorname{rank}R(x)=1.
+$$
+
+At the origin,
+
+$$
+R(0)=0.
+$$
+
+Everywhere on $$U$$, the residual correction admits a local one-dimensional factorization
+
+$$
+R(x)=D_i(x)E_i(x),
+$$
+
+with
+
+$$
+E_i(x)=\sqrt{2br}\,u_i(x)^\top,
+$$
+
+$$
+D_i(x)=\sqrt{2br}\,u_i(x).
+$$
+
+The forward residual computation is
+
+$$
+m_i=E_i(x)z,
+$$
+
+followed by
+
+$$
+f_x(z)=\lambda_-(x)z+D_i(x)m_i.
+$$
+
+The backward computation is
+
+$$
+m_i^\sharp=D_i(x)^\top p,
+$$
+
+$$
+f_x^\sharp(p)
+=
+\lambda_-(x)p+E_i(x)^\top m_i^\sharp.
+$$
+
+These are exact adjoint-compatible residual realizations.
+
+No residual phase has been inserted externally.
+
+---
+
+## 4.2 Theorem 2 — Intrinsic residual obstruction
+
+Let
+
+$$
+\mathcal E_x=\operatorname{im}R(x),
+\qquad x\in U.
+$$
+
+Then:
+
+1. $$\mathcal E\to U$$ is a real line bundle.
+2. Its restriction to every meridional circle is the Möbius line bundle.
+3. Its first Stiefel–Whitney class satisfies
+
+   $$
+   \boxed{
+   w_1(\mathcal E)\ne0
+   \quad\text{in }H^1(U;\mathbb Z_2).
+   }
+   $$
+
+4. There exists no continuous global factorization
+
+   $$
+   R(x)=D(x)E(x)
+   $$
+
+   through a fixed one-dimensional real residual space.
+
+5. The relative obstruction
+
+   $$
+   \boxed{
+   \partial w_1(\mathcal E)
+   \in H^2(D^2,U;\mathbb Z_2)
+   }
+   $$
+
+   is nonzero.
+
+### Proof
+
+The map $$P_+$$ is a continuous rank-one orthogonal projector on $$U$$, so its image defines a line bundle.
+
+Suppose there were a continuous unit section $$v(\theta)$$ of this line bundle around a meridional circle.
+
+Since the dominant eigenspace is one-dimensional,
+
+$$
+v(\theta)=\sigma(\theta)u(\theta),
+$$
+
+with
+
+$$
+\sigma(\theta)\in\{-1,+1\}.
+$$
+
+Continuity on the interval $$[0,2\pi]$$ forces $$\sigma$$ to be constant.
+
+Therefore,
+
+$$
+v(2\pi)=-v(0),
+$$
+
+contradicting periodicity.
+
+Hence the line bundle is nontrivial.
+
+Now suppose
+
+$$
+R(x)=D(x)E(x)
+$$
+
+through a fixed one-dimensional space.
+
+Since $$R(x)$$ has rank one everywhere on $$U$$, the vector $$D(x)$$ must be nonzero everywhere and must span $$\operatorname{im}R(x)$$.
+
+It would therefore define a nowhere-vanishing global section of $$\mathcal E$$, contradicting nontriviality.
+
+Finally, since $$D^2$$ is contractible, the long exact sequence of the pair gives an isomorphism
+
+$$
+H^1(U;\mathbb Z_2)
+\xrightarrow{\sim}
+H^2(D^2,U;\mathbb Z_2).
+$$
+
+The nonzero line-bundle class therefore produces a nonzero relative extension obstruction. $$\square$$
+
+---
+
+## 4.3 Why this is stronger than both v2 and the audit
+
+We now have three rigorously different statements:
+
+$$
+\boxed{
+\begin{aligned}
+&\text{The observable viable optic extends globally;}\\
+&\text{the minimal residual bundle does not extend at fixed rank;}\\
+&\text{a globally trivial minimal residual architecture does not exist.}
+\end{aligned}
+}
+$$
+
+The obstruction is not to the observable forward map itself.
+
+It is to a particular **resource-constrained bidirectional realization** of that map.
+
+That difference is scientifically meaningful.
+
+It identifies exactly what cannot be done and why.
+
+---
+
+# 5. Recover the three-sector sign pattern without the original inconsistency
+
+Choose local unit eigenvectors $$u_1,u_2,u_3$$ on the three sectors using continuous angular branches.
+
+The residual transformations on the overlaps satisfy
+
+$$
+u_j=g_{ij}u_i,
+\qquad
+g_{ij}\in O(1)=\{\pm1\}.
+$$
+
+We can choose the branches so that
+
+$$
+g_{12}=+1,
+\qquad
+g_{23}=+1,
+\qquad
+g_{31}=-1.
+$$
+
+Then
+
+$$
+\boxed{
+g_{31}g_{23}g_{12}=-1.
+}
+$$
+
+However, the forward residual operator is invariant:
+
+$$
+D_jE_j
+=
+(g_{ij}D_i)(g_{ij}E_i)
+=
+D_iE_i.
+$$
+
+The same is true for its adjoint.
+
+Therefore:
+
+- every local forward computation agrees;
+- every local backward computation agrees;
+- residual coordinates transform coherently;
+- the residual orientation is globally nontrivial.
+
+There is no attempt to use an abelian gauge transformation to conjugate two unequal phase multipliers, which was a failure of the original example. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+The sign is counted exactly once as the monodromy of a real residual frame.
+
+This supplies the intended three-sector phenomenon in a substantially stronger form.
+
+---
+
+# Part II — A general theory of topological residual complexity
+
+# 6. Theorem 3 — Exact characterization of minimum residual width
+
+The previous example suggests a general mathematical invariant.
+
+Let $$X$$ be a compact finite CW complex and let
+
+$$
+R:X\longrightarrow\operatorname{Hom}(\mathbb R^n,\mathbb R^m)
+$$
+
+be a continuous constant-rank family with
+
+$$
+\operatorname{rank}R(x)=r.
+$$
+
+Define its residual image bundle
+
+$$
+\mathcal E=\operatorname{im}R
+\subset X\times\mathbb R^m.
+$$
+
+Define the **global residual width**
+
+$$
+\boxed{
+\operatorname{rw}(R)
+=
+\min\left\{
+k:
+R(x)=D(x)E(x)
+\text{ continuously through }\mathbb R^k
+\right\}.
+}
+$$
+
+This is the minimum number of globally available real residual coordinates required for an exact linear realization, with the baseline channel held fixed.
+
+### Theorem
+
+$$
+\boxed{
+\operatorname{rw}(R)
+=
+\min\left\{
+k:
+\mathcal E
+\text{ embeds as a vector subbundle of }
+X\times\mathbb R^k
+\right\}.
+}
+$$
+
+In particular,
+
+$$
+\boxed{
+\operatorname{rw}(R)=r
+\iff
+\mathcal E\text{ is trivial}.
+}
+$$
+
+### Proof
+
+Suppose
+
+$$
+R=DE
+$$
+
+through a fixed $$\mathbb R^k$$.
+
+Since $$R$$ has constant rank, its Moore–Penrose inverse $$R^\dagger$$ varies continuously.
+
+Define
+
+$$
+J_x:\mathcal E_x\longrightarrow\mathbb R^k
+$$
+
+by
+
+$$
+J_x=E(x)R(x)^\dagger|_{\mathcal E_x}.
+$$
+
+For every $$v\in\mathcal E_x$$,
+
+$$
+D(x)J_xv
+=
+R(x)R(x)^\dagger v
+=
+v.
+$$
+
+Thus $$J_x$$ is injective and defines a continuous bundle embedding
+
+$$
+\mathcal E\hookrightarrow X\times\mathbb R^k.
+$$
+
+Conversely, suppose an embedding
+
+$$
+J:\mathcal E\hookrightarrow X\times\mathbb R^k
+$$
+
+exists.
+
+Equip the bundles with Euclidean metrics and choose the continuous left inverse $$J^\dagger$$.
+
+Define
+
+$$
+E(x)=J_xR(x),
+\qquad
+D(x)=\iota_xJ_x^\dagger,
+$$
+
+where $$\iota_x:\mathcal E_x\hookrightarrow\mathbb R^m$$ is the natural inclusion.
+
+Then
+
+$$
+D(x)E(x)
+=
+\iota_xJ_x^\dagger J_xR(x)
+=
+R(x).
+$$
+
+This proves the characterization.
+
+When $$k=r$$, a rank-$$r$$ embedding into a trivial rank-$$r$$ bundle is an isomorphism. $$\square$$
+
+The underlying vector-bundle facts are classical; the important development is their translation into an exact realization-complexity invariant for a bidirectional channel. Standard bundle classification and characteristic-class tools are available for proving its general consequences. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf))
+
+---
+
+## 6.1 Immediate consequence for the new three-sector example
+
+The Möbius line has rank one, is nontrivial, and embeds in the trivial two-plane bundle.
+
+Therefore,
+
+$$
+\boxed{
+\operatorname{rw}(R)=2.
+}
+$$
+
+The minimal **local** width is one.
+
+The minimal **global fixed-coordinate** width is two.
+
+Thus topology requires one additional residual coordinate.
+
+An explicit global width-two realization is
+
+$$
+E(x)=R(x),
+\qquad
+D(x)=I_2.
+$$
+
+A balanced realization is
+
+$$
+\boxed{
+E(x)=D(x)=R(x)^{1/2}.
+}
+$$
+
+Since $$R(x)$$ is positive semidefinite,
+
+$$
+R(x)^{1/2}
+=
+\sqrt{2br}\,P_+(x)
+$$
+
+on $$U$$, and setting
+
+$$
+R(0)^{1/2}=0
+$$
+
+gives a continuous global realization.
+
+The backward channel is automatically the adjoint of the forward residual composition.
+
+This is a constructive resolution of the obstruction.
+
+It does not simply declare that the global object fails to exist.
+
+---
+
+# 7. General lower bounds from characteristic classes
+
+Suppose
+
+$$
+\mathcal E\hookrightarrow\underline{\mathbb R}^{r+s}.
+$$
+
+Then there is a complementary rank-$$s$$ bundle $$\mathcal F$$ such that
+
+$$
+\mathcal E\oplus\mathcal F
+\simeq
+\underline{\mathbb R}^{r+s}.
+$$
+
+The Whitney product identity gives
+
+$$
+w(\mathcal E)w(\mathcal F)=1.
+$$
+
+Define the inverse Stiefel–Whitney class
+
+$$
+\overline w(\mathcal E)=w(\mathcal E)^{-1}.
+$$
+
+Then
+
+$$
+\overline w(\mathcal E)=w(\mathcal F).
+$$
+
+Since $$\mathcal F$$ has rank $$s$$,
+
+$$
+w_j(\mathcal F)=0
+\quad\text{for }j>s.
+$$
+
+Consequently:
+
+## Theorem 4 — Characteristic-class residual bound
+
+$$
+\boxed{
+\operatorname{rw}(R)
+\ge
+r+\max\{j:\overline w_j(\mathcal E)\ne0\}.
+}
+$$
+
+This is a quantitative topological obstruction, not merely a yes/no gluing criterion.
+
+The bound is necessary, not universally sufficient.
+
+---
+
+## 7.1 An unbounded separation between local and global memory
+
+Take
+
+$$
+X=\mathbb{RP}^{d}.
+$$
+
+For a line $$[v]\in\mathbb{RP}^d$$, define
+
+$$
+P_{[v]}=\frac{vv^\top}{v^\top v}.
+$$
+
+This is a well-defined continuous family of rank-one orthogonal projectors.
+
+Let
+
+$$
+A_{[v]}=aI+bP_{[v]},
+\qquad
+0<a<a+b<1.
+$$
+
+The forward/backward family is uniformly viable and adjoint-compatible.
+
+Its residual correction is
+
+$$
+R_{[v]}=bP_{[v]}.
+$$
+
+The image bundle is the tautological real line bundle $$\gamma^1_d$$.
+
+Writing
+
+$$
+H^*(\mathbb{RP}^d;\mathbb Z_2)
+=
+\mathbb Z_2[t]/(t^{d+1}),
+$$
+
+we have
+
+$$
+w(\gamma^1_d)=1+t.
+$$
+
+Hence
+
+$$
+\overline w(\gamma^1_d)
+=
+1+t+t^2+\cdots+t^d.
+$$
+
+In particular,
+
+$$
+\overline w_d(\gamma^1_d)=t^d\ne0.
+$$
+
+The residual-width bound gives
+
+$$
+\operatorname{rw}(R)\ge d+1.
+$$
+
+The identity realization through $$\mathbb R^{d+1}$$ supplies the matching upper bound.
+
+Therefore,
+
+$$
+\boxed{
+\operatorname{rw}(R)=d+1,
+\qquad
+\operatorname{rank}R(x)=1
+\text{ everywhere}.
+}
+$$
+
+### Scientific interpretation
+
+A family of viable optics can have:
+
+- exactly one local residual degree of freedom;
+- arbitrarily large minimum globally shared residual dimension.
+
+This refutes any general inference that local residual dimension controls global implementation complexity independently of the topology of the parameter space.
+
+The result also identifies a natural mathematical meaning of **global semantic complexity**.
+
+---
+
+# Part III — Quantitative obstruction theory in observable operator norm
+
+# 8. The audit's phase-distance theorem can be strengthened substantially
+
+The audit establishes sharp uniform separation for nonzero-degree circle-valued phase maps and a logarithmic angular-energy lower bound. Those results are useful, but their metrics act on the phase comparison data rather than directly on the viable forward operator. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+The residual-width construction permits an exact operator-level replacement.
+
+## 8.1 Theorem 5 — Quantitative residual-width obstruction
+
+Let $$R(x)$$ be a continuous rank-$$r$$ operator family on a compact space $$X$$.
+
+Define
+
+$$
+\sigma_*=
+\min_{x\in X}\sigma_r(R(x))>0,
+$$
+
+where $$\sigma_r$$ is the smallest nonzero singular value.
+
+Suppose the image bundle $$\mathcal E$$ does not embed in a trivial rank-$$k$$ bundle.
+
+Then every continuous factorized approximation
+
+$$
+\widetilde R(x)=D(x)E(x)
+$$
+
+through a fixed $$\mathbb R^k$$ satisfies
+
+$$
+\boxed{
+\sup_{x\in X}
+\|R(x)-\widetilde R(x)\|_{\mathrm{op}}
+\ge\sigma_*.
+}
+$$
+
+### Proof
+
+Suppose instead that
+
+$$
+\|R-\widetilde R\|_\infty<\sigma_*.
+$$
+
+For every $$x$$,
+
+$$
+\|R(x)^\dagger\|
+\le\frac1{\sigma_*}.
+$$
+
+Let
+
+$$
+P_x=R(x)R(x)^\dagger
+$$
+
+be the orthogonal projection onto $$\mathcal E_x$$.
+
+Define the endomorphism
+
+$$
+C_x=
+P_x\widetilde R(x)R(x)^\dagger
+\big|_{\mathcal E_x}.
+$$
+
+Then
+
+$$
+\|C_x-I_{\mathcal E_x}\|
+\le
+\frac{\|R-\widetilde R\|_\infty}{\sigma_*}
+<1.
+$$
+
+Hence $$C_x$$ is invertible.
+
+Now define
+
+$$
+J_x=
+E(x)R(x)^\dagger
+\big|_{\mathcal E_x}.
+$$
+
+If $$J_xv=0$$, then
+
+$$
+C_xv=P_xD(x)J_xv=0.
+$$
+
+Invertibility implies $$v=0$$.
+
+Thus $$J$$ embeds $$\mathcal E$$ into the trivial rank-$$k$$ bundle, a contradiction. $$\square$$
+
+---
+
+## 8.2 Exact minimax theorem for scaled projectors
+
+Suppose
+
+$$
+R(x)=cP(x),
+$$
+
+where $$c>0$$ and $$P(x)$$ is a continuous rank-$$r$$ orthogonal projector.
+
+Define
+
+$$
+e_k(R)=
+\inf_{D,E}
+\sup_x\|R(x)-D(x)E(x)\|_{\mathrm{op}}.
+$$
+
+Then
+
+$$
+\boxed{
+e_k(R)=
+\begin{cases}
+c,&k<\operatorname{rw}(R),\\
+0,&k\ge\operatorname{rw}(R).
+\end{cases}
+}
+$$
+
+### Proof
+
+If $$k$$ is below the minimum residual width, Theorem 5 gives
+
+$$
+e_k(R)\ge c.
+$$
+
+The zero approximation gives
+
+$$
+e_k(R)\le\|R\|_\infty=c.
+$$
+
+Above the exact width threshold, an exact realization exists. $$\square$$
+
+This is a striking conclusion.
+
+For these channel families, increasing residual width below the topologically required threshold yields **no improvement whatsoever in optimal worst-case error**.
+
+---
+
+## 8.3 Apply the theorem to the three-sector example
+
+On the meridional circle of radius $$r_0$$,
+
+$$
+R(\theta)=2br_0P_+(\theta).
+$$
+
+Its image line bundle is Möbius.
+
+Therefore,
+
+$$
+\boxed{
+e_1(R)=2br_0,
+\qquad
+e_2(R)=0.
+}
+$$
+
+For the complete forward family with the independently prescribed baseline
+
+$$
+\lambda_-(r_0)I,
+$$
+
+the same result holds:
+
+$$
+\boxed{
+\inf_{D,E}
+\sup_\theta
+\left\|
+A(\theta)-
+\left[\lambda_-(r_0)I+D(\theta)E(\theta)\right]
+\right\|
+=
+2br_0.
+}
+$$
+
+Since the backward operator is the adjoint,
+
+$$
+\|A^\top-\widetilde A^\top\|
+=
+\|A-\widetilde A\|,
+$$
+
+so exactly the same unavoidable error appears in backward costate propagation.
+
+This is an observable and experimentally interpretable consequence of the topological obstruction.
+
+The qualification that the baseline is held fixed is essential. If arbitrary baseline channels were allowed, one could simply absorb the residual component into the baseline and destroy the resource interpretation.
+
+---
+
+# 9. A stronger generalization: topology across scales and variable residual amplitude
+
+The example has an important subtlety:
+
+$$
+\sigma_r(R(x))=2b\|x\|
+\longrightarrow0
+$$
+
+as $$x\to0$$.
+
+Therefore a global minimum-singular-value estimate on the punctured disk degenerates.
+
+That is not a nuisance. It allows a stronger theorem.
+
+## 9.1 Theorem 6 — Exact rank-one approximation by superlevel topology
+
+Let $$X$$ be a compact metric space and
+
+$$
+R(x)=s(x)P(x),
+$$
+
+where:
+
+- $$s:X\to[0,\infty)$$ is continuous;
+- $$P(x)$$ is a continuous rank-one orthogonal projector on $$\{s>0\}$$;
+- $$R=0$$ on $$\{s=0\}$$.
+
+For $$t>0$$, define the compact amplitude superlevel set
+
+$$
+X_t=\{x:s(x)\ge t\}.
+$$
+
+Let $$\mathcal E_t$$ be the image line bundle on $$X_t$$.
+
+Define
+
+$$
+\tau_k=
+\inf\left\{
+t>0:
+\mathcal E_t
+\text{ embeds in }\underline{\mathbb R}^{k}
+\right\},
+$$
+
+with the empty superlevel set treated as admitting a trivial embedding.
+
+Then
+
+$$
+\boxed{
+e_k(R)=\tau_k.
+}
+$$
+
+### Proof: lower bound
+
+Suppose a factorization through $$\mathbb R^k$$ approximates $$R$$ with uniform error $$\eta$$.
+
+For every $$t>\eta$$, its restriction to $$X_t$$ approximates a rank-one family whose nonzero singular value is at least $$t$$.
+
+Theorem 5 implies that $$\mathcal E_t$$ embeds in the trivial rank-$$k$$ bundle.
+
+Thus
+
+$$
+\tau_k\le\eta.
+$$
+
+Taking the infimum over approximations gives
+
+$$
+\tau_k\le e_k(R).
+$$
+
+### Proof: upper bound
+
+Suppose $$\mathcal E_t$$ embeds into $$\underline{\mathbb R}^k$$.
+
+Choose a continuous fiberwise isometric embedding
+
+$$
+J_x:\mathcal E_x\longrightarrow\mathbb R^k
+$$
+
+on $$X_t$$, using normalization of an arbitrary bundle embedding.
+
+Define
+
+$$
+\widetilde R_t(x)
+=
+(s(x)-t)_+P(x).
+$$
+
+For $$s(x)>t$$, define
+
+$$
+E_t(x)=
+\sqrt{s(x)-t}\,J_xP(x),
+$$
+
+$$
+D_t(x)=
+\sqrt{s(x)-t}\,\iota_xJ_x^\top.
+$$
+
+Set both maps equal to zero where $$s(x)\le t$$.
+
+Their norms vanish at the threshold, so the extension is continuous even if the selected frames do not extend below the threshold.
+
+The resulting product is
+
+$$
+D_t(x)E_t(x)
+=
+(s(x)-t)_+P(x).
+$$
+
+Moreover,
+
+$$
+\|R(x)-\widetilde R_t(x)\|
+=
+\min\{s(x),t\}
+\le t.
+$$
+
+Thus
+
+$$
+e_k(R)\le t.
+$$
+
+Taking the infimum yields
+
+$$
+e_k(R)\le\tau_k.
+$$
+
+Combining the inequalities proves the formula. $$\square$$
+
+In fact, the same proof applies to scaled projectors of any fixed positive rank on $$\{s>0\}$$.
+
+---
+
+## 9.2 Why this theorem deserves to be a principal result
+
+This converts a global nonlinear minimax approximation problem into a topological calculation over a filtration:
+
+$$
+\boxed{
+\text{Optimal approximation error}
+=
+\text{amplitude threshold at which the residual bundle becomes realizable}.
+}
+$$
+
+It handles:
+
+- multiple defects;
+- spatially varying signal strength;
+- vanishing residual amplitudes;
+- nontrivial environmental topology;
+- hierarchical residual budgets.
+
+It also introduces a natural connection to persistent topology without requiring that ordinary persistent Betti numbers alone classify the bundle.
+
+The relevant object is the persistence of **bundle realizability**, not merely the persistence of holes in $$X_t$$.
+
+For a real line bundle and $$k=1$$,
+
+$$
+\boxed{
+e_1(R)=
+\inf\{t>0:w_1(\mathcal E_t)=0\}.
+}
+$$
+
+This is particularly attractive computationally.
+
+An amplitude filtration and a binary cocycle can furnish an exact certificate of minimum achievable error.
+
+I would prioritize independently checking this theorem and its generalizations for research novelty. Its underlying bundle tools are classical, but the exact residual-realization formulation is substantially more specific than the existing gerbe argument.
+
+---
+
+# Part IV — Making the obstruction consequential for feedback
+
+# 10. The current fixed-point interpretation is too weak
+
+The unforced system
+
+$$
+z_{n+1}=A(x)z_n
+$$
+
+has equilibrium zero everywhere.
+
+Consequently, even a large operator error may remain invisible if the only observable is the equilibrium of the unforced system.
+
+The manuscript should therefore introduce controlled forcing.
+
+## 10.1 Forced viable dynamics
+
+Let
+
+$$
+f_{x,u}(z)=A(x)z+u
+$$
+
+with
+
+$$
+\|A(x)\|\le L<1
+$$
+
+and
+
+$$
+\|u\|\le1-L.
+$$
+
+Then
+
+$$
+\|f_{x,u}(z)\|
+\le L+(1-L)=1
+$$
+
+whenever $$z\in K$$.
+
+The system remains viable, and its unique equilibrium is
+
+$$
+z_*(x,u)=(I-A(x))^{-1}u.
+$$
+
+Thus the equilibrium response operator is
+
+$$
+S_A(x)=(I-A(x))^{-1}.
+$$
+
+---
+
+## 10.2 Theorem 7 — Topological lower bound for equilibrium-response approximation
+
+Suppose the true and approximate dynamics satisfy
+
+$$
+\|A(x)\|,\|\widetilde A(x)\|\le L<1.
+$$
+
+Suppose they share the same baseline, and the approximate residual architecture has width $$k$$.
+
+Then
+
+$$
+\boxed{
+\sup_x
+\|S_A(x)-S_{\widetilde A}(x)\|
+\ge
+\frac{e_k(R)}{(1+L)^2}.
+}
+$$
+
+### Proof
+
+The resolvent identity implies
+
+$$
+A-\widetilde A
+=
+(I-A)
+\left[
+(I-A)^{-1}-(I-\widetilde A)^{-1}
+\right]
+(I-\widetilde A).
+$$
+
+Therefore,
+
+$$
+\|A-\widetilde A\|
+\le
+(1+L)^2
+\|S_A-S_{\widetilde A}\|.
+$$
+
+Take the supremum and apply the lower bound on the residual approximation error. $$\square$$
+
+For admissible forcings,
+
+$$
+\boxed{
+\sup_{\substack{x\\\|u\|\le1-L}}
+\|z_*(x,u)-\widetilde z_*(x,u)\|
+\ge
+\frac{(1-L)e_k(R)}{(1+L)^2}.
+}
+$$
+
+This gives the obstruction an experimentally observable consequence.
+
+---
+
+## 10.3 A sharper exact result for the projector family
+
+For
+
+$$
+A=aI+cP,
+\qquad
+0<a<a+c<1,
+$$
+
+we have
+
+$$
+(I-A)^{-1}
+=
+\frac1{1-a}I+
+\frac{c}{(1-a)(1-a-c)}P.
+$$
+
+If an approximate map has the same scalar baseline,
+
+$$
+\widetilde A=aI+DE,
+$$
+
+and remains contractive, then
+
+$$
+(I-\widetilde A)^{-1}-\frac1{1-a}I
+$$
+
+also factors through the same width $$k$$.
+
+Indeed,
+
+$$
+(I-\widetilde A)^{-1}-\frac1{1-a}I
+=
+\frac1{1-a}
+(I-\widetilde A)^{-1}DE.
+$$
+
+Therefore, when
+
+$$
+k<\operatorname{rw}(P),
+$$
+
+the equilibrium version of the exact minimax theorem gives
+
+$$
+\boxed{
+\inf_{\widetilde A}
+\sup_x
+\left\|
+(I-A)^{-1}-(I-\widetilde A)^{-1}
+\right\|
+=
+\frac{c}{(1-a)(1-a-c)}.
+}
+$$
+
+The lower bound follows from the projector theorem, and equality is attained by the baseline approximation $$\widetilde A=aI$$.
+
+This is a stronger and more specific result than generic Lipschitz perturbation theory.
+
+### Example
+
+Choose
+
+$$
+a=\frac12,\qquad c=\frac14.
+$$
+
+Then
+
+$$
+\|A\|=\frac34.
+$$
+
+For a nontrivial Möbius dominant mode,
+
+$$
+e_1(R)=\frac14.
+$$
+
+The optimal equilibrium-response error for globally trivial width-one residuals is
+
+$$
+\frac{1/4}{(1/2)(1/4)}=2.
+$$
+
+For admissible forcing with
+
+$$
+\|u\|\le\frac14,
+$$
+
+the resulting optimal worst-case equilibrium error is
+
+$$
+\boxed{\frac12.}
+$$
+
+Thus a topological residual defect produces a finite, unavoidable discrepancy in viable steady-state predictions.
+
+This would be one of the most scientifically valuable results in the follow-up.
+
+---
+
+# Part V — Repairing the categorical foundations constructively
+
+# 11. Do not start by assuming a 2-stack of all viable optics
+
+The audit is correct that effective descent must be proved, not inferred from favorable local geometry.
+
+I would introduce a hierarchy of increasingly expressive categorical models and prove descent at each level.
+
+The first model should have completely explicit objects, arrows, equivalences and gluing operations.
+
+## 11.1 Define the residual-realization stack
+
+Fix:
+
+- a state bundle $$V\to X$$;
+- an output bundle $$W\to X$$;
+- a baseline operator $$A_0:V\to W$$;
+- an observable correction $$R:V\to W$$.
+
+For each open $$U\subseteq X$$, define the groupoid
+
+$$
+\mathsf{Real}_k(R)(U).
+$$
+
+### Objects
+
+A rank-$$k$$ vector bundle
+
+$$
+M\to U
+$$
+
+and continuous bundle maps
+
+$$
+E:V|_U\to M,
+$$
+
+$$
+D:M\to W|_U
+$$
+
+satisfying
+
+$$
+DE=R|_U.
+$$
+
+The associated forward operation is
+
+$$
+A=A_0+DE.
+$$
+
+The backward operation is
+
+$$
+A^*=A_0^*+E^*D^*.
+$$
+
+### Morphisms
+
+A bundle isomorphism
+
+$$
+g:M\to M'
+$$
+
+satisfying
+
+$$
+E'=gE,
+\qquad
+D'=Dg^{-1}.
+$$
+
+The induced dual transformation supplies the backward compatibility automatically.
+
+### Viability
+
+Require that $$A$$ preserve the prescribed viability sets.
+
+Because $$A$$ is fixed by the realization equation, this condition is invariant under all residual gauge transformations.
+
+This is an actual mathematical category of bidirectional realizations.
+
+---
+
+## 11.2 Theorem 8 — Effective descent for residual realizations
+
+The assignment
+
+$$
+U\mapsto\mathsf{Real}_k(R)(U)
+$$
+
+is a stack in groupoids for the open-cover topology.
+
+### Proof
+
+Let $$\{U_i\}$$ be an open cover.
+
+Suppose there are local objects
+
+$$
+(M_i,E_i,D_i)
+$$
+
+and isomorphisms
+
+$$
+g_{ij}:M_i|_{U_{ij}}\to M_j|_{U_{ij}}
+$$
+
+satisfying
+
+$$
+g_{jk}g_{ij}=g_{ik}
+$$
+
+on triple overlaps and
+
+$$
+E_j=g_{ij}E_i,
+\qquad
+D_j=D_i g_{ij}^{-1}.
+$$
+
+Ordinary vector-bundle descent glues the $$M_i$$ to a vector bundle $$M\to U$$.
+
+The compatibility identities glue the $$E_i$$ and $$D_i$$ to global bundle maps.
+
+Since $$DE=R$$ can be checked locally, the global realization equation follows.
+
+The backward adjoint equation is also local.
+
+Compatible residual isomorphisms glue uniquely by the same argument.
+
+Thus descent is effective and fully faithful. $$\square$$
+
+This proves a genuine result that the current v2 manuscript seeks but does not establish.
+
+No conical collar biequivalence is needed.
+
+---
+
+# 12. A decisive structural theorem: minimal realizations have no hidden gauge automorphisms
+
+The manuscript repeatedly seeks a universal center or automorphism band associated with viable optics.
+
+For minimal linear residual realizations, the answer is particularly instructive.
+
+## 12.1 Theorem 9 — Rigidity of minimal residual realization
+
+Suppose
+
+$$
+\operatorname{rank}R(x)=r
+$$
+
+everywhere on $$U$$.
+
+For any rank-$$r$$ realization
+
+$$
+R=DE,
+$$
+
+the map
+
+$$
+D:M\to\operatorname{im}R
+$$
+
+is a bundle isomorphism and $$E$$ is fiberwise surjective.
+
+Consequently:
+
+1. Every minimal realization is canonically isomorphic to the image-bundle realization.
+2. Any two minimal realizations admit exactly one compatible residual isomorphism.
+3. Every automorphism of a minimal realization is the identity.
+
+### Proof
+
+Pointwise,
+
+$$
+r=\operatorname{rank}(DE)
+\le\operatorname{rank}D
+\le r.
+$$
+
+Thus $$D$$ is injective and has image $$\operatorname{im}R$$.
+
+Similarly, $$E$$ is surjective.
+
+For two minimal realizations, define
+
+$$
+g=(D')^{-1}D.
+$$
+
+Then
+
+$$
+D'g=D
+$$
+
+and
+
+$$
+D'gE=DE=R=D'E'.
+$$
+
+Injectivity of $$D'$$ gives
+
+$$
+gE=E'.
+$$
+
+Uniqueness follows from either injectivity of $$D'$$ or surjectivity of $$E$$.
+
+Taking the two objects equal gives $$g=I$$. $$\square$$
+
+---
+
+## 12.2 This changes the interpretation of the entire gerbe problem
+
+The Möbius example possesses a nontrivial residual frame bundle, but its minimal realization has no nontrivial automorphism preserving both $$E$$ and $$D$$.
+
+Thus:
+
+$$
+\boxed{
+\text{Residual frame symmetry}
+\ne
+\text{automorphism group of a realized optic}.
+}
+$$
+
+The distinction is fundamental.
+
+Changing a local residual basis by $$-1$$ changes the representation:
+
+$$
+(E,D)\longmapsto(-E,-D).
+$$
+
+It does not define a nonidentity automorphism of the already fixed pair $$(E,D)$$.
+
+This is precisely why a universal assertion that the center of the viable-optic category is $$\mathbb Z_2$$ is not merely unproved; it can identify the wrong object entirely.
+
+The obstruction belongs to the trivialization problem for the residual bundle.
+
+The stack of abstract minimal realizations already has a global object on the constant-rank domain.
+
+The **framed realization problem** is the nontrivial problem.
+
+That distinction should appear near the beginning of the new manuscript.
+
+---
+
+# 13. The correct hierarchy of descent and obstruction questions
+
+I would separate five moduli problems.
+
+| Moduli problem | Object being requested | Relevant obstruction |
+|---|---|---|
+| Observable realization | Global forward/backward operation | Analytical and viability compatibility |
+| Abstract residual realization | Bundle-valued factorization | Rank behavior and bundle extension |
+| Framed realization | Fixed residual coordinates | Triviality of the residual bundle |
+| Lifted residual realization | A lift through a known group extension | Relative lifting-gerbe class |
+| Higher coherent realization | Coherent lifts of transformations and relations | Full higher obstruction theory |
+
+These are not alternate notations for the same problem.
+
+The following implications generally fail:
+
+$$
+\text{Observable extension}
+\not\Rightarrow
+\text{minimal framed extension},
+$$
+
+$$
+\text{abstract residual extension}
+\not\Rightarrow
+\text{global residual framing},
+$$
+
+$$
+\text{coherent transitions}
+\not\Rightarrow
+\text{trivial residual monodromy}.
+$$
+
+The new dynamical example proves these separations explicitly.
+
+---
+
+# Part VI — A genuine 2-stack and a genuine degree-three obstruction
+
+# 14. If the paper retains “2-stack” in its title, construct one explicitly
+
+The preceding realization stack is a stack in groupoids. It is not necessary to artificially promote it to a nontrivial 2-stack.
+
+However, one can build a genuine 2-stack extension when the residual architecture contains higher phase-lifting data.
+
+There is an especially clean construction that would recover an authentic degree-three obstruction.
+
+## 14.1 Cellular higher residual data
+
+Let $$K$$ be a finite triangulation adapted to the stratification.
+
+Let $$\mathcal A$$ be an abelian local coefficient system.
+
+For a subcomplex $$V\subseteq K$$, define a strict 2-groupoid
+
+$$
+\mathsf{Gerb}_{\mathcal A}(V)
+$$
+
+as follows.
+
+### Objects
+
+Degree-two cocycles
+
+$$
+a\in Z^2(V;\mathcal A).
+$$
+
+### 1-morphisms
+
+A 1-morphism from $$a$$ to $$a'$$ is a cochain
+
+$$
+b\in C^1(V;\mathcal A)
+$$
+
+such that
+
+$$
+a'=a+\delta b.
+$$
+
+### 2-morphisms
+
+A 2-morphism from $$b$$ to $$b'$$ is a cochain
+
+$$
+c\in C^0(V;\mathcal A)
+$$
+
+such that
+
+$$
+b'=b+\delta c.
+$$
+
+All compositions are given by addition.
+
+Then
+
+$$
+\pi_0\mathsf{Gerb}_{\mathcal A}(V)
+=
+H^2(V;\mathcal A),
+$$
+
+$$
+\pi_1\mathsf{Gerb}_{\mathcal A}(V)
+=
+H^1(V;\mathcal A),
+$$
+
+$$
+\pi_2\mathsf{Gerb}_{\mathcal A}(V)
+=
+H^0(V;\mathcal A).
+$$
+
+This is a concrete higher categorical object rather than an unspecified family of coherence cells.
+
+For subcomplex covers, the corresponding mapping-space model into the appropriate degree-two Eilenberg–Mac Lane object gives homotopy-effective descent: unions along subcomplex inclusions are homotopy pushouts, and mapping into the classifying object converts them into homotopy pullbacks. For twisted coefficients, use sections of the corresponding fiberwise Eilenberg–Mac Lane object.
+
+---
+
+## 14.2 Theorem 10 — Exact relative higher residual obstruction
+
+Let $$B\subseteq K$$ be the subcomplex on which a higher residual realization is prescribed.
+
+Let
+
+$$
+a_B\in Z^2(B;\mathcal A).
+$$
+
+Choose any cochain extension
+
+$$
+\widetilde a\in C^2(K;\mathcal A).
+$$
+
+Then
+
+$$
+\delta\widetilde a
+$$
+
+vanishes on $$B$$, so it defines a relative cocycle
+
+$$
+\delta\widetilde a
+\in Z^3(K,B;\mathcal A).
+$$
+
+Define
+
+$$
+\boxed{
+o_3(a_B)
+=
+[\delta\widetilde a]
+\in H^3(K,B;\mathcal A).
+}
+$$
+
+Then:
+
+1. The class is independent of the chosen extension.
+2. It vanishes if and only if $$a_B$$ extends to a global degree-two cocycle.
+3. When extensions exist, their components with fixed boundary identification form a torsor under
+
+   $$
+   H^2(K,B;\mathcal A).
+   $$
+
+4. The lower automorphism groups are governed by
+
+   $$
+   H^1(K,B;\mathcal A),
+   \qquad
+   H^0(K,B;\mathcal A).
+   $$
+
+### Proof
+
+If $$\widetilde a'$$ is another cochain extension, then
+
+$$
+\widetilde a'-\widetilde a
+\in C^2(K,B;\mathcal A).
+$$
+
+Therefore,
+
+$$
+\delta\widetilde a'-\delta\widetilde a
+=
+\delta(\widetilde a'-\widetilde a)
+$$
+
+is a relative coboundary.
+
+If $$o_3(a_B)=0$$, there exists
+
+$$
+b\in C^2(K,B;\mathcal A)
+$$
+
+with
+
+$$
+\delta b=\delta\widetilde a.
+$$
+
+Then
+
+$$
+a=\widetilde a-b
+$$
+
+is a global cocycle extending $$a_B$$.
+
+The converse is immediate.
+
+The classification of differences and automorphisms follows by applying the same cochain argument in degrees two, one and zero. $$\square$$
+
+### Why this corrects the manuscript's coboundary problem
+
+The original v2 argument tries to extract a nonzero absolute class from an ordinary coboundary of globally specified abelian cochains.
+
+That cannot work.
+
+Here the coboundary
+
+$$
+\delta\widetilde a
+$$
+
+is indeed globally exact as an absolute cochain.
+
+But its primitive $$\widetilde a$$ is not generally a **relative** cochain.
+
+Therefore it can represent a nonzero relative class.
+
+This is the mathematically correct mechanism the original manuscript was seeking.
+
+---
+
+# 15. An exact tetrahedral higher-obstruction example
+
+Take $$K$$ to be a single three-simplex
+
+$$
+[0,1,2,3].
+$$
+
+Let
+
+$$
+B=\partial K\simeq S^2.
+$$
+
+Use coefficients
+
+$$
+\mathcal A=\mathbb Z_2.
+$$
+
+Assign the boundary values
+
+$$
+a_{012}=1,
+$$
+
+$$
+a_{013}=a_{023}=a_{123}=0.
+$$
+
+This is a boundary 2-cocycle because $$B$$ has no three-simplices.
+
+Its evaluation on the fundamental boundary cycle is
+
+$$
+1\pmod2.
+$$
+
+However, on the full tetrahedron,
+
+$$
+(\delta\widetilde a)_{0123}
+=
+a_{123}+a_{023}+a_{013}+a_{012}
+=
+1.
+$$
+
+Thus
+
+$$
+\boxed{
+o_3(a_B)=1
+\in H^3(D^3,S^2;\mathbb Z_2).
+}
+$$
+
+There is no global extension.
+
+This yields a genuine degree-three higher-coherence obstruction, verified with one exact binary calculation.
+
+Unlike the original half-angle integration, the calculation tests precisely the mathematical obstruction asserted by the theorem.
+
+The remaining scientific obligation is to derive such higher residual data from an actual application where transformations between residual transformations carry independent meaning.
+
+One should not claim that every linear viable optic naturally carries this extra degree of structure.
+
+---
+
+# Part VII — Beyond independent obstruction degrees
+
+# 16. Construct an example where lower and higher topology genuinely interact
+
+The audit correctly replaces the universal single-stage Postnikov argument with a full obstruction tower.
+
+However, the new manuscript should include an explicit example where separating the stages is not optional.
+
+There is a natural one within the spectral-residual construction.
+
+## 16.1 Three-dimensional dominant direction optics
+
+Consider
+
+$$
+A(x)=aI+bP(x),
+$$
+
+where $$P(x)$$ is a rank-one orthogonal projector in $$\mathbb R^3$$.
+
+Its dominant residual direction is not an oriented vector. It is an unoriented line.
+
+The parameter target is therefore
+
+$$
+\operatorname{Gr}_1(\mathbb R^3)
+=
+\mathbb{RP}^2.
+$$
+
+The relevant homotopy groups are
+
+$$
+\pi_1(\mathbb{RP}^2)=\mathbb Z_2,
+$$
+
+$$
+\pi_2(\mathbb{RP}^2)=\mathbb Z.
+$$
+
+The nontrivial element of the first group acts on the second by
+
+$$
+n\longmapsto-n.
+$$
+
+This is the same underlying topology appearing in the classification of unoriented nematic director fields, where twisted coefficients and global defect structure are essential. ([arxiv.org](https://arxiv.org/abs/1604.03429?utm_source=openai))
+
+In the present construction, however, the director is the principal direction of an actual viable forward/backward channel.
+
+---
+
+## 16.2 Theorem 11 — Transport of higher residual charge reverses its sign
+
+Let
+
+$$
+P:S^2\to\mathbb{RP}^2
+$$
+
+be a residual projector family around an isolated codimension-three singularity.
+
+Choose a lift
+
+$$
+u:S^2\to S^2.
+$$
+
+This is possible because $$S^2$$ is simply connected.
+
+Define the signed charge
+
+$$
+q=\deg u.
+$$
+
+Changing the lift replaces $$u$$ by $$-u$$, and hence
+
+$$
+q\longmapsto-q.
+$$
+
+If the local choice of lift is transported around a loop carrying nontrivial $$\mathbb Z_2$$ residual monodromy, its return is the opposite lift.
+
+Consequently,
+
+$$
+\boxed{
+q\longmapsto-q.
+}
+$$
+
+### Proof
+
+The covering map
+
+$$
+S^2\to\mathbb{RP}^2
+$$
+
+has deck transformation
+
+$$
+u\mapsto-u.
+$$
+
+The antipodal map on $$S^2$$ has degree $$-1$$.
+
+Therefore,
+
+$$
+\deg(-u)=-\deg u.
+$$
+
+A loop with nontrivial covering monodromy acts through exactly this deck transformation. $$\square$$
+
+The codimension-three charges are therefore naturally valued in an integer local system twisted by the codimension-two orientation class.
+
+$$
+\boxed{
+\mathcal A_3=\mathbb Z_{w_1}.
+}
+$$
+
+They are not an independent collection of globally signed integers.
+
+This supplies a concrete counterexample to the idea that the higher charges can always be computed separately from lower-codimension information.
+
+It also provides a specific conceptual bridge between the audit's projection transport correction and the general obstruction tower.
+
+---
+
+# 17. A further obstruction that defeats independent low-degree classification
+
+Consider
+
+$$
+X=\mathbb{RP}^3.
+$$
+
+Let
+
+$$
+t\in H^1(\mathbb{RP}^3;\mathbb Z_2)
+$$
+
+be its nonzero generator.
+
+Suppose one requests a three-dimensional dominant residual direction field
+
+$$
+P:X\to\mathbb{RP}^2
+$$
+
+whose orientation class is $$t$$.
+
+Such a field cannot exist.
+
+## Theorem 12 — Cubic compatibility obstruction
+
+For every map
+
+$$
+P:X\to\mathbb{RP}^2,
+$$
+
+the induced orientation class
+
+$$
+w=P^*\alpha,
+\qquad
+\alpha\in H^1(\mathbb{RP}^2;\mathbb Z_2)
+$$
+
+satisfies
+
+$$
+\boxed{w^3=0.}
+$$
+
+### Proof
+
+Since $$\mathbb{RP}^2$$ is two-dimensional,
+
+$$
+\alpha^3=0.
+$$
+
+By naturality of cup products,
+
+$$
+w^3=(P^*\alpha)^3=P^*(\alpha^3)=0.
+$$
+
+But the mod-two cohomology ring of $$\mathbb{RP}^3$$ satisfies
+
+$$
+t^3\ne0.
+$$
+
+Therefore no map representing $$t$$ exists. $$\square$$
+
+The standard cohomology-ring and obstruction-theory foundations for these calculations are given in Hatcher's algebraic topology and vector-bundle references. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf))
+
+### Interpretation
+
+A perfectly valid abstract real line bundle over $$\mathbb{RP}^3$$ may fail to admit realization as a dominant residual direction in three observable dimensions.
+
+Increasing the state dimension to four makes the tautological realization possible.
+
+This is another exact separation:
+
+$$
+\boxed{
+\text{Abstract residual topology exists}
+\not\Rightarrow
+\text{realizability in the specified channel architecture}.
+}
+$$
+
+It also shows why a general classification by isolated link charges alone cannot be complete.
+
+---
+
+# Part VIII — Generalizing charge conservation to defect networks
+
+# 18. The audit's conservation theorem should be extended beyond disjoint defects
+
+The audit derives a valuable conservation law for a disjoint collection of closed codimension-two submanifolds. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+But singular switching sets commonly involve:
+
+- intersections;
+- branching;
+- endpoints;
+- vertices where several defect arcs meet;
+- strata of different codimensions.
+
+Treating every singular component as an independent closed submanifold misses precisely these configurations.
+
+A stronger theorem is available using duality with support.
+
+## 18.1 Theorem 13 — Defect-chain conservation
+
+Let $$X$$ be a closed oriented $$n$$-manifold and let
+
+$$
+D\subset X
+$$
+
+be a compact, locally contractible triangulable singular set.
+
+Set
+
+$$
+U=X\setminus D.
+$$
+
+For a discrete abelian coefficient group $$A$$, Poincaré–Alexander–Lefschetz duality gives
+
+$$
+\boxed{
+H^2(X,U;A)
+\cong H_{n-2}(D;A).
+}
+$$
+
+For nonorientable ambient spaces the appropriate orientation twisting is required.
+
+Suppose a residual lifting problem produces a relative obstruction
+
+$$
+o_{\mathrm{rel}}\in H^2(X,U;A).
+$$
+
+Let
+
+$$
+Z_D\in H_{n-2}(D;A)
+$$
+
+be its dual defect class.
+
+Then:
+
+1. $$Z_D$$ is a homology cycle, not an arbitrary assignment to singular pieces.
+2. Its inclusion into the ambient manifold satisfies
+
+   $$
+   \boxed{
+   i_*Z_D=\operatorname{PD}_X(o_{\mathrm{abs}}).
+   }
+   $$
+
+3. When the background observable bundle has zero absolute lifting obstruction,
+
+   $$
+   i_*Z_D=0.
+   $$
+
+4. For a fixed background bundle with at least one punctured lift, the realizable defect classes form the corresponding affine fiber of $$i_*$$.
+
+The duality and exact-sequence ingredients are standard; their significance here is that they replace a disjoint-block hypothesis by an intrinsic treatment of the whole singular network. ([pi.math.cornell.edu](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf))
+
+### Proof
+
+The relative class is dual to a class supported on $$D$$.
+
+Naturality of duality identifies the forgetful map
+
+$$
+H^2(X,U;A)\to H^2(X;A)
+$$
+
+with the inclusion-induced map
+
+$$
+H_{n-2}(D;A)\to H_{n-2}(X;A).
+$$
+
+The image of the relative lifting obstruction is the absolute obstruction.
+
+For the affine-fiber assertion, changing a specified punctured lift by a torsor changes its relative class by an element of the image of
+
+$$
+H^1(U;A)\to H^2(X,U;A).
+$$
+
+Exactness identifies this image with the kernel of the forgetful map. $$\square$$
+
+---
+
+## 18.2 Three-dimensional junction law
+
+Suppose $$X$$ is a closed oriented three-manifold and $$D$$ is an embedded finite graph.
+
+Then
+
+$$
+H^2(X,U;A)
+\cong
+H_1(D;A).
+$$
+
+An assignment of charges $$q_e\in A$$ to oriented defect edges represents a cycle exactly when
+
+$$
+\boxed{
+\sum_{e:\,t(e)=v}q_e
+-
+\sum_{e:\,s(e)=v}q_e
+=0
+}
+$$
+
+at every vertex $$v$$.
+
+This is an exact junction conservation law.
+
+For $$A=\mathbb Z_2$$,
+
+$$
+\boxed{
+\text{Every internal junction has an even number of charged incident edges.}
+}
+$$
+
+Consequences:
+
+- A single charged edge cannot end at an ordinary interior vertex.
+- Three individually charged edges cannot meet at an isolated trivalent junction.
+- Two charged edges may pass through a trivalent junction while the third remains uncharged.
+- Four charged edges can meet consistently with local conservation.
+
+An internal endpoint or a charged trivalent junction requires a different structural model, additional singular data, or a change of coefficient system.
+
+These are actual falsifiable predictions of a chosen residual topology.
+
+---
+
+## 18.3 Exact classification of a theta-shaped switching network
+
+Let $$D\subset S^3$$ be a theta graph with two vertices and three connecting edges.
+
+With $$\mathbb Z_2$$ coefficients, the incidence condition is
+
+$$
+q_1+q_2+q_3=0.
+$$
+
+Therefore the allowed charge configurations are
+
+$$
+(0,0,0),
+$$
+
+$$
+(1,1,0),
+$$
+
+$$
+(1,0,1),
+$$
+
+$$
+(0,1,1).
+$$
+
+Since
+
+$$
+H_1(S^3;\mathbb Z_2)=0,
+$$
+
+there is no additional ambient homology constraint.
+
+Thus all four cycle assignments are realizable by the corresponding punctured torsor classes.
+
+Only the zero assignment is removable while preserving the specified punctured torsor.
+
+This is a better higher-stratum example than a set of isolated sector singularities because it directly tests the singular-junction geometry emphasized by both manuscripts.
+
+---
+
+# Part IX — Repairing projected transport by construction rather than assumption
+
+# 19. The audit's projection criterion is necessary but does not supply missing information
+
+The audit proves that for surjective projected maps $$A,B$$,
+
+$$
+A=uB
+$$
+
+for some invertible $$u$$ if and only if
+
+$$
+\ker A=\ker B.
+$$
+
+This correctly identifies when a residual gauge can reconcile the projections. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+But the more important question is:
+
+> If the kernels differ, what is the smallest additional residual state required to restore a coherent representation of all declared transports?
+
+There is an exact answer for finite linear systems.
+
+---
+
+## 19.1 Theorem 14 — Minimal coherent transport completion
+
+Let $$V$$ be a finite-dimensional costate or state space.
+
+Suppose an original observable is
+
+$$
+B:V\to W,
+$$
+
+and additional transport outcomes that must be retained are
+
+$$
+A_i:V\to W_i,
+\qquad i=1,\ldots,N.
+$$
+
+Define the combined map
+
+$$
+\mathcal O(v)
+=
+(Bv,A_1v,\ldots,A_Nv).
+$$
+
+Set
+
+$$
+N_*=
+\ker B\cap\bigcap_i\ker A_i.
+$$
+
+Define the completed state
+
+$$
+\widehat W=V/N_*.
+$$
+
+Then:
+
+1. Every declared outcome factors uniquely through the quotient map
+
+   $$
+   Q:V\to\widehat W.
+   $$
+
+2. Every other linear representation preserving all outcomes factors onto $$\widehat W$$.
+
+3. The minimum number of additional coordinates required beyond $$B$$ is
+
+   $$
+   \boxed{
+   \Delta_{\mathrm{mem}}
+   =
+   \operatorname{rank}\mathcal O-\operatorname{rank}B.
+   }
+   $$
+
+Equivalently,
+
+$$
+\boxed{
+\Delta_{\mathrm{mem}}
+=
+\operatorname{rank}
+\left[
+(A_1,\ldots,A_N)|_{\ker B}
+\right].
+}
+$$
+
+### Proof
+
+The observable outcomes are constant on equivalence classes modulo $$N_*$$, so they descend to $$V/N_*$$.
+
+Suppose another representation $$C:V\to Y$$ preserves all these outcomes.
+
+Then
+
+$$
+\ker C\subseteq N_*.
+$$
+
+Therefore there is a unique surjective factorization
+
+$$
+\operatorname{im}C\to V/N_*.
+$$
+
+Hence no smaller linear representation can retain all outcomes.
+
+The dimension identities follow from rank-nullity. $$\square$$
+
+---
+
+## 19.2 Apply it to the audit's counterexample
+
+The audit uses
+
+$$
+A(x,y)=x,
+\qquad
+B(x,y)=y.
+$$
+
+No invertible scalar transformation turns $$B$$ into $$A$$.
+
+However,
+
+$$
+\mathcal O(x,y)=(y,x)
+$$
+
+has rank two.
+
+Thus
+
+$$
+\Delta_{\mathrm{mem}}=2-1=1.
+$$
+
+Exactly one additional coordinate repairs the information loss.
+
+The problem is not an abstract failure of categorical coherence.
+
+It is a measurable deficiency of the selected residual architecture.
+
+---
+
+# 20. Extend the completion to all admissible future protocols
+
+Let there be a finite directed graph of strata, interfaces or switching states.
+
+At each vertex $$s$$, let
+
+$$
+V_s
+$$
+
+be the native state space and
+
+$$
+C_s:V_s\to Y_s
+$$
+
+the declared observation.
+
+For each edge $$e:s\to t$$, let
+
+$$
+T_e:V_s\to V_t
+$$
+
+be a linear transport.
+
+For an admissible path $$p$$, write $$T_p$$ for the composition.
+
+Define
+
+$$
+\boxed{
+N_s=
+\bigcap_{p:s\to t}
+\ker(C_tT_p),
+}
+$$
+
+including the empty path.
+
+Then
+
+$$
+T_eN_s\subseteq N_t.
+$$
+
+Indeed, if $$v\in N_s$$, then for every future path $$p$$ beginning at $$t$$,
+
+$$
+C_{\mathrm{end}(p)}T_pT_ev=0.
+$$
+
+Therefore the quotient spaces
+
+$$
+Q_s=V_s/N_s
+$$
+
+carry well-defined induced transports
+
+$$
+\overline T_e:Q_s\to Q_t.
+$$
+
+## Theorem 15 — Minimal predictive transport system
+
+The system $$(Q_s,\overline T_e)$$ is the smallest linear representation preserving every declared future observation, in the sense that every other such quotient representation factors uniquely onto it.
+
+Moreover, it can be computed by the descending iteration
+
+$$
+N_s^{(0)}=\ker C_s,
+$$
+
+$$
+\boxed{
+N_s^{(j+1)}
+=
+\ker C_s
+\cap
+\bigcap_{e:s\to t}
+T_e^{-1}(N_t^{(j)}).
+}
+$$
+
+Because dimensions are finite, the iteration stabilizes after at most
+
+$$
+\sum_s\dim V_s
+$$
+
+strict global dimension decreases.
+
+### Important categorical qualification
+
+This construction guarantees a functor on the **free path category** of the declared switching graph.
+
+It does not automatically enforce arbitrary homotopy or incidence relations.
+
+If the intended category imposes
+
+$$
+p\sim q,
+$$
+
+we need the additional condition
+
+$$
+\boxed{
+\operatorname{im}(T_p-T_q)
+\subseteq N_{\mathrm{end}(p)}.
+}
+$$
+
+This is equivalent to saying that no admissible future observation distinguishes the two composites.
+
+If this fails, identifying $$p$$ and $$q$$ would erase an observable order effect.
+
+The scientifically correct response may then be to preserve the two paths as genuinely different interventions rather than forcing them to become coherent through a fictitious gauge.
+
+This connects the follow-up directly to the companion manuscript's distinction between reversible holonomy, selected feedback, and intervention order.
+
+---
+
+# 21. A general bridge between local observable completion and global topology
+
+The preceding constructions can now be combined.
+
+Suppose the minimal predictive quotient at each environmental parameter has constant dimension $$r$$:
+
+$$
+Q_x=V_x/N_x.
+$$
+
+Assume $$N_x$$ varies continuously as a subbundle.
+
+Then $$Q\to X$$ is a rank-$$r$$ vector bundle.
+
+The minimum **local predictive dimension** is
+
+$$
+r.
+$$
+
+But the minimum number of globally shared residual coordinates implementing that predictive quotient is
+
+$$
+\boxed{
+\operatorname{gw}(Q)
+=
+\min\{k:Q\hookrightarrow\underline{\mathbb R}^{k}\}.
+}
+$$
+
+This gives two separate kinds of irreducible memory:
+
+$$
+\boxed{
+\begin{aligned}
+\text{Predictive memory}
+&=\text{information retained by future protocols},\\
+\text{Topological overhead}
+&=\operatorname{gw}(Q)-\operatorname{rank}Q.
+\end{aligned}
+}
+$$
+
+A system may have small predictive dimension and large topological overhead.
+
+Conversely, it may have a trivial predictive bundle but require high local dimension because multiple future interventions distinguish otherwise hidden states.
+
+This distinction is, in my view, the deepest connection between the follow-up and the wider categorical-feedback program.
+
+---
+
+# Part X — Resolving the positive-dimensional stratum problem
+
+# 22. The correct extension target for nonisolated singularities
+
+The original manuscript treats product with a singular stratum $$S$$ as if it did not affect the relative cohomology of the cone pair.
+
+That is generally false. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+A stronger replacement is available through fiberwise extension theory.
+
+Let
+
+$$
+\pi:L\to S
+$$
+
+be a link bundle rather than a globally trivial link product.
+
+Let
+
+$$
+C_S(L)
+$$
+
+be its fiberwise cone.
+
+The singular core is $$S$$, and the punctured collar retracts fiberwise to $$L$$.
+
+For a suitable coefficient system $$\mathcal A$$ extending over the collar, the relevant object is
+
+$$
+H^m(C_S(L),L;\mathcal A).
+$$
+
+The relative fiber groups are
+
+$$
+H^q(C(L_s),L_s;\mathcal A_s)
+\cong
+\widetilde H^{q-1}(L_s;\mathcal A_s)
+$$
+
+for ordinary constant-on-fiber coefficients, with appropriate modifications for more general constructible coefficients.
+
+The relative Leray–Serre spectral sequence gives
+
+$$
+\boxed{
+E_2^{p,q}
+=
+H^p
+\left(
+S;
+\widetilde{\mathcal H}^{q-1}(L_s;\mathcal A_s)
+\right)
+\Longrightarrow
+H^{p+q}(C_S(L),L;\mathcal A).
+}
+$$
+
+This formula includes:
+
+- topology along the singular stratum;
+- monodromy of the link bundle;
+- orientation twisting;
+- possible mixed base-fiber contributions;
+- possible spectral-sequence differentials.
+
+The simple link-only formula is recovered only under additional conditions.
+
+---
+
+## 22.1 Explicit counterexample: all individual links extend, but the family does not
+
+Let
+
+$$
+S=S^1,
+\qquad
+L=S^1.
+$$
+
+Take the product collar
+
+$$
+T=S^1\times D^2,
+$$
+
+with boundary
+
+$$
+B=S^1\times S^1=T^2.
+$$
+
+Consider a complex line bundle on the boundary with
+
+$$
+c_1\ne0\in H^2(T^2;\mathbb Z).
+$$
+
+Its restriction to each individual meridional circle is trivial because
+
+$$
+H^2(S^1;\mathbb Z)=0.
+$$
+
+Thus every single fiberwise link test passes.
+
+However,
+
+$$
+T\simeq S^1,
+$$
+
+so
+
+$$
+H^2(T;\mathbb Z)=0.
+$$
+
+No line bundle on $$T$$ can restrict to the prescribed nonzero-Chern-class boundary bundle.
+
+Therefore,
+
+$$
+\boxed{
+\text{Every individual meridional bundle extends, but the entire family does not.}
+}
+$$
+
+The corresponding obstruction is detected by
+
+$$
+H^3(T,B;\mathbb Z)
+\cong
+H^1(S^1;\mathbb Z)
+\cong\mathbb Z.
+$$
+
+This should be a mandatory counterexample in the revised paper.
+
+It directly demonstrates that independent link-by-link certification is insufficient for nonisolated switching loci.
+
+---
+
+# Part XI — An exact computational verification program
+
+# 23. What should be certified independently
+
+The current manuscript reports numerical agreement of an angular phase product at several resolutions. That verifies a chosen phase integral but cannot establish the claimed descent theorem or topological classification. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/metabolic%20follow-up%20v2/manuscript/companion_followup_v2.tex))
+
+The audit improves the testing strategy by introducing finite relative-cohomology and projection fixtures. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure-follow-up/main/external%20audits/astra%20mc%20follow-up%20audit.txt))
+
+I would extend the verification to the following independently meaningful layers.
+
+| Certificate | Mathematical property |
+|---|---|
+| C01 | Forward disk viability |
+| C02 | Exact backward adjoint |
+| C03 | Rank and eigenvalue decomposition |
+| C04 | Projector idempotence |
+| C05 | Local residual factorization |
+| C06 | Gauge-invariant forward and backward composition |
+| C07 | Nontrivial residual orientation cocycle |
+| C08 | Relative degree-two obstruction |
+| C09 | Impossibility of global width-one residual realization |
+| C10 | Explicit global width-two realization |
+| C11 | Exact minimax operator error |
+| C12 | Exact forced-equilibrium approximation error |
+| C13 | Superlevel-set residual-width filtration |
+| C14 | Minimal observable-completion dimension |
+| C15 | Future-protocol quotient stabilization |
+| C16 | Nontrivial relative degree-three tetrahedron |
+| C17 | Junction charge conservation |
+| C18 | Positive-dimensional stratum counterexample |
+| C19 | Higher-charge sign twisting |
+| C20 | Adversarial mutation detection |
+
+The new examples can be checked with rational matrices, finite-field linear algebra, and symbolic identities. No stochastic sampling is required for the principal fixtures.
+
+---
+
+# 24. Exact reference verifier for the intrinsic residual example
+
+The following proposed verifier uses rational unit vectors around a half-turn rather than floating-point trigonometry.
+
+It checks:
+
+- operator construction;
+- spectral projectors;
+- local factorization;
+- adjoint consistency;
+- continuous orientation continuation on a specified piecewise path;
+- nontrivial seam sign;
+- a global two-coordinate realization;
+- the exact equilibrium-response multiplier;
+- the genuine binary tetrahedral obstruction;
+- a three-edge defect network.
+
+```python
+from fractions import Fraction as Q
+from itertools import product
+
+
+ZERO = Q(0)
+ONE = Q(1)
+
+I = (
+    (ONE, ZERO),
+    (ZERO, ONE),
+)
+
+
+def require(condition, label):
+    if not condition:
+        raise AssertionError(label)
+
+
+def add(A, B):
+    return tuple(
+        tuple(x + y for x, y in zip(ar, br))
+        for ar, br in zip(A, B)
+    )
+
+
+def scale(c, A):
+    return tuple(
+        tuple(c * x for x in row)
+        for row in A
+    )
+
+
+def transpose(A):
+    return tuple(zip(*A))
+
+
+def mul(A, B):
+    BT = transpose(B)
+
+    return tuple(
+        tuple(
+            sum(
+                (x * y for x, y in zip(row, col)),
+                ZERO,
+            )
+            for col in BT
+        )
+        for row in A
+    )
+
+
+def dot(u, v):
+    return sum(
+        (x * y for x, y in zip(u, v)),
+        ZERO,
+    )
+
+
+def outer(u, v):
+    return tuple(
+        tuple(x * y for y in v)
+        for x in u
+    )
+
+
+def neg(u):
+    return tuple(-x for x in u)
+
+
+def inverse2(A):
+    a, b = A[0]
+    c, d = A[1]
+
+    det = a*d - b*c
+
+    require(det != 0, "singular matrix")
+
+    return (
+        (d/det, -b/det),
+        (-c/det, a/det),
+    )
+
+
+def check_residual_geometry():
+    a = Q(1, 2)
+    c = Q(1, 4)
+
+    # Rational unit vectors traversing a half-turn.
+    frames = (
+        (Q(1), Q(0)),
+        (Q(3, 5), Q(4, 5)),
+        (Q(-3, 5), Q(4, 5)),
+        (Q(-1), Q(0)),
+    )
+
+    require(
+        frames[-1] == neg(frames[0]),
+        "orientation reversal",
+    )
+
+    for u, v in zip(frames, frames[1:]):
+        require(
+            dot(u, v) > 0,
+            "adjacent lifts must continue without sign flips",
+        )
+
+    for u in frames:
+        require(dot(u, u) == ONE, "unit frame")
+
+        P = outer(u, u)
+
+        require(
+            mul(P, P) == P,
+            "projector idempotence",
+        )
+
+        require(
+            transpose(P) == P,
+            "projector symmetry",
+        )
+
+        R = scale(c, P)
+        A = add(scale(a, I), R)
+
+        # Exact local rank-one residual realization.
+        D = tuple((x,) for x in u)
+        E = (tuple(c*x for x in u),)
+
+        require(
+            mul(D, E) == R,
+            "local factorization",
+        )
+
+        require(
+            mul(transpose(E), transpose(D)) == transpose(R),
+            "backward adjoint compatibility",
+        )
+
+        # Gauge sign reversal leaves the physical operator fixed.
+        require(
+            mul(scale(-ONE, D), scale(-ONE, E)) == R,
+            "residual sign-gauge invariance",
+        )
+
+        # Explicit global width-two realization.
+        require(
+            mul(I, R) == R,
+            "global two-coordinate realization",
+        )
+
+        # Eigenvalue bounds.
+        require(
+            ZERO < a < a+c < ONE,
+            "uniform contraction",
+        )
+
+        # Exact equilibrium-response identity.
+        S = inverse2(add(I, scale(-ONE, A)))
+
+        gain = c / ((ONE-a)*(ONE-a-c))
+
+        S_expected = add(
+            scale(ONE/(ONE-a), I),
+            scale(gain, P),
+        )
+
+        require(
+            S == S_expected,
+            "resolvent decomposition",
+        )
+
+        require(
+            gain == Q(2),
+            "equilibrium residual coefficient",
+        )
+
+    require(
+        outer(frames[0], frames[0])
+        == outer(frames[-1], frames[-1]),
+        "observable projector closes",
+    )
+
+    require(
+        Q(1, 4) * Q(2) == Q(1, 2),
+        "worst-case admissible forcing error",
+    )
+
+
+def check_tetrahedron():
+    faces = {
+        (0, 1, 2): 1,
+        (0, 1, 3): 0,
+        (0, 2, 3): 0,
+        (1, 2, 3): 0,
+    }
+
+    obstruction = sum(faces.values()) % 2
+
+    require(
+        obstruction == 1,
+        "nontrivial relative degree-three obstruction",
+    )
+
+    edges = (
+        (0, 1), (0, 2), (0, 3),
+        (1, 2), (1, 3), (2, 3),
+    )
+
+    # Check every binary 1-cochain gauge transformation.
+    for values in product((0, 1), repeat=len(edges)):
+        b = dict(zip(edges, values))
+
+        transformed = {}
+
+        for i, j, k in faces:
+            transformed[i, j, k] = (
+                faces[i, j, k]
+                + b[i, j]
+                + b[i, k]
+                + b[j, k]
+            ) % 2
+
+        require(
+            sum(transformed.values()) % 2 == obstruction,
+            "higher obstruction gauge invariance",
+        )
+
+
+def check_theta_network():
+    assignments = {
+        q for q in product((0, 1), repeat=3)
+        if sum(q) % 2 == 0
+    }
+
+    expected = {
+        (0, 0, 0),
+        (1, 1, 0),
+        (1, 0, 1),
+        (0, 1, 1),
+    }
+
+    require(
+        assignments == expected,
+        "theta network charge conservation",
+    )
+
+    require(
+        (1, 1, 1) not in assignments,
+        "charged trivalent junction rejected",
+    )
+
+
+if __name__ == "__main__":
+    check_residual_geometry()
+    check_tetrahedron()
+    check_theta_network()
+
+    print("Exact residual and obstruction fixtures passed.")
+```
+
+The rational frame sequence is interpreted using short continuous arcs between consecutive unit vectors. The positive adjacent inner products ensure a consistent orientation continuation along those arcs.
+
+The finite fixture checks the chosen representative of the nontrivial closed projector loop. The general impossibility and minimax conclusions still require the mathematical proofs above.
+
+**I have not executed this program or committed files to the repository.** It is proposed reference code, not an independently rerun certificate.
+
+---
+
+# 25. Essential adversarial tests
+
+I would require the following negative controls before reporting a successful verification.
+
+| Mutation | Expected result |
+|---|---|
+| Replace one backward map by the negative adjoint without changing the forward map | Fail adjoint compatibility |
+| Reverse one local frame and both associated residual maps | Preserve all observable calculations |
+| Reverse one residual decoder but not its encoder | Fail factorization |
+| Replace the half-turn frame path by a full-turn path | Orientation obstruction becomes trivial |
+| Replace the nontrivial projector by a constant projector | Width-one realization becomes possible |
+| Shrink the residual amplitude to zero | Operator obstruction disappears at that location |
+| Add a second residual coordinate | Permit exact global realization of the Möbius example |
+| Require the residual rank to remain one at the degeneracy | Reject extension |
+| Supply three charged edges at a binary trivalent junction | Fail conservation |
+| Change one tetrahedral face assignment | Toggle degree-three obstruction |
+| Apply a binary 1-cochain gauge transformation | Preserve tetrahedral obstruction |
+| Supply nonzero torus Chern class but trivial fiberwise circle restrictions | Reject global collar extension |
+| Declare two paths equivalent while future observations distinguish them | Reject categorical quotient |
+| Replace the fixed baseline by an unrestricted baseline | Flag that the residual-width theorem is no longer the same problem |
+
+These mutations distinguish actual structural verification from testing formulas that have been constructed to pass.
+
+---
+
+# Part XII — Proposed v3 manuscript architecture
+
+# 26. I would change the scientific center of gravity
+
+The existing title commits the paper to a universal 2-stack and gerbe classification before the relevant categorical objects have been constructed.
+
+The strongest new results instead concern intrinsic residual topology, effective descent, and quantitative limitations on global realization.
+
+My preferred title would be:
+
+## **Topological Obstructions and Minimal Residual Complexity in Stratified Viable Feedback Systems**
+
+A more category-theoretic alternative:
+
+## **Effective Descent, Residual Topology, and Quantitative Realization of Viable Optics**
+
+A third possibility, if the higher categorical construction is fully developed:
+
+## **Stratified Descent for Viable Optics: Residual Bundles, Higher Obstructions, and Global Memory Bounds**
+
+I prefer the third only if the genuine higher residual model is included.
+
+---
+
+# 27. Proposed organization
+
+### Section 1 — Scientific problem and distinct extension questions
+
+Establish the difference between:
+
+- observable dynamics;
+- residual realization;
+- residual framing;
+- lifting;
+- higher coherence.
+
+### Section 2 — Typed viable optics
+
+Define:
+
+- state and costate bundles;
+- admissible forward maps;
+- exact backward adjoints;
+- residual factorizations;
+- residual isomorphisms;
+- viability conditions;
+- fixed baseline and resource constraints.
+
+### Section 3 — Predictive transport and minimal coherent completion
+
+Prove:
+
+- kernel-factorization criterion;
+- transported nonabelian coherence;
+- minimal completion theorem;
+- finite predictive quotient algorithm;
+- path-equivalence recognition.
+
+### Section 4 — Effective descent
+
+Prove:
+
+- residual-realization stack theorem;
+- minimal realization rigidity;
+- framed versus unframed descent;
+- controlled closed-cover gluing where justified.
+
+### Section 5 — Intrinsic dynamical defects
+
+Develop:
+
+- the symmetric contraction family;
+- three-sector spectral example;
+- residual Möbius bundle;
+- relative orientation obstruction;
+- explicit global residual enlargement.
+
+### Section 6 — Topological residual complexity
+
+Establish:
+
+- exact residual-width characterization;
+- characteristic-class lower bounds;
+- projective-space examples;
+- unbounded local-global memory separation.
+
+### Section 7 — Quantitative approximation and feedback
+
+Establish:
+
+- minimum-singular-value lower bounds;
+- exact projector minimax theorem;
+- superlevel-set filtration theorem;
+- forced-equilibrium lower bounds;
+- exact projector resolvent theorem.
+
+### Section 8 — Relative lifting gerbes
+
+Retain the audit's corrected:
+
+- central extension construction;
+- prescribed punctured lift;
+- relative class;
+- difference torsors;
+- square-root and $$n$$-fold examples.
+
+### Section 9 — Networks of defects
+
+Develop:
+
+- dual defect chains;
+- junction laws;
+- ambient conservation;
+- background topology;
+- realization versus removability.
+
+### Section 10 — Higher residual coherence
+
+Construct:
+
+- explicit cellular 2-groupoid;
+- degree-three relative obstruction;
+- tetrahedral example;
+- twisted higher charges;
+- architecture compatibility constraints.
+
+### Section 11 — Higher-codimension and family extension
+
+Develop:
+
+- full link extension criterion;
+- relative Postnikov tower;
+- link-bundle spectral sequence;
+- positive-dimensional stratum counterexample;
+- spherical-link special cases.
+
+### Section 12 — Independent computational certificates
+
+Separate:
+
+- mathematical derivations;
+- exact symbolic certificates;
+- finite representative computations;
+- mutation testing;
+- numerical corroboration.
+
+---
+
+# 28. Proposed theorem acceptance matrix
+
+| Proposed result | Mathematical status in this response | Remaining work |
+|---|---|---|
+| Audit's relative lifting theorem | Sound under stated classification hypotheses | Integrate and check conventions |
+| Intrinsic spectral viable example | Explicit construction and proof | Independent proof review |
+| Residual image-bundle obstruction | Explicit proof | Integrate with precise optic definitions |
+| Effective residual-realization descent | Explicit proof for continuous linear model | Check intended regularity variants |
+| Minimal realization rigidity | Explicit proof | Distinguish framed and unframed models |
+| Exact residual-width characterization | Explicit proof | Literature and novelty comparison |
+| Characteristic-class complexity bound | Classical tools with derived realization consequence | Independent review |
+| Projective-space unbounded separation | Explicit proof | Independent verification |
+| Singular-value approximation obstruction | Explicit proof | Check broader operator settings |
+| Scaled-projector minimax theorem | Explicit proof | Independent verification |
+| Superlevel realizability threshold | Explicit constructive proof | Independent proof and novelty review |
+| Forced-equilibrium obstruction | Explicit proof | Extend to nonlinear feedback |
+| Exact projector equilibrium minimax | Explicit proof | Independent verification |
+| Minimal transport completion | Explicit proof | Extend to cone-constrained gauges |
+| Finite predictive quotient | Explicit construction | Test on actual companion interfaces |
+| Network conservation | Standard duality with derived network consequences | Check coefficient and boundary variants |
+| Cellular 2-groupoid | Concrete higher model | Formalize site and comparison |
+| Tetrahedral relative degree-three example | Exact cochain calculation | Independent execution |
+| Twisted higher residual charge | Explicit spectral interpretation | Develop full coupled obstruction tower |
+| Universal arbitrary viable-optic 2-stack | Not established | Separate research problem |
+| General nonlinear viability realization | Not established | Additional analytical work |
+| Biological identification | Not established | Independent empirical problem |
+
+---
+
+# 29. Long-term generalizations that would substantially advance the program
+
+Beyond the results proved above, I would identify five major research directions.
+
+## 29.1 Nonlinear residual complexity
+
+Replace linear factorization
+
+$$
+R(x)=D(x)E(x)
+$$
+
+by
+
+$$
+R_x(z)=D_x(E_x(z)).
+$$
+
+The relevant invariant may no longer be vector-bundle embedding dimension. It becomes a parameterized embedding or factorization problem for the predictive state fibers.
+
+A natural objective is to establish lower bounds from the topology of:
+
+- reachable-state manifolds;
+- tangent or normal bundles;
+- observable equivalence classes;
+- parameterized state embeddings.
+
+The linear theory supplies exact test cases against which a nonlinear theory can be evaluated.
+
+## 29.2 Parameterized Hankel realization
+
+For a family of input-output systems, replace the one-step residual operator with a finite- or infinite-horizon Hankel operator.
+
+Under a constant-rank hypothesis, the predictive state spaces may form a nontrivial vector bundle.
+
+This suggests a general theory relating:
+
+$$
+\text{local realization rank}
+$$
+
+to
+
+$$
+\text{minimum global state-space width}.
+$$
+
+The aim would be a parameterized version of the distinction between minimal realization and globally trivial realization.
+
+Unlike the one-step factorization, the complete theorem would also need the state-transition operators, inputs, outputs, and shift identities to descend coherently.
+
+This is a significant independent theorem to develop, not something already established by the rank calculation.
+
+## 29.3 Stratified spectral degeneracies and rank-changing residuals
+
+For a general matrix family $$R(x)$$, define
+
+$$
+X_r=\{x:\operatorname{rank}R(x)=r\}.
+$$
+
+Instead of demanding that a single residual bundle extend across all strata at constant rank, one could allow a stratified family of residual spaces with controlled degeneration.
+
+The open problem is then to characterize:
+
+- admissible rank loss;
+- continuity of factorizations;
+- minimal global width;
+- Hölder or Lipschitz regularity of the encoder and decoder;
+- stability under perturbation.
+
+The amplitude-superlevel theorem provides a nontrivial solved subclass.
+
+## 29.4 Topology-aware observation design
+
+Given a collection of permissible observations, seek the smallest set making the predictive quotient both sufficient and globally trivializable.
+
+This introduces a joint optimization problem:
+
+$$
+\min
+\left[
+\text{measurement resources}
++
+\text{predictive residual resources}
++
+\text{topological overhead}
+\right].
+$$
+
+A coordinate may be locally redundant but globally indispensable for eliminating a nontrivial bundle obstruction.
+
+That distinction has immediate conceptual relevance to the companion manuscript's broader semantic-identification program.
+
+## 29.5 Nontrivial order effects versus topological memory
+
+The manuscript should distinguish at least four mechanisms:
+
+1. Curvature of smooth reversible transport.
+2. Noncommuting irreversible interventions.
+3. Topological monodromy of local residual frames.
+4. Insufficient state representation causing apparent path dependence.
+
+The minimal predictive quotient can detect the fourth mechanism.
+
+The residual topology can detect the third.
+
+Parallel transport and intervention relations address the first two.
+
+A mature theory should establish separation examples and identification criteria for all four.
+
+---
+
+# 30. Proposed revised abstract
+
+The following is a scientific target for a revised manuscript, conditional on completing the integration and independent verification of its claims.
+
+> **Abstract.** We study the global realization of parameter-dependent viable bidirectional systems whose forward dynamics and backward adjoints admit local residual factorizations. We distinguish effective descent of abstract residual realizations from the existence of globally shared residual coordinates, extension across singular rank-changing strata, and higher lifting coherence. For continuous constant-rank linear residual operators, we identify the minimum global residual dimension with the embedding dimension of the residual image bundle and derive characteristic-class lower bounds. We construct uniformly contracting viable systems with one-dimensional local residuals whose exact global realization requires arbitrarily many residual coordinates. For scaled families of orthogonal projectors, we establish an exact minimax approximation theorem and characterize the optimal uniform error with a fixed residual budget by the amplitude threshold at which the residual bundle becomes realizable. These topological limitations induce quantitative lower bounds on controlled equilibrium-response approximation. A three-sector example derives a nontrivial relative orientation obstruction from the dominant dynamical eigenspace while retaining globally smooth forward and backward channels. We additionally develop relative lifting obstructions, defect-network conservation laws, explicit higher-coherence models, and a predictive quotient construction for projected transports. The resulting framework separates intrinsic dynamical defects, residual framing obstructions, higher coherence, and analytical failures of extension.
+
+---
+
+# Final assessment
+
+The Astra audit correctly concludes that the principal theorem of v2 cannot be repaired through local amendments alone.
+
+However, I would not make the corrected relative lifting-gerbe theorem the sole central result of the reconstructed paper.
+
+That theorem is important, but it is principally a valid application of existing obstruction theory.
+
+The larger opportunity is the following collection of results:
+
+### 1. Topology generated by dynamics
+
+$$
+\boxed{
+\mathcal E_x=\operatorname{im}R(x).
+}
+$$
+
+The obstructed residual bundle is derived from the channel rather than attached independently.
+
+### 2. Exact global residual complexity
+
+$$
+\boxed{
+\operatorname{rw}(R)
+=
+\min\{k:\mathcal E\hookrightarrow\underline{\mathbb R}^k\}.
+}
+$$
+
+The obstruction becomes a precise implementation-resource theorem.
+
+### 3. Arbitrarily large local-global separation
+
+$$
+\boxed{
+\operatorname{rank}R(x)=1,
+\qquad
+\operatorname{rw}(R)=d+1
+}
+$$
+
+on $$\mathbb{RP}^d$$.
+
+### 4. Exact topological approximation threshold
+
+$$
+\boxed{
+e_k(sP)=
+\inf\left\{
+t>0:
+\operatorname{im}P|_{\{s\ge t\}}
+\hookrightarrow
+\underline{\mathbb R}^k
+\right\}.
+}
+$$
+
+The obstruction acquires a quantitative dependence on signal amplitude.
+
+### 5. Operational consequences for feedback
+
+$$
+\boxed{
+\inf_{\widetilde A}
+\sup_x
+\left\|
+(I-A)^{-1}-(I-\widetilde A)^{-1}
+\right\|
+=
+\frac{c}{(1-a)(1-a-c)}
+}
+$$
+
+for the obstructed scaled-projector family with an insufficient residual budget and fixed baseline.
+
+### 6. Minimal predictive completion
+
+$$
+\boxed{
+Q_s=
+V_s/
+\bigcap_{p:s\to t}
+\ker(C_tT_p).
+}
+$$
+
+This determines what information the representation must actually retain.
+
+### 7. Global defect-network conservation
+
+$$
+\boxed{
+H^2(X,X\setminus D;A)
+\cong
+H_{n-2}(D;A).
+}
+$$
+
+This replaces independent singular-point arguments with a theory of globally compatible defect chains.
+
+---
+
+**My strongest recommendation is to reconstruct the follow-up around intrinsic residual topology and quantitative realization complexity, while retaining relative gerbes and higher descent as rigorously separated extensions of that theory.**
+
+The central scientific conclusion would then be considerably stronger than the original proposition that local clutching may fail to imply global gluing:
+
+> A family of globally smooth, uniformly viable, adjoint-compatible feedback systems can require substantially more globally shared residual memory than any of its local realizations. The additional memory is determined by intrinsic topology, and an insufficient memory budget can impose an exact, nonzero lower bound on observable prediction and equilibrium-response accuracy.
+
+That is the kind of result that can justify a substantial independent follow-up paper. It is mathematically consequential, constructively testable, and directly connected to the scientific purpose of viable categorical feedback systems, rather than using higher topology as decoration.
