@@ -1,0 +1,41 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{1}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Obstructions to descent}}{2}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Main results}}{2}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Organization of the paper}}{3}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{Setup: Conically Stratified Viability Spaces and Exit Paths}}{3}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Notation and Conventions}}{5}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Standing hypotheses}}{5}{subsection.2.2}%
+\contentsline {section}{\tocsection {}{3}{The Conical Collar Lemma}}{5}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Radial transport in a conical trivialization}}{6}{subsection.3.1}%
+\contentsline {section}{\tocsection {}{4}{The Exit-Path Optic Pseudofunctor}}{7}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Independence of choices and functoriality on morphisms}}{8}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{The common-frame cocycle}}{9}{subsection.4.2}%
+\contentsline {section}{\tocsection {}{5}{Codimension-$2$ Gerbe Obstruction and Exactness}}{9}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{\v {C}ech description of the class and the torsor of trivializations}}{13}{subsection.5.1}%
+\contentsline {section}{\tocsection {}{6}{Worked Example: Three-Sector Phase-Twisted Viability Corner}}{14}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{The $k$-sector phase-twisted family}}{15}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Numerical verification}}{16}{subsection.6.2}%
+\contentsline {section}{\tocsection {}{7}{Inductive $k$-Gerbe Generalization}}{17}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Band computations and low Postnikov stages}}{19}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Codimension-$3$ realizations of the $U(1)$ charge}}{20}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{8}{Related Work}}{22}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Non-abelian cohomology and gerbe classification}}{22}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Higher topos theory and exit-path categories}}{22}{subsection.8.2}%
+\contentsline {subsection}{\tocsubsection {}{8.3}{Categorical optics}}{23}{subsection.8.3}%
+\contentsline {subsection}{\tocsubsection {}{8.4}{Viability theory}}{23}{subsection.8.4}%
+\contentsline {subsection}{\tocsubsection {}{8.5}{Summary of comparisons}}{23}{subsection.8.5}%
+\contentsline {section}{\tocsection {}{}{References}}{24}{section*.2}%
+\contentsline {section}{\tocsection {}{}{Data availability}}{24}{section*.3}%
+\contentsline {section}{\tocsection {Appendix}{A}{Exit-path $\infty $-categories}}{24}{appendix.A}%
+\contentsline {paragraph}{\tocparagraph {}{}{Conically stratified spaces.}}{24}{section*.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{Exit paths and stratified homotopies.}}{25}{section*.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{The exit-path $\infty $-category.}}{25}{section*.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{Constructible sheaves.}}{25}{section*.7}%
+\contentsline {paragraph}{\tocparagraph {}{}{Relation to the present paper.}}{25}{section*.8}%
+\contentsline {section}{\tocsection {Appendix}{B}{Banded gerbes and obstruction theory}}{25}{appendix.B}%
+\contentsline {paragraph}{\tocparagraph {}{}{Gerbes and bands.}}{25}{section*.9}%
+\contentsline {paragraph}{\tocparagraph {}{}{Postnikov formulation.}}{26}{section*.10}%
+\contentsline {paragraph}{\tocparagraph {}{}{Application in this paper.}}{26}{section*.11}%
+\contentsline {subsection}{\tocsubsection {}{B.1}{The cone pair and the block decomposition}}{26}{subsection.B.1}%
+\contentsline {subsection}{\tocsubsection {}{B.2}{Crossed modules and non-abelian bands}}{27}{subsection.B.2}%
+\contentsline {section}{\tocsection {Appendix}{C}{Numerical verification}}{27}{appendix.C}%

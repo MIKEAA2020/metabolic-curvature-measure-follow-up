@@ -1,0 +1,84 @@
+{
+  "theorems": {
+    "thm:exit-path-pseudofunctor": {
+      "hash": "45877f0251c91c2fb9f7ed27e61f0db17978a51dd8660c9cc121ae9699c57dc7",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 121,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "thm:codim1-exactness": {
+      "hash": "6c8914f28ec7353c1da725984777c1ea09e747bebd7194ccb754aff727c7e486",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 147,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "thm:codim2-gerbe-obstruction": {
+      "hash": "01d3e1897819a1bf0c3bb63a6f0ec0b5da5238a839f100af6a966256ba5a3b81",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 163,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "thm:inductive-k-gerbe": {
+      "hash": "3a2d2453f532b02a09ef4715bb367f38fd084fad96ad769d627558ad2acee91a",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved_conditional",
+      "line_index": 249,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "cor:discrete-group-vanishing": {
+      "hash": "6cf083762c29057bc1a13de5b080ed3be55f21471d931585703ed497299cffb7",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved_conditional",
+      "line_index": 299,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "ex:codim2-gerbe-twist": {
+      "hash": "2a4031ed30ebf5d7f8e51b42cfe6d1b37fb1410627d83ababa1de32c3cc2a5e3",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 201,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "lem:conical-collar": {
+      "hash": "d60eb468402b60b747b219962b131506439ddd5e6b3dfa58d0ba7e6e5ca63af7",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 103,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "lem:discrete-wall-holonomy": {
+      "hash": "0c8fa4a7c91f433197669417304379e4183e501ccb7d918b7b5ef69c2570a045",
+      "reviewer": "v54_thm_stratified-holonomy",
+      "date": "2026-12-24",
+      "status": "imported",
+      "line_index": 97,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "prop:tetrahedral-link": {
+      "hash": "36558207c839e203efaeda02283425c78d8c4554f3bc01068f4a6eafdadd2e24",
+      "reviewer": "self",
+      "date": "2026-12-24",
+      "status": "proved",
+      "line_index": 187,
+      "file": "manuscript/companion_followup_v2.tex"
+    },
+    "prop:codim2-cert": {
+      "hash": "15c2e4a3b6d4c5405ecee1dfb7b6c77627816283ced4efa053381e000342a0c3",
+      "reviewer": "certificate_script",
+      "date": "2026-12-24",
+      "status": "verified",
+      "line_index": 232,
+      "file": "manuscript/companion_followup_v2.tex"
+    }
+  }
+}

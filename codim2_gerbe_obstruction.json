@@ -1,0 +1,28 @@
+{
+  "n_steps_per_sector": 100000,
+  "convergence_check": {
+    "n_steps_values": [
+      100000,
+      50000,
+      25000
+    ],
+    "hol2_numeric": [
+      -0.9999999999988188,
+      1.1083412562295364e-14
+    ],
+    "invariant": true
+  },
+  "codim1_wall_clutching_product": [
+    1.0,
+    0.0
+  ],
+  "codim2_link_2holonomy": [
+    -1.0,
+    0.0
+  ],
+  "gerbe_obstruction_integral_angle_rad": 3.141592653589793,
+  "total_residual_winding_units_pi_over_3": 3,
+  "gerbe_obstruction_class_Z2": -1,
+  "global_gluing_possible": false,
+  "status": "PASS"
+}
