@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Inj}{Inj}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Kr}[2]{\norm{#1|_{\ker #2}}}
+\title{The price of a global residual\\[2pt]\large A sharp Eckart--Young theorem for parameterized viable optics\\
+\normalsize Supplement to \texttt{companion\_followup\_v2}}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a channel family $R(x)$ depend continuously on an environment $x\in X$, $\dim X=d$, and ask for it to be routed through a residual register $\F^k$, $\F\in\{\R,\C\}$, $\beta=\dim_\R\F$. We show: (i) if the register may degenerate with $x$, topology costs nothing and the pointwise Eckart--Young error is attained; (ii) if one global register is required, the decoder can be eliminated exactly, and the space of admissible encoders at a point has the homotopy type of a Stiefel manifold; (iii) the optimal error $e_k$ obeys
+\[
+\max_x\sigma_{k+1}(R(x))\ \le\ e_k(R)\ \le\ \max_x\sigma_{k-\lfloor d/\beta\rfloor+1}(R(x))
+\]
+for $k\ge\max(1,\lfloor d/\beta\rfloor)$, and both ends are attained. So topology costs at most $\lfloor d/\beta\rfloor$ extra coordinates, for every channel family on every compact environment of dimension $d$.
+\end{abstract}
+
+\section{Setting}
+$X$ is a compact metrizable space, $R:X\to\F^{m\times n}$ is continuous, norms are operator norms, and $\sigma_1\ge\sigma_2\ge\cdots$ are singular values (zero beyond $\min(m,n)$). Think of $A=A_0+R$, a fixed baseline plus a residual channel. In the cartesian category of vector spaces an optic is its (get, put) pair, and a representative of the residual part of put with register $M$ is a factorization $R=DE$ through $M$. The backward channel is $R^*=E^*D^*$, with the same error norm. Define
+\begin{align*}
+e^{\rm pt}_k&=\max_x\sigma_{k+1}(R(x)),\\
+e^{\rm rk}_k&=\inf\big\{\max_x\norm{R-S}: S \text{ continuous},\ \rank S(x)\le k\big\},\\
+e_k&=\inf\big\{\max_x\norm{R-DE}: E:X\to\F^{k\times n},\ D:X\to\F^{m\times k}\ \text{continuous}\big\}.
+\end{align*}
+Clearly $e^{\rm pt}_k\le e^{\rm rk}_k\le e_k$.
+
+\section{A degenerating residual is free}
+\begin{theorem}\label{thm:rank}
+$e^{\rm rk}_k=e^{\rm pt}_k$, and the infimum is attained.
+\end{theorem}
+\begin{proof}
+Put $t=e^{\rm pt}_k$ and let $S_t(A)=U(\Sigma-t)_+V^*$ be singular-value soft thresholding. It is the proximal map of $t\norm{\cdot}_*$, hence continuous. Its rank is $\#\{\sigma_i>t\}\le k$, and $\norm{A-S_t(A)}=\min(\sigma_1,t)\le t$.
+\end{proof}
+No spectral gap is needed, although truncated SVD itself is discontinuous at crossings: $S_{t}$ is not pointwise optimal, only optimal in the worst case. The image of $S_t(R(x))$ is a residual of varying dimension. Every topological cost below comes from demanding one trivialized register.
+
+\section{Eliminating the decoder}
+Write $\Kr{A}{E}=\sup\{\norm{Av}: Ev=0,\ \norm v\le1\}$.
+\begin{theorem}\label{thm:decoder}
+\[e_k(R)=\inf_{E}\ \sup_{x\in X}\Kr{R(x)}{E(x)}.\]
+Moreover, for any continuous $E$ with $\tau=\sup_x\Kr{R(x)}{E(x)}$, the explicit continuous decoders $D_\lambda=RE^*(EE^*+\lambda I)^{-1}$ satisfy $\limsup_{\lambda\downarrow0}\max_x\norm{R-D_\lambda E}\le\tau$.
+\end{theorem}
+\begin{proof}
+For $v\in\ker E$ we have $(R-DE)v=Rv$, which gives ``$\ge$''. For the converse, $R-D_\lambda E=\lambda R(E^*E+\lambda I)^{-1}$. Suppose the claim fails. There are $\delta>0$, $\lambda_j\to0$, $x_j\to x$ and unit $w_j$ such that $u_j=\lambda_j(E(x_j)^*E(x_j)+\lambda_j)^{-1}w_j$ has $\norm{R(x_j)u_j}>\tau+\delta$. Here $\norm{u_j}\le1$; pass to $u_j\to u$. Then $E(x_j)^*E(x_j)u_j=\lambda_j(w_j-u_j)\to0$, so $E(x)u=0$. Hence $\norm{R(x)u}\le\tau$, a contradiction.
+\end{proof}
+Note $\norm{E^*(EE^*+\lambda)^{-1}}\le 1/(2\sqrt\lambda)$, so $\norm{D_\lambda}\le\norm R/(2\sqrt\lambda)$ quantifies an error--conditioning trade-off.
+
+\section{The shape of the admissible encoders}
+For a matrix $A$ and $\tau>0$ let $\mathcal E_\tau(A)=\{E\in\F^{k\times n}: \norm{Av}<\tau\norm v\ \ \forall\,0\ne v\in\ker E\}$.
+\begin{theorem}\label{thm:stiefel}
+Let $\tau$ not be a singular value of $A$, let $V$ be the span of the right singular vectors with $\sigma>\tau$, and $j=\dim V$. Then $\mathcal E_\tau(A)$ deformation retracts onto $\{E: E|_{V^\perp}=0,\ E|_V\text{ injective}\}\cong\Inj(V,\F^k)$. In particular it is empty if $j>k$, and otherwise has the homotopy type of the Stiefel manifold $V_j(\F^k)$.
+\end{theorem}
+\begin{proof}
+If $E\in\mathcal E_\tau$ then $\ker E\cap V=0$. Write $E=(\varepsilon,\eta)$ on $V\oplus V^\perp$ and set $E_t=(\varepsilon,t\eta)$. For $0<t\le1$, $(a,b)\in\ker E_t$ iff $a=ta'$ with $(a',b)\in\ker E$. Since $AV\perp AV^\perp$,
+\[\norm{Av}^2-\tau^2\norm v^2=t^2P+Q,\quad P=\norm{Aa'}^2-\tau^2\norm{a'}^2\ge0,\quad Q=\norm{Ab}^2-\tau^2\norm b^2\le0.\]
+Membership of $E$ gives $P+Q<0$ when $v\ne0$, hence $t^2P+Q<0$. At $t=0$, $\ker E_0=V^\perp$, on which $\norm{Av}<\tau\norm v$. So $E_t\in\mathcal E_\tau$ for all $t\in[0,1]$.
+\end{proof}
+
+\begin{corollary}[Gap case]\label{cor:gap}
+If $\tau>0$ is a singular value of no $R(x)$, then $e_k(R)<\tau$ iff the bundle $V_\tau$ embeds in $X\times\F^k$.
+\end{corollary}
+\begin{proof}
+If $\norm{R-DE}<\tau$ then $E|_{V_\tau}$ is injective. Conversely an embedding $\iota$ gives $E=\iota P_{V_\tau}$ with $\ker E=V_\tau^\perp$; apply Theorem~\ref{thm:decoder} and compactness.
+\end{proof}
+Thus, in the gap case, the obstructions are exactly those of a Stiefel-bundle section problem; the first possible one is in degree $\beta(k-j+1)$ (classes $\bar w_{k-j+1}$, respectively $\bar c_{k-j+1}$, of the inverse of $V_\tau$ give necessary conditions \cite{MS}). Rank-one and projector results of the ``residual width'' type are the case of a single nonzero singular value.
+
+\section{Topology costs at most $\lfloor d/\beta\rfloor$ coordinates}
+Let $d=\dim X$ (covering dimension) and $q=\lfloor d/\beta\rfloor$.
+\begin{theorem}\label{thm:upper}
+For $k\ge\max(1,q)$: $\displaystyle e_k(R)\le\max_x\sigma_{k-q+1}(R(x))$. If $R$ is Lipschitz for a metric on $X$ with $\mathcal H^{d+1}(X)=0$, and $\tau$ is that maximum, then for Lebesgue-a.e.\ \emph{constant} $G\in\F^{k\times n}$ the encoder
+\[E(x)=G\,\big(R(x)^*R(x)-\tau^2I\big)_+\]
+satisfies $\sup_x\Kr{R(x)}{E(x)}\le\tau$.
+\end{theorem}
+\begin{proof}
+$X$ has a compatible metric with $\mathcal H^{d+1}(X)=0$ \cite[Thm.~VII.5]{HW}, and Lipschitz maps are dense in $C(X)$. By Weyl's inequality it suffices to treat Lipschitz $R$. Let $V(x)$ be spanned by the right singular vectors with $\sigma>\tau$; $\dim V(x)\le k-q$. It suffices that $G$ be injective on every $V(x)$, for then $\ker E(x)=V(x)^\perp$, and Theorem~\ref{thm:decoder} applies.
+
+Fix $1\le j\le k-q$, $N\ge1$, and let $X_{jN}=\{\sigma_j\ge\tau+1/N,\ \sigma_{j+1}\le\tau\}$. These sets cover $\{\dim V=j\}$, and on each the spectral projector onto $V(x)$ is Lipschitz (uniform gap). The bad matrices satisfy $Gv=0$ for some $x\in X_{jN}$ and $[v]\in\mathbb P(V(x))$. Locally, such $G$ are the image of a Lipschitz map $(x,[v],M)\mapsto MW(v)^*$, where the columns of $W(v)$ are an orthonormal frame of $v^\perp$ and $M\in\F^{k\times(n-1)}$. Apart from $X_{jN}$, the source has manifold dimension $s=\beta(j-1)+\beta k(n-1)$, so it has zero $\mathcal H^{d+1+s}$-measure. Since $k-j+1\ge q+1>d/\beta$, we have $\beta(k-j+1)\ge d+1$, that is $d+1+s\le\beta kn$. Lipschitz images therefore have Lebesgue measure zero in $\F^{k\times n}$; take the countable union over $j,N$ and charts.
+\end{proof}
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+Let $q\ge1$, $X=\mathbb{FP}^q$ (so $d=\beta q$), $k\ge q$, $c>0$, and $R=c\,(P_\gamma\oplus I_{k-q})$, with $P_\gamma$ the projector onto the tautological line. Then $e_k(R)=c=\max\sigma_{k-q+1}$, while $e^{\rm pt}_k=e^{\rm rk}_k=0$.
+\end{theorem}
+\begin{proof}
+$\rank R=k-q+1\le k$, and $e_k\le\norm R=c$. If $e_k<c$, Corollary~\ref{cor:gap} embeds $\gamma\oplus\F^{k-q}$ in $\F^k$, with a complement $N$ of rank $q-1$ and $\gamma\oplus N$ stably trivial. Then the total class of $N$ is the inverse of that of $\gamma$, whose degree-$q$ component is $a^q\ne0$ ($w_q$ for $\F=\R$, $c_q$ for $\F=\C$, up to sign). That is impossible for rank $q-1$.
+\end{proof}
+For $\F=\R$ and $k=q$ this is the projective-space family of the second audit, which showed that residual width can exceed rank arbitrarily. Theorem~\ref{thm:upper} shows that nothing can be worse: the excess is at most $q$, uniformly and with approximation included.
+
+\begin{corollary}\label{cor:buy}
+\begin{enumerate}[label=(\roman*)]
+\item (Buying back optimality) $e_{k+q}(R)\le e^{\rm pt}_k(R)$ for $k\ge0$ with $k+q\ge1$.
+\item If $\rank R(x)\le r$ and $r+q\ge1$ then $e_{r+q}(R)=0$, with no constant-rank hypothesis (an infimum statement).
+\item If $\norm{A}\le L<1$, $A=A_0+R$ and $\norm{R-DE}\le\tau<1-L$, then $\tilde A=A_0+DE$ preserves the unit ball and $\norm{(I-\tilde A)^{-1}-(I-A)^{-1}}\le\tau/\big((1-L)(1-L-\tau)\big)$.
+\end{enumerate}
+\end{corollary}
+\noindent Over $\C$ with $d\le1$ there is no overhead at all.
+
+\section{Consequences for \texorpdfstring{v2}{v2}}
+\begin{proposition}\label{prop:v2}
+The headline datum and the $k$-sector family of v2 carry no obstruction.
+\end{proposition}
+\begin{proof}
+There $f_\theta(z,m)=(z/2,e^{i\alpha\theta}m)$, $f^\#_\theta(z,p,m)=(p/2,e^{-i\alpha\theta}m)$, and the headline case is $\alpha=\tfrac12$.
+
+\emph{If $m$ is a state}, a seam isomorphism $g$ must satisfy $g\circ f_k=f_1\circ g$. On the $m$-factor this reads $g\circ(\text{rotation by }2\pi\alpha)=g$, impossible for any bijection $g$ unless $\alpha\in\mathbb Z$. So for $\alpha\notin\mathbb Z$ there is no descent datum.
+
+\emph{If $m$ is a residual}, a seam isomorphism is a reparametrization $h$ with $(\mathrm{id}\times h)f_k=f_1$ and $f_k^\#(\mathrm{id}\times h^{-1})=f_1^\#$, so $h=e^{-2\pi i\alpha}$. The v2 choice $e^{+2\pi i\alpha}$ qualifies only if $\alpha\in\tfrac12\mathbb Z$. With the correct $h$, the maps $\varphi_\theta=e^{-i\alpha\theta}$ turn every chart into the constant optic $(z/2,p/2)$, commute with the interior walls, and satisfy $\varphi_1(0)h=\varphi_k(2\pi)$. The datum is therefore isomorphic to a global constant optic.
+\end{proof}
+The value $-1$ reported in v2 is the product over the sectors only; including the seam factor gives $+1$, which is the quantity the v2 script calls \texttt{clutching\_exact}. The first audit identified the missing seam factor and rejected the seam map because it does not conjugate. The residual reading, in which no conjugation is required, does not rescue the datum either: it trivializes it. Genuine replacements are the families of Theorem~\ref{thm:sharp}: the obstruction there is a statement about the dynamics $R$ and a register width, with no frame added by hand.
+
+\section{Consequences for the metabolic setting}
+\begin{theorem}\label{thm:lp}
+Let $\Theta$ be compact, $q:\Theta\to\R^p$ Lipschitz, and $Q(\theta)=\arg\max\{c^{\mathsf T}v: Mv\le q(\theta)\}$ nonempty and compact for all $\theta$. Then $Q$ has a global Lipschitz selection, and every continuous selection given on a closed set $A\subset\Theta$ extends to a continuous selection on $\Theta$.
+\end{theorem}
+\begin{proof}
+The optimal value $\phi$ is Lipschitz, and $Q(\theta)=\{Mv\le q(\theta),\,-c^{\mathsf T}v\le-\phi(\theta)\}$ has a fixed coefficient matrix. By Hoffman's lemma \cite{Hoffman} $Q$ is Lipschitz in Hausdorff distance, with convex compact values. The Steiner point of $Q(\theta)$ is a Lipschitz selection, and the extension statement is Michael's selection theorem \cite{Michael}.
+\end{proof}
+So flux selections from LPs with fixed matrix and objective have no extension obstruction around any stratum, whatever its codimension or link. Topology can enter only through non-convexity (for example thermodynamic loop constraints or bilinear enzyme constraints), a demand for vertex or sparse solutions, or a width constraint as above. Theorems~\ref{thm:rank}--\ref{thm:upper} need a continuous operator family; Jacobians of LP selections jump at walls, so apply them to smooth kinetic models or to smoothed sensitivities.
+
+\section{Edits proposed for v3}
+\begin{enumerate}
+\item Replace the codimension-two example, the $k$-sector and cylinder statements and the certificate by Proposition~\ref{prop:v2} and Theorem~\ref{thm:sharp}.
+\item Make Theorems~\ref{thm:rank}--\ref{thm:upper} the main line for linear residual registers. Keep gerbe and lifting theory only where extra gauge data are part of the hypotheses.
+\item State the link to descent: a degenerating (stratum-dependent) register is free; a global register costs at most $\lfloor d/\beta\rfloor$.
+\end{enumerate}
+
+\section{Status and limits}
+\emergencystretch=2em
+Classical ingredients: Eckart--Young--Mirsky; singular-value thresholding; Stiefel--Whitney and Chern obstructions; for constant rank and exact factorization, the stable-range embedding of a rank-$r$ bundle in rank $r+q$. Two literature searches found no statement of the approximate, rank-varying bounds in Theorems~\ref{thm:decoder}--\ref{thm:sharp}; this is not a priority claim. Closely related work studies measurability and continuity of parametric low-rank approximation \cite{Franco}. Optics and their cartesian normal form follow \cite{Riley}.
+
+Limits: finite dimensions; operator norm; compact $X$; linear encoder and decoder at each $x$; one-step channels. Open: state-space realizations where the register must also be invariant under the dynamics; quantitative conditioning of the constant encoder $G$; Frobenius and other unitarily invariant norms; compact operators on Hilbert space; and the sharp overhead for a \emph{given} $X$, which depends on its cohomology rather than only on $d$.
+
+\medskip\noindent The script \texttt{verify\_global\_residual.py} gives numerical regression checks of Theorems~\ref{thm:rank}--\ref{thm:upper}, the $q=1$ real sharpness case, and Proposition~\ref{prop:v2}. They are sanity checks, not proofs.
+
+\begin{thebibliography}{9}
+\bibitem{HW} W.~Hurewicz and H.~Wallman, \emph{Dimension Theory}, Princeton University Press, 1941.
+\bibitem{Riley} M.~Riley, \emph{Categories of optics}, arXiv:1809.00738.
+\bibitem{Franco} \emph{Measurability and continuity of parametric low-rank approximation in Hilbert spaces: linear operators and random variables}, arXiv:2409.09102.
+\bibitem{Michael} E.~Michael, \emph{Continuous selections I}, Ann.\ of Math.\ 63 (1956), 361--382.
+\bibitem{Hoffman} A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J.\ Res.\ Nat.\ Bur.\ Standards 49 (1952), 263--265.
+\bibitem{MS} J.~Milnor and J.~Stasheff, \emph{Characteristic Classes}, Princeton University Press, 1974.
+\end{thebibliography}
+\end{document}
