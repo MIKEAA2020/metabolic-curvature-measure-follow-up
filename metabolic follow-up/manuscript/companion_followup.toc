@@ -1,0 +1,21 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{2}{section.1}%
+\contentsline {section}{\tocsection {}{2}{Setup: Conically Stratified Viability Spaces and Exit Paths}}{3}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Notation and Conventions}}{3}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Imported Hypotheses from v54}}{4}{subsection.2.2}%
+\contentsline {section}{\tocsection {}{3}{Stage 1: The Conical Collar Lemma}}{4}{section.3}%
+\contentsline {section}{\tocsection {}{4}{Stage 2: The Exit-Path Optic Pseudofunctor}}{5}{section.4}%
+\contentsline {section}{\tocsection {}{5}{Stage 3: Codimension-$2$ Gerbe Obstruction and Exactness}}{6}{section.5}%
+\contentsline {section}{\tocsection {}{6}{Worked Example: Three-Sector Phase-Twisted Viability Corner}}{9}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Computational Certificate}}{10}{subsection.6.1}%
+\contentsline {section}{\tocsection {}{7}{Stage 4: Inductive $k$-Gerbe Generalization}}{10}{section.7}%
+\contentsline {section}{\tocsection {}{8}{Related Work}}{14}{section.8}%
+\contentsline {section}{\tocsection {}{9}{Relationship to v54 and the Claim Ledger}}{14}{section.9}%
+\contentsline {section}{\tocsection {}{}{References}}{14}{section*.2}%
+\contentsline {section}{\tocsection {Appendix}{A}{Proof Expansions}}{15}{appendix.A}%
+\contentsline {subsection}{\tocsubsection {}{A.1}{Conical Collar Lemma (expanded)}}{15}{subsection.A.1}%
+\contentsline {subsection}{\tocsubsection {}{A.2}{Exit-Path Pseudofunctor (expanded)}}{15}{subsection.A.2}%
+\contentsline {subsection}{\tocsubsection {}{A.3}{Tetrahedral coherence $\DOTSB \Leftarrow \joinrel \Rightarrow $ trivial link $2$-holonomy (expanded)}}{15}{subsection.A.3}%
+\contentsline {subsection}{\tocsubsection {}{A.4}{Inductive $k$-Gerbe Theorem (expanded)}}{15}{subsection.A.4}%
+\contentsline {section}{\tocsection {Appendix}{B}{Computational Certificate (Python)}}{16}{appendix.B}%
+\contentsline {section}{\tocsection {Appendix}{C}{SHA-256 Manifest}}{16}{appendix.C}%
+\contentsline {section}{\tocsection {Appendix}{D}{Risks and Mitigations}}{17}{appendix.D}%

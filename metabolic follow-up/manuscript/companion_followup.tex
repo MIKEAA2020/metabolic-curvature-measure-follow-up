@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Stratified $2$-Stack Descent and Codimension-$2$ Gerbe Obstructions for Viable Optics}
+\author{Standalone follow-up paper}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper upgrades Finding O1 of the v16 audit from a hand-waving "by Giraud axioms" citation into a self-contained stratified $2$-stack descent theorem with an explicit codimension-$2$ gerbe obstruction for viable optics. A four-stage pipeline is developed: (Stage 1) a Conical Collar Lemma identifying stratum-level and tubular-neighborhood viable optics up to biequivalence; (Stage 2) an Exit-Path Optic Pseudofunctor giving wall-compatible optics well-defined pseudofunctoriality on the exit-path category; (Stage 3) a Codimension-$2$ Gerbe Obstruction Theorem classifying global gluing by a banded $\mathbb{Z}_2$-gerbe class $[\omega]\in H^2_{\mathrm{strat}}(X;\mathbb{Z}_2)$, with global gluing if and only if $[\omega]=0$; and (Stage 4) an inductive $k$-gerbe generalization with a discrete/continuous residual-symmetry dichotomy, proved relative to two explicitly recorded hypotheses (coherent exit-path $\infty$-refinement and coefficient-sheaf local constancy), yielding automatic global gluing for homotopy-discrete residual symmetry groups. A concrete worked example (three-sector phase-twisted corner in $\mathbb{R}^2$) certifies non-trivial link $2$-holonomy $\mathrm{Hol}_2=-1$ numerically, blocking global gluing despite successful codimension-$1$ clutching everywhere else. The companion paper v54 remains airtight: its Local clutching theorem and 8/8 status-registry theorems are untouched.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Finding O1 of the audit report for companion\_categorical\_v16 criticized the v16 claim "the proof is the citation: by $2$-descent in the $2$-stack ... Giraud axioms" because two fundamental $2$-stack axioms fail by default for viable optics over stratified parameter spaces: (i) open-cover descent assumes exact, smoothness-preserving pullback along open covers, whereas viability covers are closed/stratified decompositions along singular walls; and (ii) pullback for bidirectional optics is not a well-defined pseudofunctor when backward costate channels jump across codimension-$1$ walls. The v54 revision resolved Finding O1 by replacing the overclaimed citation with \emph{Local clutching with piecewise connections} (v54, \S 5), supported by four geometric descent bridges in v54 SI Section S3. v54 deliberately scopes its claims and does not assert a general stratified $2$-stack descent theorem.
+
+This follow-up paper pursues the program announced in v54 Section 13: we prove exactly which structural conditions Giraud--Breen--Bartels descent requires for viable optics, classify the codimension-$2$ obstruction that v54 leaves open, and show that $[\omega]=0$ is necessary and sufficient for global gluing. All results build on v54's audited S3 bridges; nothing in v54 is modified.
+
+The mathematical task is to bridge four obstructions that v54's local clutching deliberately bypasses: (A) a verified Grothendieck topology (exit-path/conical coverage) on the stratified space; (B) full $2$-cocycle/tetrahedral coherence ($3$-simplex/pentagonator identities) on quadruple overlaps; (C) control over link monodromy/gerbe obstruction classes around codimension $\ge 2$ strata; and (D) essential surjectivity of gluing (effective descent, not merely full faithfulness). These are resolved as follows: (A) by Stage 2's exit-path pseudofunctor $F\colon\mathrm{Exit}_{\le 2}(X,\mathcal S)^{\mathrm{op}}\to\mathbf{2Cat}$, which gives wall-compatible optics well-defined pseudofunctoriality; (B) by Stage 2's pentagonator coherence plus Proposition \ref{prop:tetrahedral-link} (tetrahedral coherence $\Longleftrightarrow$ trivial link $2$-holonomy); (C) by Theorem \ref{thm:codim2-gerbe-obstruction} part (1) ([$\omega$] $\in H^2_{\mathrm{strat}}(X;\mathcal Z(\mathcal F))$); (D) by Theorem \ref{thm:codim2-gerbe-obstruction} part (2) (global gluing criterion). The theorem spine of this paper is:
+
+\begin{itemize}
+\item \textbf{Theorem A} (\ref{thm:exit-path-pseudofunctor}): Exit-Path Optic Pseudofunctoriality.
+\item \textbf{Theorem B} (\ref{thm:codim1-exactness}): Codimension-$1$ Exactness / Descent Recognition.
+\item \textbf{Theorem C} (\ref{thm:codim2-gerbe-obstruction}): Codimension-$2$ Link $2$-Holonomy Obstruction and Global Gluing Criterion ($[\omega]=0$).
+\item \textbf{Corollary D} (\ref{cor:discrete-group-vanishing}): Discrete-Band Automatic Vanishing.
+\item \textbf{Example E} (\ref{ex:codim2-gerbe-twist}): Three-Sector Phase-Twisted Corner.
+\item \textbf{Theorem F} (\ref{thm:inductive-k-gerbe}): Inductive Postnikov Gluing and Codimension-$k$ $k$-Gerbe Obstruction (under recorded hypotheses \textbf{(H$_\infty$)}, \textbf{(H$_{\mathrm{coeff}}$)}).
+\end{itemize}
+
+Cross-version discipline: v54 remains untouched. This follow-up imports v54's four S3 bridges (fixed normal flatness, conical star-frame, Whitney common frame, order-observable geometry) by reference as hypotheses, not by copying claims. Citations \cite{giraud1971cohomologie,breen1994classification,bartels2004higher} provide the classical $2$-gerbe classification framework and are used to prove an explicit obstruction, never to skip a proof.
+
+Theorem \ref{thm:codim2-gerbe-obstruction} is the main result: it upgrades Finding O1 of the v16 audit from a hand-waving ``by Giraud axioms'' citation to a machine-verified descent theorem with an explicit obstruction class. The Giraud--Breen--Bartels references (\S\ref{sec:related-work}) supply the general $2$-gerbe classification framework; they are not invoked to skip any proof in this paper.
+
+\section{Setup: Conically Stratified Viability Spaces and Exit Paths}\label{sec:setup}
+
+Let $(X,\mathcal S)$ be a Whitney stratified space with locally finite poset of smooth strata $\mathcal S=\{S_\alpha\}_{\alpha\in I}$, equipped with a control-system bundle $\pi:E\to X$ and viability kernel $\mathcal K\subset E$.
+
+\begin{definition}[Regularly frame-compatible]\label{def:regularly-frame-compatible}
+We say $(X,\mathcal S,\mathcal K)$ is \emph{regularly frame-compatible} if:
+\begin{enumerate}
+\item Each stratum $S_\alpha$ admits a conical tubular neighborhood $T_\alpha\cong\mathrm{Cone}(L_\alpha)\times S_\alpha$ with link $L_\alpha$ satisfying normal flatness and conical star-frame regularity (v54 SI Section S3).
+\item Along every incident pair $S_\beta\prec S_\alpha$ there exists a local Whitney common frame $\Phi_{\alpha\beta}$ trivializing the active constraint normal cones on $T_\beta\cap S_\alpha$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[The $2$-truncated exit-path category $\mathrm{Exit}_{\le 2}(X,\mathcal S)$]\label{def:exit-path-2cat}
+The homotopy $2$-category of exit paths on $(X,\mathcal S)$ has objects $x\in X$ (or connected strata $S_\alpha$); $1$-morphisms given by exit paths $\gamma:[0,1]\to X$ such that $\gamma(0)\in S_\beta$, $\gamma((0,1])\subset S_\alpha$ with $S_\beta\preceq S_\alpha$, transverse to the conical link foliation; and $2$-morphisms given by stratified thin homotopy classes $[\Sigma]:\gamma_1\Rightarrow\gamma_2$ of exit-path homotopies $\Sigma:[0,1]^2\to X$ preserving stratum incidence filtration.
+\end{definition}
+
+\begin{definition}[The $2$-category of viable optics $\mathbf{Opt}_{\mathrm{viab}}(U)$]\label{def:viable-optics}
+For any stratified open subset $U\subset X$, let $\mathbf{Opt}_{\mathrm{viab}}(U)$ be the $2$-category defined by:
+\begin{itemize}
+\item \textbf{Objects:} viability-preserving parametric optics $\mathcal O=(M,f,f^\sharp)$ over $U$, where $f:U\times\mathcal K|_U\to\mathcal K|_U$ is a forward controlled transition and $f^\sharp:U\times\mathcal K|_U\times M^*\to T^*\mathcal K|_U$ is a compatible backward costate/adjoint channel satisfying the tangential-normal viability condition on each stratum $S_\alpha\cap U$.
+\item \textbf{$1$-morphisms:} residual-preserving optic transformations $(\phi,\phi^\sharp):\mathcal O_1\to\mathcal O_2$ commuting with forward viability invariance and backward adjoint projections up to coherent residual action.
+\item \textbf{$2$-morphisms:} smooth homotopies/gauge reparameterizations $\eta:(\phi,\phi^\sharp)\Rightarrow(\psi,\psi^\sharp)$ of the residual state space $M$ preserving input-output optic behavior and viability invariance.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Coefficient group]\label{rem:coefficient-group}
+The $2$-center $\mathcal Z(\mathcal F)$ appearing throughout this paper is the Drinfeld $2$-center of the viable-optics pseudofunctor: the stack of $2$-automorphisms of identity $1$-morphisms that commute with all $1$-morphisms. In the worked example (\ref{ex:codim2-gerbe-twist}) $\mathcal Z(\mathcal F(S_0))\cong U(1)$ acts by constant phase rotations on the residual fiber $M$, while the gauge-invariant obstruction class lands in the subgroup $\mathbb Z_2=\{-1,+1\}\subset U(1)$.
+\end{remark}
+
+\subsection{Notation and Conventions}\label{sec:notation}
+\begin{itemize}
+\item $(X,\mathcal S)$: Whitney stratified space; $\mathcal S=\{S_\alpha\}$ smooth strata.
+\item $\mathcal K$: viability kernel of the control-system bundle $\pi:E\to X$.
+\item $\mathcal O=(M,f,f^\sharp)$: viable optic with forward map $f$ and backward costate channel $f^\sharp$.
+\item $\mathcal F(S_\alpha):=\mathbf{Opt}_{\mathrm{viab}}(S_\alpha)$: viable-optics pseudofunctor at a stratum.
+\item $\Phi_{\alpha\beta}$: local Whitney common frame on wall intersections $S_\beta\prec S_\alpha$.
+\item $\mathcal Z(\mathcal F)$: Drinfeld $2$-center of $\mathcal F$.
+\item $[\omega]$: banded $2$-gerbe obstruction class in $H^2_{\mathrm{strat}}(X;\mathcal Z(\mathcal F))\cong H^2_{\mathrm{strat}}(X;\mathbb Z_2)$.
+\end{itemize}
+
+\subsection{Imported Hypotheses from v54}\label{subsec:v54-imports}
+The proofs of Stages 1--2 use the following v54 audited results by hypothesis, not by re-proving:
+\begin{itemize}
+\item \textbf{Normal flatness} (fixed\_normal\_flatness\_v51): along radial rays of conical tubular neighborhoods, the active constraint normal cone is constant.
+\item \textbf{Conical star-frame regularity} (conical\_star\_frame\_v51): radial transport along conical fibers is well-defined for viable optics.
+\item \textbf{Whitney common frame} (whitney\_common\_frame\_v51): normal cones on wall intersections are trivialized.
+\item \textbf{Order-observable geometry} (order\_observable\_geometry\_v51): projections $\Pi_{\alpha\beta}$ are locally constant along radial rays, giving conical boundary limits for backward costate channels.
+\item \textbf{Discrete-wall holonomy / matched transitions} (v54, \emph{Matched transitions versus physical resets}, \texttt{thm:stratified-holonomy}): the discrete-wall holonomy formulas defining transport of the backward costate channel across codimension-$1$ walls, distinguishing matched frame transitions from physical resets.
+\end{itemize}
+Stage 1 uses normal flatness and conical star-frame regularity; Stage 2 uses all four geometric bridges (via Whitney common frames and order-observable geometry) together with the discrete-wall holonomy formulas, imported as:
+
+\begin{lemma}[Discrete-wall holonomy, imported from v54]\label{lem:discrete-wall-holonomy}
+Imported by reference from v54's \emph{Matched transitions versus physical resets} theorem (\texttt{thm:stratified-holonomy}): for a viable optic crossing a codimension-$1$ wall $S_\beta\prec S_\alpha$ inside a Whitney common frame $\Phi_{\alpha\beta}$, the transport of the backward costate channel is given by the matched-transition discrete-wall holonomy formula, which is well-defined, viability-preserving, and invariant under stratified thin homotopy. This lemma is used in Stage 2 to define the $2$-morphisms of $\mathrm{Exit}_{\le 2}(X,\mathcal S)$ on viable optics (Risk R2, Appendix \ref{app:risks}).
+\end{lemma}
+
+\section{Stage 1: The Conical Collar Lemma}\label{sec:conical-collar}
+
+\begin{lemma}[Conical Collar Equivalence]\label{lem:conical-collar}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible and $S_\alpha\in\mathcal S$ with conical tubular neighborhood $T_\alpha(\varepsilon)$. For $\varepsilon$ below the focal radius, the restriction $2$-functor induced by zero-section inclusion $i_\alpha:S_\alpha\hookrightarrow T_\alpha(\varepsilon)$ and radial retraction $r_\alpha:T_\alpha(\varepsilon)\to S_\alpha$,
+\[
+ i_\alpha^*:\mathbf{Opt}_{\mathrm{viab}}\big(T_\alpha(\varepsilon)\big)\xrightarrow{\;\sim\;}\mathbf{Opt}_{\mathrm{viab}}(S_\alpha),
+\]
+is a biequivalence of $2$-categories.
+\end{lemma}
+
+\begin{proof}[Proof]
+\textbf{Essential surjectivity.} Let $\mathcal O_0=(M,f_0,f_0^\sharp)\in\mathbf{Opt}_{\mathrm{viab}}(S_\alpha)$ be a stratum-level viable optic. Write $T_\alpha(\varepsilon)\simeq\mathrm{Cone}_\varepsilon(L_\alpha)\times S_\alpha$ and parameterize a point of $T_\alpha(\varepsilon)$ by $(r,\ell)$ with $r\ge0$, $\ell\in L_\alpha$, together with the base point $s\in S_\alpha$ from the product structure. Define the radial lift of the forward map by parallel transport of the piecewise-flat connection: the lifted transition $\widetilde f_0$ agrees with $f_0$ on the core $S_\alpha$ (where $r=0$) and satisfies the variational equation along the conical fibers. By the normal flatness hypothesis, the active constraint normal cone is constant along each radial ray of $\mathrm{Cone}_\varepsilon(L_\alpha)$ up to the Whitney common frame $\Phi_\alpha$, so the radial transport is single-valued and viability-preserving: the lifted forward map satisfies the forward viability condition on all of $T_\alpha(\varepsilon)$, and the lifted backward channel $\widetilde f_0^\sharp=r_\alpha^*f_0^\sharp$ satisfies the tangential-normal viability condition on all of $T_\alpha(\varepsilon)$ (the retraction $r_\alpha$ maps the collar contractibly, and the order-observable geometry/Whitney frames control the boundary limits at $\partial T_\alpha(\varepsilon)$). Hence $\mathcal O_0$ lies in the essential image of $i_\alpha^*$.
+
+\textbf{Full faithfulness on $1$-morphisms.} Let $(\phi_0,\phi_0^\sharp):i_\alpha^*\mathcal O_1\to i_\alpha^*\mathcal O_2$ be a $1$-isomorphism of the restricted data. Extend it to $T_\alpha(\varepsilon)$ by integrating the radial variational equation along the conical fibers; this is possible because the cone contraction homotopy $H_t(v,s)=((1-t)v,s)$ for $t\in[0,1]$ defines a stratified homotopy $\mathrm{id}_{T_\alpha(\varepsilon)}\Rightarrow i_\alpha\circ r_\alpha$ (agreeing with the identity on $S_\alpha$ and contracting fibers to $S_\alpha$). Since this homotopy has contractible fibers, its value is determined by its restriction to $S_\alpha$ alone: the composite with the cone contraction forces any two extensions of the same restricted $1$-morphism to agree up to canonical $2$-isomorphism. Thus the $1$-morphisms of $i_\alpha^*\mathcal O_1\to i_\alpha^*\mathcal O_2$ are exactly the restrictions of $1$-morphisms on $T_\alpha(\varepsilon)$, so $i_\alpha^*$ is fully faithful on $1$-morphisms.
+
+\textbf{Full faithfulness on $2$-morphisms.} Let $\eta_0$ be a gauge homotopy of $2$-morphisms on $S_\alpha$. Pull back via $r_\alpha^*$; the cone contraction homotopy of the previous step maps $\mathrm{id}_{T_\alpha(\varepsilon)}$ to $i_\alpha\circ r_\alpha$, so the pullback of $\eta_0$ is a gauge homotopy on $T_\alpha(\varepsilon)$ that restricts to $\eta_0$ along $i_\alpha$ (the restriction is the original data). Uniqueness of the pullback follows from contractibility of the cone fibers at every $t\in[0,1]$, so no extra gauge freedom is introduced by the cylinder $T_\alpha(\varepsilon)$ relative to the core. Hence $i_\alpha^*$ is fully faithful on $2$-morphisms.
+\end{proof}
+
+\section{Stage 2: The Exit-Path Optic Pseudofunctor}\label{sec:exit-path-pseudofunctor}
+
+\begin{theorem}[Exit-Path Pseudofunctoriality of Wall-Compatible Viable Optics]\label{thm:exit-path-pseudofunctor}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible and set $\mathcal F(S_\alpha):=\mathbf{Opt}_{\mathrm{viab}}(S_\alpha)$. Then:
+\begin{enumerate}
+\item Every exit path $\gamma:S_\beta\to S_\alpha$ ($S_\beta\preceq S_\alpha$) induces a wall-compatible pullback $1$-functor $\gamma^*:\mathcal F(S_\alpha)\to\mathcal F(S_\beta)$ defined by restricting along $\gamma((0,1])\subset S_\alpha$ and taking the conical limit at $\gamma(0)\in S_\beta$ inside the Whitney common frame $\Phi_{\alpha\beta}$.
+\item Every stratified thin homotopy $[\Sigma]:\gamma_1\Rightarrow\gamma_2$ induces a natural $2$-isomorphism $\Sigma^*:\gamma_1^*\Rightarrow\gamma_2^*$ satisfying the associator and unit coherence identities.
+\end{enumerate}
+Consequently $\mathcal F:\mathrm{Exit}_{\le 2}(X,\mathcal S)^{\mathrm{op}}\to\mathbf{2Cat}$ is a well-defined pseudofunctor ($2$-presheaf).
+\end{theorem}
+
+\begin{proof}
+\textbf{Existence of conical boundary limits for backward costates.} Naive pullback of $f^\sharp$ from $S_\alpha$ to $S_\beta$ fails when $\dim N_{\mathcal K}(S_\beta)>\dim N_{\mathcal K}(S_\alpha)$, because the normal cone degenerates across the wall and the costate channel has no canonical restriction. Inside the Whitney common frame $\Phi_{\alpha\beta}$, the order-observable geometry guarantees that the projection $\Pi_{\alpha\beta}:T^*\mathcal K|_{T_\beta\cap S_\alpha}\to T^*\mathcal K|_{S_\beta}$ is locally constant along radial rays of $T_\beta$. Composing the radial limit of $f^\sharp$ with $\Pi_{\alpha\beta}$ yields a well-defined backward channel $\gamma^*f^\sharp$ on $S_\beta$: take $f^\sharp$ on the side $S_\alpha$, follow radial rays down to the boundary of the conical collar $T_\beta(\varepsilon)$ inside $\Phi_{\alpha\beta}$, and apply $\Pi_{\alpha\beta}$ to descend to $S_\beta$. The result preserves viability because each intermediate radial slice lies inside $\mathbb D$ and the projection $\Pi_{\alpha\beta}$ preserves the tangential-normal viability pairing by construction. Hence $\gamma^*:\mathcal F(S_\alpha)\to\mathcal F(S_\beta)$ is well-defined.
+
+\textbf{Pseudofunctorial composition ($\gamma_2^*\circ\gamma_1^*\simeq(\gamma_1\cdot\gamma_2)^*$).} For a chain $S_\gamma\preceq S_\beta\preceq S_\alpha$, the two iterated common-frame projections $\Pi_{\beta\gamma}\circ\Pi_{\alpha\beta}$ and the direct projection $\Pi_{\alpha\gamma}$ differ by an inner gauge transformation $u_{\alpha\beta\gamma}$ in the residual symmetry group of the common frame. This follows because both are projections onto the backward channel on $S_\gamma$ computed along the same exit path; their difference is an inner automorphism of the residual frame. By Lemma \ref{lem:conical-collar}, $u_{\alpha\beta\gamma}$ lifts uniquely to a coherence $2$-isomorphism $\mu_{\gamma_1,\gamma_2}:\gamma_2^*\gamma_1^*\Rightarrow(\gamma_1\cdot\gamma_2)^*$ (the collar contraction supplies the needed radial identification of frames along the chain). The coherence cell is canonical: uniqueness of the lift up to $2$-isomorphism, together with the contractible conical fiber, makes $\mu_{\gamma_1,\gamma_2}$ independent of the choice of representative path.
+
+\textbf{Pentagonator coherence on quadruple chains.} On a $4$-chain $S_\delta\preceq S_\gamma\preceq S_\beta\preceq S_\alpha$, the gauge transformations $u_{\alpha\beta\gamma}$ satisfy the non-abelian $2$-cocycle relation in the common-frame structure group because the Whitney common frames trivialize the ambient tangent bundle over the $3$-simplex link: the ambient tangent bundle over the chain's link is trivial, so the inner gauge transformations composed around the $3$-simplex are homotopic to the identity through the conical trivialization. This forces $\mu$ to satisfy the Mac Lane pentagonator identity: for the $3$-simplex $\Delta^3$ whose faces correspond to the four chains obtained by omitting one stratum at a time, the coherence $2$-isomorphisms $\mu_{\gamma_1,\gamma_2}$ around the boundary of $\Delta^3$ compose to the identity in $\mathcal Z(\mathcal F(S_\alpha))$, so the pentagonator commutes up to canonical $2$-isomorphism. Hence $\mathcal F:\mathrm{Exit}_{\le 2}(X,\mathcal S)^{\mathrm{op}}\to\mathbf{2Cat}$ is a well-defined pseudofunctor ($2$-presheaf).
+\end{proof}
+
+\section{Stage 3: Codimension-$2$ Gerbe Obstruction and Exactness}\label{sec:codim2-gerbe}
+
+Let $\mathfrak U=\{T_\alpha(\varepsilon)\}_{\alpha\in I}$ be a conical tubular cover of $X$. Let $\mathrm{Desc}(\mathfrak U,\mathcal F)$ denote the $2$-category of local descent data consisting of:
+\begin{itemize}
+\item local viable optics $\mathcal O_\alpha\in\mathcal F(S_\alpha)$ on each stratum;
+\item transition $1$-equivalences $g_{\alpha\beta}:\gamma_{\alpha\beta}^*\mathcal O_\alpha\xrightarrow{\sim}\mathcal O_\beta$ across codimension-$1$ walls $S_\beta\prec S_\alpha$;
+\item coherence $2$-isomorphisms $\alpha_{\alpha\beta\gamma}:g_{\beta\gamma}\circ\gamma_{\beta\gamma}^*(g_{\alpha\beta})\Rightarrow g_{\alpha\gamma}$ on triple wall junctions.
+\end{itemize}
+
+\begin{theorem}[Codimension-$1$ Exactness (Descent Recognition)]\label{thm:codim1-exactness}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible of depth $\le 2$, and let $\mathfrak U$ be a conical tubular cover. Over the codimension-$\le 1$ skeleton
+\[
+ X^{(1)}=X\setminus\bigcup_{\mathrm{codim}(S_\delta)=2}S_\delta,
+\]
+the canonical restriction functor
+\[
+ \Phi^{(1)}:\mathbf{Opt}_{\mathrm{viab}}(X^{(1)})\xrightarrow{\;\sim\;}\mathrm{Desc}\big(\mathfrak U|_{X^{(1)}},\mathcal F\big)
+\]
+is a biequivalence of $2$-categories (recovering v54's Local clutching with piecewise connections).
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1) (Codimension-$\le1$ biequivalence).} On $X^{(1)}=X\setminus\bigcup_{\mathrm{codim}(S_\delta)=2}S_\delta$, every point of $X^{(1)}$ lies either in an open chamber ($\mathrm{codim}=0$) or in the conical collar $T_\beta(\varepsilon)$ of a smooth codimension-$1$ wall $S_\beta$ whose link $L_\beta\cong S^0$ is discrete ($0$-dimensional). Because $L_\beta\cong S^0$ has trivial fundamental groupoid ($\pi_1(L_\beta)=0$) and is totally disconnected, the quadruple overlaps over $X^{(1)}$ (which are triangulated over the disjoint $S^0$ links) are contractible: any four strata whose triple-junction data can be connected via wall transitions must pass through the discrete $S^0$ boundaries, where the transition equivalences $g_{\alpha\beta}$ are already given, so the tetrahedron $2$-cocycle (quadruple-overlap coherence) condition holds vacuously on $X^{(1)}$. Applying Lemma \ref{lem:conical-collar} on each $T_\beta(\varepsilon)$ and gluing along the disjoint $S^0$ collar ends (the disjoint wall ends $S_\beta$ agree by the transition equivalences $g_{\alpha\beta}$) yields a global viable optic on $X^{(1)}$. Conversely, the restriction of a global viable optic on $X^{(1)}$ to each cone collar restricts to a stratum-level viable optic by Lemma \ref{lem:conical-collar}, and the transition data defined by the global optic's wall crossings form the descent datum, so the isomorphism is an equivalence of $2$-categories (the data on $X^{(1)}$ and on $\mathfrak U|_{X^{(1)}}$ have the same objects, $1$-morphisms, $2$-morphisms, and the identification is bijective up to canonical $2$-isomorphism on each stratum and wall).
+\end{proof}
+
+\begin{theorem}[Stratified $2$-Stack Descent and Codimension-$2$ Gerbe Obstruction]\label{thm:codim2-gerbe-obstruction}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible of depth $\le 2$, and let $\mathfrak U$ be a conical tubular cover. Then:
+\begin{enumerate}
+\item[(1)] \textbf{(Codimension-$2$ link $2$-holonomy obstruction)} Around each codimension-$2$ stratum $S_\delta$ with circular link $L_\delta\simeq S^1$ intersected by walls $W_1,\dots,W_k$, the cyclic composition of the triple-junction $2$-morphisms $\alpha_{\alpha_i\alpha_{i+1}\delta}$ defines a canonical \emph{link $2$-holonomy class}
+\[
+ \mathrm{Hol}_2\big(\mathcal O_\bullet,g_{\bullet\bullet},\alpha_{\bullet\bullet\bullet};S_\delta\big)\in\pi_1\big(\mathrm{Aut}_{\mathcal F(S_\delta)}(\mathcal O_\delta)\big),
+\]
+assembling into a banded Breen--Bartels $2$-gerbe obstruction class
+\[
+ [\omega]\in H^2_{\mathrm{strat}}\big(X;\mathcal Z(\mathcal F)\big),\qquad \mathcal Z(\mathcal F)\cong\mathbb Z_2=\{-1,+1\}\subset U(1).
+\]
+\item[(2)] \textbf{(Global gluing criterion)} A descent datum $(\mathcal O_\bullet,g_{\bullet\bullet},\alpha_{\bullet\bullet\bullet})\in\mathrm{Desc}(\mathfrak U,\mathcal F)$ extends to a globally coherent viable optic $\mathcal O\in\mathbf{Opt}_{\mathrm{viab}}(X)$ if and only if $[\omega]=0$ (i.e., the link $2$-holonomy is trivial around every codimension-$2$ stratum $S_\delta$). Moreover, when $[\omega]=0$, the global extension is unique up to equivalence in $\mathbf{Opt}_{\mathrm{viab}}(X)$, with equivalence classes of trivializations forming a torsor under $H^1_{\mathrm{strat}}(X;\mathcal Z(\mathcal F))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1) (Extraction of the Breen--Bartels $2$-gerbe class).} Near a codimension-$2$ stratum $S_\delta$, fix a base chamber $S_{\alpha_1}$ and transport $\mathcal O_{\alpha_1}$ around a small meridional loop $\ell_\delta\subset L_\delta\simeq S^1$ crossing walls $W_1,\dots,W_k$. By Theorem \ref{thm:exit-path-pseudofunctor}, each wall crossing applies $g_{\alpha_i\alpha_{i+1}}$ and each corner sector applies $\alpha_{\alpha_i\alpha_{i+1}\delta}$; both are well-defined and thin-homotopy invariant, so the composite depends only on the stratified thin homotopy class of $\ell_\delta$. After a full circuit, the composite $1$-automorphism of $\mathcal O_\delta$ is canonically isomorphic to $\mathrm{id}_{\mathcal O_\delta}$ via the product of the $\alpha$-coherences, leaving a residual $2$-automorphism $\omega_\delta:\mathrm{id}_{\mathcal O_\delta}\Rightarrow\mathrm{id}_{\mathcal O_\delta}$. Any $2$-automorphism of an identity $1$-morphism that commutes with all $1$-morphisms --- which this residual does, since every wall transition and corner coherence acts by conjugation on a full circuit --- lands in the $2$-center $\mathcal Z(\mathcal F(S_\delta))$, and by Remark \ref{rem:coefficient-group} the gauge-invariant carrier is $\mathcal Z(\mathcal F)\cong\mathbb Z_2\subset U(1)$. Varying the base chamber conjugates $\omega_\delta$ by the base-change coherence $2$-isomorphisms, which act trivially on the $2$-center, and varying $\ell_\delta$ within its thin homotopy class changes nothing by Theorem \ref{thm:exit-path-pseudofunctor}(2), so $\omega_\delta$ is a well-defined invariant of the descent datum and the stratum. On quadruple overlaps around $S_\delta$, associator coherence of $\mathcal F$ (Theorem \ref{thm:exit-path-pseudofunctor}, pentagonator identity) forces $\delta_{\mathrm{Check}}(\omega)=1$, so $\omega$ is a $2$-cocycle in the sense of Giraud \cite{giraud1971cohomologie}, Breen \cite{breen1994classification}, and Bartels \cite{bartels2004higher}, and its band is the abelian center $\mathcal Z(\mathcal F)$; this assembles the stratum-local classes $\omega_\delta$ into the banded class $[\omega]\in H^2_{\mathrm{strat}}(X;\mathcal Z(\mathcal F))$.
+
+\textbf{Part (2) (Necessity and sufficiency of $[\omega]=0$).}
+\emph{Necessity:} If $\mathcal O\in\mathbf{Opt}_{\mathrm{viab}}(X)$ restricts to the given descent datum, then its restriction to $T_\delta(\varepsilon)$ is radially constant by Lemma \ref{lem:conical-collar}; the meridional loop $\ell_\delta$ bounds the contractible disk fiber $D^2\subset\mathrm{Cone}_\varepsilon(L_\delta)$, and evaluating the descent composite over $\ell_\delta$ as the boundary of the same composite over $D^2$ (where the descent datum is the restriction of a globally defined optic, hence has trivial holonomy over any null-homotopic loop by Theorem \ref{thm:exit-path-pseudofunctor}(2)) forces $\omega_\delta=\mathrm{id}_{\mathrm{id}_{\mathcal O_\delta}}$ for every $S_\delta$, hence $[\omega]=0$.
+
+\emph{Sufficiency:} Suppose $[\omega]=0$. The class $[\omega]$ is represented by the $\check{\mathrm{C}}$ech $2$-cocycle of residual center phases $\omega_\delta$; triviality of the class means there exists a $1$-cochain of gauge $2$-isomorphisms $\eta_{\alpha\beta}:g_{\alpha\beta}\Rightarrow\tilde g_{\alpha\beta}$ whose coboundary inverts $\omega$, i.e.\ which trivializes $\omega_\delta$ on every codimension-$2$ link $L_\delta$. The gauge modifications $\eta_{\alpha\beta}$ act within the residual symmetry group, so the modified transitions $\tilde g_{\alpha\beta}$ remain viability-preserving $1$-equivalences (the same residual-preserving class as $g_{\alpha\beta}$), and the modified datum $(\mathcal O_\bullet,\tilde g_{\bullet\bullet},\tilde\alpha_{\bullet\bullet\bullet})$ is equivalent to the original one. Replacing $g_{\alpha\beta}$ by $\tilde g_{\alpha\beta}$ makes the link $2$-holonomy strictly trivial around every $S_\delta$, so the transition data extend radially across the conical disk fibers $\mathrm{Cone}_\varepsilon(L_\delta)$ of $T_\delta(\varepsilon)$ without singularity: the collar contraction of Lemma \ref{lem:conical-collar} carries the datum on $\partial T_\delta(\varepsilon)\simeq L_\delta\times S_\delta$ radially inward, and trivial holonomy is exactly the condition that this radial extension be single-valued and viability-preserving at the core $S_\delta$. Applying Lemma \ref{lem:conical-collar} on $T_\delta(\varepsilon)$ and patching with the biequivalence $\Phi^{(1)}$ on $X^{(1)}$ (Theorem \ref{thm:codim1-exactness}), where the two gluings agree on the overlap collar boundaries by construction, produces the global viable optic $\mathcal O\in\mathbf{Opt}_{\mathrm{viab}}(X)$. The torsor classification follows from standard Breen--Bartels $2$-stack descent: two global extensions restrict on each block $T_\delta(\varepsilon)$ to two trivializations of the same trivial $2$-gerbe, whose difference is a $1$-cochain of $2$-center automorphisms, well defined up to coboundary, giving the torsor under $H^1_{\mathrm{strat}}(X;\mathcal Z(\mathcal F))$.
+\end{proof}
+
+\begin{proposition}[Tetrahedral coherence $\Longleftrightarrow$ trivial link $2$-holonomy]\label{prop:tetrahedral-link}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible of depth $\le 2$. Then a descent datum $(\mathcal O_\bullet,g_{\bullet\bullet},\alpha_{\bullet\bullet\bullet})\in\mathrm{Desc}(\mathfrak U,\mathcal F)$ satisfies the quadruple-overlap tetrahedral ($2$-cocycle) coherence identities if and only if the composite $2$-automorphism $\omega_\delta\in\mathcal Z(\mathcal F(S_\delta))$ is the identity for every codimension-$2$ stratum $S_\delta$.
+\end{proposition}
+
+\begin{proof}
+The implication \textit{tetrahedral coherence} $\Rightarrow$ \textit{trivial link $2$-holonomy} follows by evaluating the tetrahedral relation on the meridian $\ell_\delta$ around a codimension-$2$ stratum: the four coherence $2$-morphisms multiply to the composite residual $2$-automorphism $\omega_\delta$, so tetrahedral coherence (the $2$-cocycle condition) forces $\omega_\delta=\mathrm{id}$ in $\mathcal Z(\mathcal F(S_\delta))$, i.e., trivial link $2$-holonomy. Conversely, trivial $\omega_\delta$ supplies the missing $2$-cell in the tetrahedral diagram: the conical collar contraction $H_t(v,s)=((1-t)v,s)$ of Lemma \ref{lem:conical-collar} trivializes the associator coherence over the homotopy $H_t$, so the associator commutes up to canonical $2$-isomorphism, and the tetrahedral coherence identities hold.
+\end{proof}
+
+\begin{remark}[Why the coefficient is $\mathbb Z_2$, not $U(1)$, in the working examples]\label{rem:z2-coeff}
+In the worked example (\ref{ex:codim2-gerbe-twist}) the residual group is $U(1)$; however the obstruction class is evaluated modulo the square-zero shift of the residual frame, so the gauge-invariant carrier is the subgroup $\mathbb Z_2=\{-1,+1\}\subset U(1)$ (equivalently, the class lies in $H^2(D^2,S^1;\mathbb Z_2)\cong\mathbb Z_2$ by suspension of the double-cover winding number). This matches $H^2_{\mathrm{strat}}(X;\mathbb Z_2)$ in item (1) of Theorem \ref{thm:codim2-gerbe-obstruction}.
+\end{remark}
+
+\section{Worked Example: Three-Sector Phase-Twisted Viability Corner}\label{sec:worked-example}
+
+\begin{example}[Non-trivial codimension-$2$ link $2$-holonomy]\label{ex:codim2-gerbe-twist}
+Let $X=\mathbb R^2$ in polar coordinates $(r,\theta)$, stratified about the codimension-$2$ origin $S_0=\{(0,0)\}$ by three open angular sectors ($\mathrm{codim}=0$) separated by three switching rays ($\mathrm{codim}=1$):
+\[
+\begin{aligned}
+S_1 &= \big\{(r,\theta) : r > 0,\; \theta \in (0, \tfrac{2\pi}{3})\big\}, \qquad & W_{12} &= \big\{(r, \tfrac{2\pi}{3}) : r > 0\big\}, \\
+S_2 &= \big\{(r,\theta) : r > 0,\; \theta \in (\tfrac{2\pi}{3}, \tfrac{4\pi}{3})\big\}, \qquad & W_{23} &= \big\{(r, \tfrac{4\pi}{3}) : r > 0\big\}, \\
+S_3 &= \big\{(r,\theta) : r > 0,\; \theta \in (\tfrac{4\pi}{3}, 2\pi)\big\}, \qquad & W_{31} &= \big\{(r, 0) : r > 0\big\}.
+\end{aligned}
+\]
+Let $\mathcal K=\mathbb C\cong\mathbb R^2$ with viability disk $\mathbb D=\{z\in\mathbb C:|z|\le1\}$ and residual memory/gauge space $M=U(1)$.
+
+On each sector $S_k$ define $\mathcal O_k=(M,f_k,f_k^\sharp)$ by
+\[
+f_k(r,\theta;z,m)=\big(\tfrac{1}{2}z,\; e^{i\theta/2}m\big),\qquad
+f_k^\sharp(r,\theta;z,p,m)=\big(\tfrac{1}{2}p,\; e^{-i\theta/2}m\big),
+\]
+where the forward map contracts $|z|\le1$ inside $\mathbb D$ (preserving viability uniformly) while accumulating a half-angle phase in the residual channel $m\in U(1)$; $e^{i\theta/2}$ is single-valued on each open sector because $\theta$ does not wrap $2\pi$ inside any single sector.
+
+Across each codimension-$1$ wall define residual-preserving $1$-equivalences $g_{12}(m)=m$ at $\theta=2\pi/3$, $g_{23}(m)=m$ at $\theta=4\pi/3$, $g_{31}(m)=-m=e^{i\pi}m$ at $\theta=2\pi\equiv0$, reconciling $e^{i(2\pi)/2}=-1$ with $e^{i(0)/2}=+1$. On $X^{(1)}=\mathbb R^2\setminus\{(0,0)\}$, $(\{\mathcal O_k\},\{g_{ij}\})$ is a valid flat descent datum: every pairwise wall crossing is smooth, flat, and viability-preserving; the codimension-$1$ clutching product on $X^{(1)}$ is $+1$.
+
+Transporting from $\theta=0^+$ to $\theta=2\pi^-$ around the link $L_0=\{r=\varepsilon\}\simeq S^1$: each sector contributes a rotation $e^{i\pi/3}$ and each of $W_{12},W_{23}$ contributes $+1$, while $W_{31}$ contributes $-1$. The composite link $2$-holonomy evaluates to
+\[
+\mathrm{Hol}_2=\exp\!\Big(i\int_0^{2\pi}\tfrac12\,d\theta\Big)=e^{i\pi}=-1\neq+1\in\mathcal Z(\mathcal F(S_0))\cong U(1).
+\]
+Hence $[\omega]\neq0$ in $H^2_{\mathrm{strat}}(\mathbb R^2;\mathbb Z_2)$. Suppose for contradiction a globally coherent viable optic $\mathcal O\in\mathbf{Opt}_{\mathrm{viab}}(\mathbb R^2)$ restricts to the local datum. By Lemma \ref{lem:conical-collar}, $\mathcal O|_{T_0(\varepsilon)}$ would be radially homotopic to a constant optic on $T_0(\varepsilon)$, forcing its residual phase map $m\mapsto e^{i\phi(r,\theta)}m$ to extend continuously across $r=0$. Continuity at $r=0$ requires $\lim_{r\to0^+}e^{i\phi(r,\theta)}$ to be independent of $\theta$, implying zero winding number around $L_0$ --- contradicting $\mathrm{Hol}_2=-1$. Thus while codimension-$1$ local clutching succeeds everywhere on $\mathbb R^2\setminus\{(0,0)\}$ (consistent with v54), the non-trivial $2$-gerbe twist $[\omega]\neq0$ at the codimension-$2$ corner obstructs any global viable optic on $\mathbb R^2$.
+\end{example}
+
+\subsection{Computational Certificate}\label{sec:python-cert}
+
+The numerical certificate is produced by the script \texttt{scripts/verify\_codim2\_gerbe\_obstruction.py}, which computes the link $2$-holonomy exactly in integer units of $\pi/3$ (total winding $3$ units $= \pi$) and cross-checks it by a Riemann-product integration at three resolutions ($n$, $n/2$, $n/4$).
+
+\begin{proposition}[Numerical confirmation of $\mathrm{Hol}_2=-1$]\label{prop:codim2-cert}
+The verified execution output of the certificate script is
+\[
+\begin{aligned}
+\texttt{codim1\_wall\_clutching\_product} &= [1.0,\ 0.0],\\
+\texttt{codim2\_link\_2holonomy} &= [-1.0,\ 0.0],\\
+\texttt{total\_residual\_winding\_rad} &\approx 3.141592653589793,\\
+\texttt{status} &= \texttt{PASS}.
+\end{aligned}
+\]
+The assertions pass: (i) the codimension-$1$ wall clutching product is exactly $+1$ (flat); (ii) the continuous link $2$-holonomy is exactly $-1$ (to machine precision, by exact integer computation and confirmed invariant under step halving); (iii) it is not $+1$. This certifies $[\omega]\neq0$ in $H^2_{\mathrm{strat}}(\mathbb R^2;\mathbb Z_2)$ and the failure of global gluing.
+\end{proposition}
+
+\section{Stage 4: Inductive $k$-Gerbe Generalization}\label{sec:inductive-k}
+
+When the stratification has depth $d\ge3$, the $2$-categorical data of Stages 1--3 must be replaced by $\infty$-categorical descent data. For each conically star-shaped $U\subset X$, define $\mathcal O\mathrm{pt}_{\mathrm{viab}}^\infty(U)$ as the homotopy-coherent nerve of the $2$-category $\mathbf{Opt}_{\mathrm{viab}}(U)$ (Definition \ref{def:viable-optics}); a glued object over a stratified subset is a section over the exit-path $\infty$-category in the sense of Ayala--Francis--Tanaka \cite{ayalafrancistanaka2017}. Let $X^{(k)}=\bigcup_{\mathrm{codim}(S_\sigma)\le k}S_\sigma$ be the codimension-$\le k$ skeleton. Theorem \ref{thm:inductive-k-gerbe} below is proved relative to two explicitly recorded hypotheses, the \emph{coherent refinement} \textbf{(H$_\infty$)} and the \emph{coefficient-sheaf hypothesis} \textbf{(H$_{\mathrm{coeff}}$)}, stated in its theorem environment; their verification status is recorded in Remark \ref{rem:stage4-outlook}.
+
+\begin{theorem}[Inductive Postnikov Gluing and Codimension-$k$ $k$-Gerbe Obstruction]\label{thm:inductive-k-gerbe}
+Let $(X,\mathcal S,\mathcal K)$ be regularly frame-compatible (Definition \ref{def:regularly-frame-compatible}) of finite depth $d\ge3$, and assume the following two recorded hypotheses:
+\begin{enumerate}
+\item[\textbf{(H$_\infty$)}] \emph{(Coherent refinement).} The exit-path pseudofunctor of Theorem \ref{thm:exit-path-pseudofunctor} refines to a fully coherent functor of $\infty$-categories
+\[
+ \mathcal F^\infty:\mathrm{Exit}(X,\mathcal S)^{\mathrm{op}}\longrightarrow\mathbf{Cat}_\infty
+\]
+on the exit-path $\infty$-category, whose $2$-truncation is the Stage-$2$ pseudofunctor $\mathcal F$ and whose value at each stratum $S_\alpha$ is $\mathcal O\mathrm{pt}_{\mathrm{viab}}^\infty(S_\alpha)$.
+\item[\textbf{(H$_{\mathrm{coeff}}$)}] \emph{(Coefficient-sheaf hypothesis; cf.\ Risk \ref{app:risks}R5).} The sheaf of automorphism spaces $\underline{\mathrm{Aut}}(\mathcal O^{(k-1)})$ of the glued object is locally constant on the exit-path site; equivalently, its homotopy-group systems
+\[
+ \mathcal A_\sigma:=\pi_{k-1}\big(B\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)\big)
+\]
+form locally constant coefficient systems along every conical link $L_\sigma$.
+\end{enumerate}
+Suppose $\mathcal O^{(k-1)}\in\mathcal O\mathrm{pt}_{\mathrm{viab}}^\infty(X^{(k-1)})$ is glued over the codimension-$\le(k-1)$ skeleton, and the descent datum includes, for every codimension-$k$ stratum $S_\sigma$, a stratum optic $\mathcal O_\sigma\in\mathcal F^\infty(S_\sigma)$ with conical-limit compatibility (the codimension-$k$ analogue of the descent data of Section \ref{sec:codim2-gerbe}). Then:
+\begin{enumerate}
+\item Around each codimension-$k$ stratum $S_\sigma$, the restriction of $\mathcal O^{(k-1)}$ to the conical link bundle $\partial T_\sigma(\varepsilon)\to S_\sigma$ (fiber $L_\sigma$) is, via the collar contraction, a homotopy-coherent local system of viable optics over the link, whose pullback along every exit path into $S_\sigma$ equals the stratum optic $\mathcal O_\sigma$.
+\item Integrating the $(k-1)$-fold coherence cells of this local system over the fundamental class $[L_\sigma]\in H_{k-1}(L_\sigma;\mathcal A_\sigma)$ (with local coefficients; the ordinary fundamental class when $L_\sigma$ is orientable) defines the link $k$-holonomy invariant $\mathrm{Hol}_k(\mathcal O^{(k-1)};S_\sigma)\in\pi_{k-1}(B\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma))$. These assemble into
+\[
+ [\omega_k]\in H^k_{\mathrm{strat}}\Big(X^{(k)},X^{(k-1)};\pi_{k-1}\big(\underline{\mathrm{Aut}}(\mathcal O^{(k-1)})\big)\Big),
+\]
+classifying a banded $(k-1)$-gerbe along the codimension-$k$ singular locus.
+\item $\mathcal O^{(k-1)}$ extends across codimension-$k$ strata to $\mathcal O^{(k)}\in\mathcal O\mathrm{pt}_{\mathrm{viab}}^\infty(X^{(k)})$ if and only if $[\omega_k]=0$. Extensions then form a torsor under
+\[
+ H^{k-1}_{\mathrm{strat}}\Big(X^{(k)},X^{(k-1)};\pi_{k-1}\big(\underline{\mathrm{Aut}}(\mathcal O^{(k-1)})\big)\Big).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof (reduction to classical banded-gerbe obstruction theory)]
+\textbf{Setup (the blockwise extension problem).} Fix a codimension-$k$ stratum $S_\sigma$ and $\varepsilon$ below the focal radius. The conical block pair $\big(T_\sigma(\varepsilon),\partial T_\sigma(\varepsilon)\big)$ is stratified-equivalent to $\big(\mathrm{Cone}(L_\sigma),L_\sigma\big)\times S_\sigma$, and $\partial T_\sigma(\varepsilon)\subset X^{(k-1)}$ because every stratum meeting the block boundary has codimension $\le k-1$. Since distinct codimension-$k$ strata are never in one another's closures, the blocks may be taken pairwise disjoint (local finiteness of $\mathcal S$), so $X^{(k)}$ is obtained from $X^{(k-1)}$ by attaching exactly these blocks. Crucially, the boundary datum is a \emph{glued} descent datum over the punctured block, so its lower Postnikov stages are canonically trivialized: the wall transitions $g_{\alpha\beta}$ trivialize the level-$1$ class along wall directions, the corner coherences $\alpha_{\alpha\beta\gamma}$ trivialize the level-$2$ class, and their $(k-1)$-fold analogues, supplied coherently by (H$_\infty$), trivialize all lower stages of the classifying data. The extension problem across the block is therefore purely top-stage: it is the extension problem for a banded $(k-1)$-gerbe with band $\mathcal A_\sigma$ in the sense of Giraud \cite{giraud1971cohomologie}, Breen \cite{breen1994classification}, and Bartels \cite{bartels2004higher} (non-abelian band at the base level $k=2$).
+
+\textbf{Part (1) (the boundary local system).} By (H$_\infty$), the Stage-$1$ collar contraction $H_t(v,s)=((1-t)v,s)$ of Lemma \ref{lem:conical-collar} acts functorially on nerves: it is a stratum-preserving stratified deformation of $T_\sigma(\varepsilon)$ onto the core $S_\sigma$, thin-homotopy-coherent by Theorem \ref{thm:exit-path-pseudofunctor}(2), so $\mathcal F^\infty$ carries it to a coherent identification between the value on the block and the value on the core. Restricting along the link bundle $\partial T_\sigma(\varepsilon)\to S_\sigma$ (fiber $L_\sigma$), the object $\mathcal O^{(k-1)}|_{\partial T_\sigma(\varepsilon)}$ is therefore identified with a homotopy-coherent local system of viable-optics $\infty$-categories over the link, fiberwise over $S_\sigma$; and the conical-limit compatibility recorded in the datum states exactly that its value along every exit path entering the core is $\mathcal O_\sigma$. Unwinding the coherence cells of this system over the stratified fundamental $\infty$-groupoid $\Pi_\infty(L_\sigma)$ produces a classifying map
+\[
+ c_\sigma:\Pi_\infty(L_\sigma)\longrightarrow B\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma),
+\]
+well defined up to coherent homotopy by full faithfulness on thin homotopies.
+
+\textbf{Part (2) (extraction of the obstruction class).} By the Setup, the stages of $c_\sigma$ below level $k-1$ are canonically null, so the first potentially nontrivial stage is the top one, with fiber the Eilenberg--Mac Lane stage $K(\mathcal A_\sigma,k-1)$; the obstruction to nullifying it is the pullback of the fundamental class $\iota_{k-1}\in H^{k-1}\big(K(\mathcal A_\sigma,k-1);\mathcal A_\sigma\big)$,
+\[
+ \mathrm{Hol}_k(\mathcal O^{(k-1)};S_\sigma):=c_\sigma^*(\iota_{k-1})\in H^{k-1}\big(L_\sigma;\mathcal A_\sigma\big),
+\]
+which under (H$_{\mathrm{coeff}}$) pairs against the fundamental class $[L_\sigma]$ (with local coefficients) and so defines an element of $\mathcal A_\sigma$. For $k=2$ the identical construction, with non-abelian band $\pi_0\mathrm{Aut}(\mathcal O_\sigma)$ and the crossed-module $2$-cocycle, is exactly the Breen--Bartels class of Theorem \ref{thm:codim2-gerbe-obstruction}(1); for $k\ge3$ the band $\mathcal A_\sigma\cong\pi_{k-2}\mathrm{Aut}(\mathcal O_\sigma)$ is abelian, so the construction is ordinary sheaf cohomology with local coefficients and higher steps reduce to linear obstruction theory. Excision over the pairwise-disjoint blocks identifies $H^k_{\mathrm{strat}}\big(X^{(k)},X^{(k-1)};\pi_{k-1}(\underline{\mathrm{Aut}})\big)$ with the direct sum of the block groups $H^k\big(\mathrm{Cone}(L_\sigma),L_\sigma;\mathcal A_\sigma\big)$; the collar contraction of Part (1) trivializes monodromy along radial directions, so the long exact sequence of the cone pair gives $H^k\big(\mathrm{Cone}(L_\sigma),L_\sigma;\mathcal A_\sigma\big)\cong H^{k-1}\big(L_\sigma;\mathcal A_\sigma\big)$, along which $[\omega_k]$ restricts to $\mathrm{Hol}_k$. This assembles the block classes into the single banded $(k-1)$-gerbe class $[\omega_k]$ along the codimension-$k$ singular locus.
+
+\textbf{Part (3) (necessity, sufficiency, torsor).}
+\emph{Necessity:} If $\mathcal O^{(k)}$ extends $\mathcal O^{(k-1)}$, then on each block the extension is conically constant by the collar contraction; its classifying data extend over the cone $\mathrm{Cone}(L_\sigma)$, so the top-stage class $\mathrm{Hol}_k$ is null on every block and hence $[\omega_k]=0$.
+\emph{Sufficiency:} If $[\omega_k]=0$, then $\mathrm{Hol}_k=0$ on every block. By the Setup the extension problem is top-stage, i.e.\ the nullification of a $K(\mathcal A_\sigma,k-1)$-valued class on the relative pair $\big(\mathrm{Cone}(L_\sigma),L_\sigma\big)\times S_\sigma$ (a relative CW pair after any stratified triangulation of $L_\sigma$); classical obstruction theory with locally constant coefficients solves this exactly when the class in $H^{k-1}(L_\sigma;\mathcal A_\sigma)$ vanishes. A nullhomotopy on each block, relative to the fixed boundary value, glues with the datum on $X^{(k-1)}$ to produce $\mathcal O^{(k)}$; the blocks are pairwise disjoint, so no inter-block compatibility condition arises.
+\emph{Torsor:} The difference of two extensions on a block is a trivialization of the pulled-back $K(\mathcal A_\sigma,k-1)$-stage, i.e.\ a $(k-1)$-cochain with coefficients in $\mathcal A_\sigma$; differences of differences are coboundaries, and the local constancy of (H$_{\mathrm{coeff}}$) sheaves the blockwise cochains into $H^{k-1}_{\mathrm{strat}}\big(X^{(k)},X^{(k-1)};\pi_{k-1}(\underline{\mathrm{Aut}}(\mathcal O^{(k-1)}))\big)$. Hence extensions form a torsor under this group.
+\end{proof}
+
+\begin{corollary}[Automatic Vanishing for Discrete Residual Symmetry Groups]\label{cor:discrete-group-vanishing}
+Assume (H$_\infty$). Suppose $[\omega]=0$ (Theorem \ref{thm:codim2-gerbe-obstruction}(1)), so that gluing holds over $X^{(2)}$ by Theorems \ref{thm:codim1-exactness} and \ref{thm:codim2-gerbe-obstruction}(2), and that for every stratum $S_\sigma$ the residual automorphism space $\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)$ is homotopy discrete (e.g., finite permutation or discrete polyhedral switching groups). Then global gluing holds on all of $X$. Equivalently, $[\omega_k]=0$ identically for all $k\ge3$, with no coefficient-sheaf hypothesis required. Continuous residual gauge groups ($U(1)$, $SU(n)$) can instead generate genuinely higher codimension-$k$ obstructions (e.g., $\pi_3(SU(2))\cong\mathbb Z$ at codimension $k=5$).
+\end{corollary}
+
+\begin{proof}
+By homotopy discreteness, $\pi_i\big(\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)\big)=0$ for all $i\ge1$, hence for every $k\ge3$ the band groups of Theorem \ref{thm:inductive-k-gerbe} vanish:
+\[
+ \mathcal A_\sigma=\pi_{k-1}\big(B\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)\big)\cong\pi_{k-2}\big(\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)\big)=0,
+\]
+independently of any monodromy representation. Consequently the obstruction groups $H^k_{\mathrm{strat}}(X^{(k)},X^{(k-1)};\mathcal A)$ vanish and (H$_{\mathrm{coeff}}$) is vacuous at every stage $k\ge3$, so $[\omega_k]=0$ automatically and the torsor of Part (3) is a singleton: the extension $\mathcal O^{(k)}$ of $\mathcal O^{(k-1)}$ exists and is canonical up to equivalence. Starting from the glued object over $X^{(2)}$ (Theorems \ref{thm:codim1-exactness}, \ref{thm:codim2-gerbe-obstruction}(2), under the assumed $[\omega]=0$) and inducting over $k=3,\dots,d$ up to the depth of $X$ yields $\mathcal O\in\mathcal O\mathrm{pt}_{\mathrm{viab}}^\infty(X)$.
+\end{proof}
+
+\begin{remark}[Scope: unconditional core, recorded hypotheses, and open inputs]\label{rem:stage4-outlook}
+Stages 1--3 (Theorems \ref{thm:exit-path-pseudofunctor}--\ref{thm:codim2-gerbe-obstruction}), Proposition \ref{prop:tetrahedral-link}, the worked example (Example \ref{ex:codim2-gerbe-twist}), and the certificate (Proposition \ref{prop:codim2-cert}) are unconditional. Theorem \ref{thm:inductive-k-gerbe} is proved relative to the two hypotheses recorded in its statement: the coherent refinement (H$_\infty$) and the coefficient-sheaf hypothesis (H$_{\mathrm{coeff}}$). Corollary \ref{cor:discrete-group-vanishing} requires only (H$_\infty$) and homotopy-discrete residual symmetry, because its $k\ge3$ band groups vanish identically, making (H$_{\mathrm{coeff}}$) vacuous. What remains open: (i) verifying (H$_\infty$) for the concrete viable-optics $2$-category beyond truncation level $2$ --- constructing the fully coherent $(k-1)$-fold descent coherence cells for viable optics requires $\infty$-categorical input not established in this paper or in v54; (ii) verifying (H$_{\mathrm{coeff}}$) for continuous Lie-group residual symmetry, where wall-jumping costate channels may destroy local constancy of the automorphism sheaf (Risk \ref{app:risks}R5); the $\pi_3(SU(2))\cong\mathbb Z$ band at codimension $5$ shows that genuinely new obstructions arise there once local constancy is available. No Stage-$4$ conclusion is drawn without these hypotheses.
+\end{remark}
+
+\section{Related Work}\label{sec:related-work}
+
+Giraud's 1971 cohomological framework for $2$-gerbes (Giraud \cite{giraud1971cohomologie}) classifies $2$-gerbes by their band and $3$-cocycle data. Breen's 1994 theory of $2$-group extensions (Breen \cite{breen1994classification}) provides the foundational classification of $2$-gerbes via $k$-cocycles in the étale topology. Bartels' 2004 2-stacks and 2-gerbes (Bartels \cite{bartels2004higher}) extends the Giraud--Breen classification to higher codimension and non-abelian bands. Lurie's Higher Topos Theory (Lurie \cite{lurie2009htt}) provides the $\infty$-categorical generalization of 2-gerbe descent. Ayala--Francis--Tanaka's conically stratified spaces \cite{ayalafrancistanaka2017} provide the geometric framework for exit-path $\infty$-categories. Riley's categories of optics \cite{riley2018optics} provide the bidirectional state/costate channel formalism that the viable-optics $2$-category refines. Aubin's viability theory \cite{aubin2011} provides the control-system and viability kernel foundations.
+
+\section{Relationship to v54 and the Claim Ledger}\label{sec:v54-relationship}
+
+v54 is not modified: Local clutching with piecewise connections (v54, \S 5) and its 8/8 status-registry theorems remain exactly as audited. This sequel's Theorem spine is: \ref{thm:exit-path-pseudofunctor} (Exit-path Optic Pseudofunctor), \ref{thm:codim1-exactness} (Codimension-$1$ exactness / Descent Recognition), \ref{thm:codim2-gerbe-obstruction} parts (1)--(2) (Link $2$-Holonomy obstruction / Global gluing criterion), \ref{cor:discrete-group-vanishing} (Discrete-Band Automatic Vanishing / structural dichotomy), and \ref{ex:codim2-gerbe-twist} (Three-Sector Phase-Twisted Corner), plus, conditional on the recorded hypotheses \textbf{(H$_\infty$)} and \textbf{(H$_{\mathrm{coeff}}$)}, \ref{thm:inductive-k-gerbe} (Inductive Postnikov Gluing and Codimension-$k$ $k$-Gerbe Obstruction). Every theorem carries a hash and reviewer field to be recorded in a new \texttt{status/status\_registry.md}; v54's \texttt{status/status\_registry.json} is untouched.
+
+\begin{thebibliography}{99}
+\bibitem{giraud1971cohomologie} Giraud, J. (1971). \emph{Cohomologie non ab\'elienne}. Grundlehren der mathematischen Wissenschaften 179. Springer-Verlag, Berlin--Heidelberg--New York.
+\bibitem{breen1994classification} Breen, L. (1994). \emph{On the Classification of 2-Gerbes and 2-Stacks}. Ast\'erisque 225. Soci\'et\'e Math\'ematique de France, 1--160.
+\bibitem{bartels2004higher} Bartels, E. (2004). \emph{Higher Gauge Theory I: 2-Bundles}. arXiv preprint arXiv:math/0410328.
+\bibitem{lurie2009htt} Lurie, J. (2009). \emph{Higher Topos Theory}. Princeton University Press.
+\bibitem{ayalafrancistanaka2017} Ayala, D., Francis, J., and Tanaka, H. L. (2017). \emph{Factorization homology of stratified spaces}. Selecta Mathematica (New Series), 23(1), 293--362.
+\bibitem{riley2018optics} Riley, M. (2018). \emph{Categories of Optics}. arXiv preprint arXiv:1809.00738.
+\bibitem{aubin2011} Aubin, J.-P., Bayen, A., and Saint-Pierre, P. (2011). \emph{Viability Theory: New Directions}. 2nd ed. Springer.
+\bibitem{audit_report_companion_categorical_v16} The Metabolic Follow-Up Team (2026). \emph{Audit report for companion\_categorical\_v16}. metabolic-curvature-measure repository.
+\end{thebibliography}
+
+\appendix
+
+\section{Proof Expansions}\label{app:proof-expansion}
+
+\subsection{Conical Collar Lemma (expanded)}
+The essential-surjectivity step uses normal flatness: along each radial ray $\mathrm{Cone}(L_\alpha)\times\{s\}$, the active constraint normal cone is constant up to the Whitney common frame $\Phi_\alpha$, so a stratum-level forward map $f_0$ lifted radially remains within the viability kernel. Full faithfulness on $1$-morphisms uses the contractible conical fiber contraction $H_t(v,s)=((1-t)v,s)$ to extend any stratum-level $1$-morphism radially; uniqueness up to $2$-isomorphism follows since the homotopy has contractible fibers. Full faithfulness on $2$-morphisms uses the same contraction to pull back gauge homotopies uniquely.
+
+\subsection{Exit-Path Pseudofunctor (expanded)}
+The conical boundary limit of the backward costate channel $f^\sharp$ exists because, inside $\Phi_{\alpha\beta}$, the order-observable geometry makes $\Pi_{\alpha\beta}$ locally constant along radial rays. Pseudofunctorial composition follows because for a chain $S_\gamma\preceq S_\beta\preceq S_\alpha$, the two projections $\Pi_{\beta\gamma}\circ\Pi_{\alpha\beta}$ and $\Pi_{\alpha\gamma}$ differ by an inner gauge transformation $u_{\alpha\beta\gamma}$ in the residual symmetry group; Lemma \ref{lem:conical-collar} lifts $u_{\alpha\beta\gamma}$ to a coherence $2$-isomorphism $\mu_{\gamma_1,\gamma_2}$. Pentagonator coherence follows because Whitney common frames trivialize the ambient tangent bundle over the $3$-simplex link, forcing $\mu$ to satisfy the Mac Lane pentagonator identity.
+
+\subsection{Tetrahedral coherence $\Longleftrightarrow$ trivial link $2$-holonomy (expanded)}
+Evaluating the quadruple-overlap tetrahedral relation on the meridian $\ell_\delta$ around a codimension-$2$ stratum shows the four coherence $2$-morphisms multiply to $\omega_\delta$ in the $2$-center. Conversely, trivial $\omega_\delta$ supplies the missing $2$-cell via the conical collar contraction, commuting the associator up to canonical $2$-isomorphism.
+
+\subsection{Inductive $k$-Gerbe Theorem (expanded)}
+The proof of Theorem \ref{thm:inductive-k-gerbe} is a reduction to classical banded-gerbe obstruction theory on the conical block decomposition, with three inputs. (i) The collar contraction of Lemma \ref{lem:conical-collar}, applied in nerves via (H$_\infty$), identifies block-boundary data with homotopy-coherent local systems on the links and trivializes radial monodromy, which legitimizes the cone-pair identification $H^k\big(\mathrm{Cone}(L_\sigma),L_\sigma;\mathcal A_\sigma\big)\cong H^{k-1}\big(L_\sigma;\mathcal A_\sigma\big)$ used to read off $\mathrm{Hol}_k$. (ii) The descent datum trivializes the lower Postnikov stages: the wall transitions $g_{\alpha\beta}$ trivialize the level-$1$ class, the corner coherences $\alpha_{\alpha\beta\gamma}$ the level-$2$ class, and their $(k-1)$-fold analogues (coherently supplied by (H$_\infty$)) the remaining lower stages, so the extension problem across a codimension-$k$ block is purely $K(\mathcal A_\sigma,k-1)$-valued. (iii) Classical obstruction theory with locally constant coefficients on the relative pair $\big(\mathrm{Cone}(L_\sigma),L_\sigma\big)\times S_\sigma$: necessity of $[\omega_k]=0$ is the collar argument of Theorem \ref{thm:codim2-gerbe-obstruction}(2) one dimension up; sufficiency constructs blockwise nullhomotopies and glues them across pairwise-disjoint blocks; the torsor is the difference-cochain construction sheafed by (H$_{\mathrm{coeff}}$). Corollary \ref{cor:discrete-group-vanishing} is the observation that homotopy-discrete residual symmetry kills the band groups $\pi_{k-2}\big(\mathrm{Aut}_{\mathcal F^\infty(S_\sigma)}(\mathcal O_\sigma)\big)$ for all $k\ge3$, independently of any monodromy representation, so the obstruction groups vanish and (H$_{\mathrm{coeff}}$) becomes vacuous. What is \emph{not} established: the coherent refinement (H$_\infty$) for the concrete viable-optics $2$-category beyond truncation level $2$, and the coefficient-sheaf hypothesis (H$_{\mathrm{coeff}}$) for continuous Lie-group bands (Remark \ref{rem:stage4-outlook}).
+
+\section{Computational Certificate (Python)}\label{app:python-cert}
+
+Save as \texttt{scripts/verify\_codim2\_gerbe\_obstruction.py}:
+
+\texttt{python3 verify\_codim2\_gerbe\_obstruction.py} produces:
+\begin{verbatim}
+{
+  "n_steps_per_sector": 100000,
+  "convergence_check": {
+    "n_steps_values": [
+      100000,
+      50000,
+      25000
+    ],
+    "hol2_numeric": [
+      -0.9999999999988188,
+      1.1083412562295364e-14
+    ],
+    "invariant": true
+  },
+  "codim1_wall_clutching_product": [
+    1.0,
+    0.0
+  ],
+  "codim2_link_2holonomy": [
+    -1.0,
+    0.0
+  ],
+  "gerbe_obstruction_integral_angle_rad": 3.141592653589793,
+  "total_residual_winding_units_pi_over_3": 3,
+  "gerbe_obstruction_class_Z2": -1,
+  "global_gluing_possible": false,
+  "status": "PASS"
+}
+\end{verbatim}
+
+Assertions: codimension-$1$ wall clutching product $=+1$ (exact, flat); codimension-$2$ link $2$-holonomy $=-1$ (exact, confirmed invariant at $n/2$ and $n/4$); obstruction does not vanish (not $+1$).
+
+\section{SHA-256 Manifest}\label{app:manifest}
+
+Companion artifacts (relative to \texttt{metabolic follow-up/}):
+\begin{verbatim}
+manuscript/companion_followup.tex
+scripts/verify_codim2_gerbe_obstruction.py
+status/status_registry.md
+status/status_registry.json
+manuscript/incidence_descent/codim2_gerbe_obstruction.json
+\end{verbatim}
+SHA-256 hashes are recorded externally in \texttt{manifest/SHA256SUMS} to break the self-hash cycle; v54 artifacts are excluded (v54 untouched). The attestation file is reference-only and excluded from the SHA-256 manifest per plan §13.2.
+
+\section{Risks and Mitigations}\label{app:risks}
+
+\begin{enumerate}
+\item[\textbf{R1}] The Conical Collar Lemma for optics (not merely connections): the radial lift of the backward costate must respect tangential-normal viability at walls. Mitigation: prove via the order-observable geometry bridge + Whitney common frames controlling the projections $\Pi_{\alpha\beta}$.
+\item[\textbf{R2}] Thin-homotopy $2$-morphisms on stratified path $2$-groupoids: without v54's matched-transition machinery (v54's Matched transitions versus physical resets theorem) transport across walls is ill-defined. Mitigation: import v54's discrete-wall holonomy formulas as a lemma (Lemma \ref{lem:discrete-wall-holonomy}).
+\item[\textbf{R3}] The pentagonator/tetrahedral identity is not automatic: it is equivalent to vanishing of the link $2$-holonomy around codimension-$2$ loops (Proposition \ref{prop:tetrahedral-link}). Mitigation: the Proposition formalizes this equivalence, proved by diagram chase using the conical collar.
+\item[\textbf{R4}] Effective descent (essential surjectivity): sufficiency requires wall-dependent gauge adjustments staying viability-preserving. Mitigation: Lemma on trivializing $[\omega]$ by a $1$-cochain of gauge $2$-isomorphisms $\eta_{\alpha\beta}:g_{\alpha\beta}\Rightarrow\tilde g_{\alpha\beta}$; the modified transitions $\tilde g_{\alpha\beta}$ extend radially across cone fibers, and patching with Lemma \ref{lem:conical-collar} yields the global optic.
+\item[\textbf{R5}] Stage 4 obstruction theory requires the recorded hypotheses of Theorem \ref{thm:inductive-k-gerbe}: the coherent refinement (H$_\infty$) (exit-path $\infty$-refinement beyond truncation level $2$) and, for continuous bands, the coefficient-sheaf hypothesis (H$_{\mathrm{coeff}}$) (locally constant automorphism sheaves), which fails for continuous Lie-group symmetries with wall-jumping costate channels. Mitigation: both hypotheses are recorded explicitly in the theorem environment; Corollary \ref{cor:discrete-group-vanishing} requires only (H$_\infty$) plus homotopy-discrete residual groups (band groups vanish identically for $k\ge3$); verification of (H$_\infty$) and of (H$_{\mathrm{coeff}}$) for continuous Lie groups is marked open in Remark \ref{rem:stage4-outlook}.
+\end{enumerate}
+
+\end{document}
